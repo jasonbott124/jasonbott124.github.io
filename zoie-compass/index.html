@@ -25,6 +25,15 @@ button,input{font:inherit;font-size:16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.ph{margin:0;position:relative;aspect-ratio:2/1;overflow:hidden;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;right:0;bottom:0;font-size:11px;line-height:1.2;padding:3px 6px;background:rgba(0,0,0,.55)}
+.ph figcaption a{color:#fff;text-decoration:none}
+.hero .art .ph{border-radius:12px}
+.hero .art .ph:first-child{grid-column:1/-1}
+.c .ph{margin:-18px -18px 4px}
+</style>
 </head>
 <body>
 
@@ -135,12 +144,7 @@ button,input{font:inherit;font-size:16px}
    <p>Pick a place you'd like to be and you'll get three ways to get there. That's all you need to decide today.</p>
    <div class="stats" id="stats"></div>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 320 160"><use href="#sc-desert"/></svg>
-   <svg viewBox="0 0 320 160"><use href="#sc-coast"/></svg>
-   <svg viewBox="0 0 320 160"><use href="#sc-polar"/></svg>
-   <svg viewBox="0 0 320 160"><use href="#sc-forest"/></svg>
-  </div>
+  <div class="art" id="heroart"></div>
  </div>
 </header>
 
@@ -664,7 +668,7 @@ tr.hi td{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 </div>
 
 <footer class="band" style="font-size:14px;color:var(--mute)">
- <div class="wrap">Find more at <a href="https://eureka.utexas.edu/">Eureka</a> (search "ecology", "sensor", "drought" or "landscape"), <a href="https://wildlabs.net/">WILDLABS</a> and <a href="https://fieldstations.utexas.edu/">UT field stations</a>. Starred cards are saved only in this browser.</div>
+ <div class="wrap">Find more at <a href="https://eureka.utexas.edu/">Eureka</a> (search "ecology", "sensor", "drought" or "landscape"), <a href="https://wildlabs.net/">WILDLABS</a> and <a href="https://fieldstations.utexas.edu/">UT field stations</a>. Shortlist is saved only in this browser. Photos are from Wikimedia Commons under free licenses. Each caption links to the photographer and license.</div>
 </footer>
 
 <script>
@@ -856,7 +860,7 @@ document.getElementById("stats").innerHTML=[[6,"kinds of places"],[3,"options at
 function draw(){
  const L=D.map((d,i)=>({...d,i})).filter(d=>(!st.s||d.s===st.s)&&(!st.th||d.th.includes(st.th))&&(!st.r||(d.r||"us")===st.r||d.r==="global")&&(!st.me||d.me)&&(!st.fd||FIELD.has(d.n))&&(!st.star||stars.includes(d.n))&&(!st.q||(d.n+d.o+d.why+d.how).toLowerCase().includes(st.q)));
  const order=Object.keys(ST);L.sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s)||FIELD.has(b.n)-FIELD.has(a.n)||b.me-a.me);
- G.innerHTML=L.map(d=>`<article class="c${d.me?" fit":""}">${art(scene(d),"")}<h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><div class="tags"><span class="t sg">${ST[d.s]}</span>${d.r&&RG[d.r]?`<span class="t">${RG[d.r]}</span>`:""}<span class="t">${esc(d.k)}</span>${d.th.map(t=>`<span class="t">${TH[t]}</span>`).join("")}${d.me?'<span class="t me">Mech E fit</span>':""}${d.ab?'<span class="t">UT, with partners abroad</span>':""}<span class="t">${FIELD.has(d.n)?"Mostly outdoors":"Mostly lab or desk"}</span></div><p>${esc(d.why)}</p><p class="when">${esc(d.when)}</p><p class="how"><b>Next step:</b> ${esc(d.how)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-i="${d.i}" aria-pressed="${stars.includes(d.n)}">${stars.includes(d.n)?"On shortlist":"Add to shortlist"}</button></div></article>`).join("");
+ G.innerHTML=L.map(d=>`<article class="c${d.me?" fit":""}">${photo(d)}<h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><div class="tags"><span class="t sg">${ST[d.s]}</span>${d.r&&RG[d.r]?`<span class="t">${RG[d.r]}</span>`:""}<span class="t">${esc(d.k)}</span>${d.th.map(t=>`<span class="t">${TH[t]}</span>`).join("")}${d.me?'<span class="t me">Mech E fit</span>':""}${d.ab?'<span class="t">UT, with partners abroad</span>':""}<span class="t">${FIELD.has(d.n)?"Mostly outdoors":"Mostly lab or desk"}</span></div><p>${esc(d.why)}</p><p class="when">${esc(d.when)}</p><p class="how"><b>Next step:</b> ${esc(d.how)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-i="${d.i}" aria-pressed="${stars.includes(d.n)}">${stars.includes(d.n)?"On shortlist":"Add to shortlist"}</button></div></article>`).join("");
  document.getElementById("count").textContent=`${L.length} of ${D.length} opportunities`;
  document.getElementById("empty").style.display=L.length?"none":"block";
 }
@@ -880,9 +884,45 @@ const PATHS=[
 const reg=d=>d.r||"us";
 const scene=d=>reg(d)==="nz"?"sc-mountain":reg(d)==="polar"||/polar|Arctic|Antarctic/i.test(d.n)?"sc-polar":d.th.includes("coast")?"sc-coast":d.th.includes("desert")?"sc-desert":(["madagascar","taiwan","china"].includes(reg(d))||/Panama/.test(d.n))?"sc-forest":d.th.includes("arch")?"sc-build":d.th.includes("field")?"sc-forest":"sc-bench";
 const art=(id,lab)=>`<svg viewBox="0 0 320 160" role="img" aria-label="${lab}"><use href="#${id}"/></svg>`;
+const PH={
+desert:["Big_Bend_Chihuahuan_Desert.jpg","Adbar","Chihuahuan Desert, Big Bend"],
+ocotillo:["FouquieriaSplendens_2006_BigBend.jpg","Leaflet","Ocotillo in Big Bend"],
+tide:["Rocky_coast_tidepools_(Unsplash).jpg","juan manuel mendez","Rocky coast tide pools"],
+inter:["TPERP_volunteer_takes_intertidal_photos_(5e8390bc-89c9-4448-ae4b-140011f7918a).jpg","NPS","Intertidal monitoring at Cabrillo"],
+gulf:["UTMSI_2007.jpg","Wikimedia Commons","UT Marine Science Institute, Port Aransas"],
+sval:["Svalbard,_Longyearbyen_-_panoramio.jpg","Banja-Frans Mulder","Longyearbyen, Svalbard"],
+ant:["Antarctica_--_Byrd_Field_Camp.jpg","Eli Duke","Byrd Field Camp, Antarctica"],
+mada:["Milne-Edwards'_sifaka_(Propithecus_edwardsi)_in_the_Ranomafana_National_Park,_Madagascar_(15881806706).jpg","Brian Gratwicke","Sifaka in Ranomafana"],
+spiny:["Spiny_forest_3,_Ifaty,_Madagascar.jpg","MeegsC","Spiny forest, Ifaty"],
+oz:["Lascar_Australian_outback_(4563128400).jpg","Jorge Láscar","Australian outback"],
+nz:["Fiordland_National_Park,_New_Zealand.jpg","Marc Mann","Fiordland, New Zealand"],
+tw:["Yushan_Taiwan.jpg","Chunteh","Yushan, Taiwan"],
+cn:["Xishuangbanna_Primeval_Forest_Park_-_panoramio.jpg","Colin W","Xishuangbanna, Yunnan"],
+wall:["Green_wall_-_Longwood_Gardens_-_DSC01042.JPG","Daderot","Living wall"],
+cam:["Camera_trap_for_detecting_the_Jerdon's_Courser_IMG_2324.jpg","PJeganathan","Camera trap in the field"]
+};
+const purl=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=720";
+const pimg=(k,alt)=>{const p=PH[k];return `<figure class="ph"><img src="${purl(p[0])}" alt="${esc(alt||p[2])}" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0])}">${esc(p[1])} / Wikimedia Commons</a></figcaption></figure>`};
+const pkey=d=>{const n=d.n,r=d.r||"us";
+ if(/MARINe/.test(n))return "inter";
+ if(/Antarctic|UTIG/.test(n))return "ant";
+ if(r==="polar"||/Arctic|Svalbard/.test(n))return "sval";
+ if(/Spiny/.test(n))return "spiny";
+ if(r==="madagascar")return "mada";
+ if(r==="australia")return "oz";
+ if(r==="nz")return "nz";
+ if(r==="taiwan")return "tw";
+ if(r==="china")return "cn";
+ if(d.th.includes("coast"))return (r==="us"&&/Marine Science|Casey/.test(n+d.o))?"gulf":"tide";
+ if(d.th.includes("desert"))return "desert";
+ if(d.th.includes("arch"))return "wall";
+ if(d.th.includes("tech")&&d.me)return "cam";
+ return null;};
+const photo=d=>{const k=pkey(d);return k?pimg(k,d.n):art(scene(d),"")};
+const PTILE={desert:"ocotillo",coast:"tide",polar:"sval",wild:"mada",tech:"cam",arch:"wall"};
 let pk={path:"desert",when:"soon",start:"ut"};try{Object.assign(pk,JSON.parse(localStorage.getItem("zr-pick2")||"{}"))}catch(e){}
 const savePk=()=>{try{localStorage.setItem("zr-pick2",JSON.stringify(pk))}catch(e){}};
-document.getElementById("paths").innerHTML=PATHS.map(p=>`<button class="path" type="button" data-p="${p[0]}" aria-pressed="${pk.path===p[0]}">${art(p[3],p[1])}<span>${p[1]}<small>${p[2]}</small></span></button>`).join("");
+document.getElementById("paths").innerHTML=PATHS.map(p=>`<button class="path" type="button" data-p="${p[0]}" aria-pressed="${pk.path===p[0]}">${pimg(PTILE[p[0]],p[1])}<span>${p[1]}<small>${p[2]}</small></span></button>`).join("");
 const TG={"tog-when":["when",[["soon","Within the next year"],["later","After graduating"]]],"tog-start":["start",[["ut","From UT / the US"],["any","Anywhere"]]]};
 for(const id in TG){const [k,o]=TG[id];document.getElementById(id).insertAdjacentHTML("beforeend",o.map(([v,l])=>`<button class="opt" type="button" data-k="${k}" data-v="${v}" aria-pressed="${pk[k]===v}">${l}</button>`).join(""));}
 document.getElementById("paths").addEventListener("click",e=>{const b=e.target.closest(".path");if(!b)return;pk.path=b.dataset.p;document.querySelectorAll(".path").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));savePk();pickDraw();});
@@ -892,11 +932,12 @@ function picks(){const P=PATHS.find(p=>p[0]===pk.path),F=d=>FIELD.has(d.n);
  const L=D.filter(d=>d.k!=="Resource"&&d.k!=="Community and jobs"&&P[4](d));
  const sc=d=>(F(d)?4:0)+(d.me?2:0)+((pk.when==="soon")===soon(d)?6:0)+(pk.start==="ut"?((reg(d)==="us"||d.ab)?5:0):0);
  return L.sort((a,b)=>sc(b)-sc(a)).slice(0,3);}
-function pickDraw(){const P=picks();document.getElementById("three").innerHTML=P.map(d=>{const on=stars.includes(d.n);return `<article class="p3">${art(scene(d),"")}<div class="in"><h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><p>${esc(d.why)}</p><p><b>Next step:</b> ${esc(d.how)}</p><p class="when">${esc(d.when)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-n="${esc(d.n)}" aria-pressed="${on}">${on?"On shortlist":"Add to shortlist"}</button></div></div></article>`}).join("");}
+function pickDraw(){const P=picks();document.getElementById("three").innerHTML=P.map(d=>{const on=stars.includes(d.n);return `<article class="p3">${photo(d)}<div class="in"><h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><p>${esc(d.why)}</p><p><b>Next step:</b> ${esc(d.how)}</p><p class="when">${esc(d.when)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-n="${esc(d.n)}" aria-pressed="${on}">${on?"On shortlist":"Add to shortlist"}</button></div></div></article>`}).join("");}
 document.getElementById("three").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;toggleStar(b.dataset.n);});
 function topDraw(){const s=[0,1,2].map(i=>stars[i]);document.getElementById("top3").innerHTML=s.map((n,i)=>n?`<li class="f"><b>${i+1}. ${esc(n)}</b><button type="button" data-rm="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button></li>`:`<li><span class="note">Empty</span></li>`).join("");if(stars.length<3)document.querySelector(".top3 .note").textContent="Holds three. Remove one to add another.";}
 document.getElementById("top3").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b)toggleStar(b.dataset.rm);});
 if(stars.length>3){stars=stars.slice(0,3);save();}
+document.getElementById("heroart").innerHTML=["ocotillo","tide","sval","mada"].map(k=>pimg(k)).join("");
 pickDraw();topDraw();
 document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText(document.getElementById("tpl").textContent);m.textContent="Copied."}catch(e){m.textContent="Select the text above to copy it."}});
 
