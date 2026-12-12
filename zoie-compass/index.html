@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field engineering compass</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A filterable guide for a mechanical engineering student heading into conservation technology, desert ecology and ecological architecture: research labs at UT Austin, programs abroad, grad school options and jobs after graduation, plus a second page that maps each required Mech E course and personal skill to a stronger application. Desert dusk illustration with a field sensor. Also: career roadmap, research opportunity tracker, course planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4e3c6,#1b120e);--card:light-dark(#fff8ec,#2a1c16);--ink:light-dark(#2a1710,#f6e6cf);--mute:light-dark(#7a5440,#c9a88c);--acc:light-dark(#c9401a,#ff7a45);--sup:light-dark(#4f6b3a,#9cc27c);--line:light-dark(#e2c69c,#4a3026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+button,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);padding-block:0}
+.top .wrap{display:flex;gap:4px;flex-wrap:wrap}
+.top a{color:var(--bg);text-decoration:none;padding:14px 16px;min-height:48px;display:inline-flex;align-items:center;font-weight:600;border-bottom:4px solid transparent}
+.top a[aria-current=page]{border-color:light-dark(#ffb08a,#c9401a)}
+</style>
+<nav class="band top" aria-label="Pages"><div class="wrap">
+ <a href="#finder" id="nav-finder">Opportunities</a>
+ <a href="#courses" id="nav-courses">Courses and strengths</a>
+ <a href="#start" id="nav-start">First steps</a>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a65c"/><stop offset="1" stop-color="#fbe3b8"/></linearGradient>
+  <linearGradient id="g-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec3e6"/><stop offset="1" stop-color="#d9f0f7"/></linearGradient>
+  <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fa8"/><stop offset="1" stop-color="#145a6e"/></linearGradient>
+  <linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd7ef"/><stop offset="1" stop-color="#eef6fc"/></linearGradient>
+  <linearGradient id="g-jungle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3a6"/><stop offset="1" stop-color="#e7f3d9"/></linearGradient>
+  <linearGradient id="g-alp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6d9"/><stop offset="1" stop-color="#e6eef5"/></linearGradient>
+ </defs>
+ <symbol id="sc-desert" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="url(#g-dusk)"/><circle cx="250" cy="48" r="22" fill="#ffe7a3"/>
+  <path d="M0 108 L40 108 L58 70 L150 70 L166 108 L320 108 L320 160 L0 160Z" fill="#d9895a"/><path d="M58 70 L150 70 L158 88 L66 88Z" fill="#b8643c"/>
+  <path d="M0 125 Q120 112 220 124 T320 120 L320 160 L0 160Z" fill="#e8b77f"/>
+  <g stroke="#4f6b3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M48 150 Q42 120 34 98"/><path d="M50 150 Q52 116 48 92"/><path d="M53 150 Q62 122 72 102"/></g>
+  <g fill="#d9481c"><circle cx="34" cy="98" r="3"/><circle cx="48" cy="92" r="3"/><circle cx="72" cy="102" r="3"/></g>
+  <rect x="222" y="96" width="4" height="52" fill="#3a2a22"/><path d="M208 92 L240 86 L241 93 L209 99Z" fill="#24324a"/><rect x="216" y="114" width="16" height="18" rx="3" fill="#fff8ec" stroke="#3a2a22" stroke-width="1.5"/>
+ </symbol>
+ <symbol id="sc-coast" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="url(#g-day)"/>
+  <rect y="62" width="320" height="50" fill="url(#g-sea)"/><path d="M0 70 Q40 64 80 70 T160 70 T240 70 T320 70" stroke="#d9f0f7" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M0 104 Q60 92 120 104 Q170 112 220 100 Q270 90 320 102 L320 160 L0 160Z" fill="#6b5b4e"/>
+  <path d="M0 122 Q80 112 160 124 T320 120 L320 160 L0 160Z" fill="#857263"/>
+  <ellipse cx="110" cy="128" rx="34" ry="9" fill="#3d8aa0"/><ellipse cx="226" cy="136" rx="26" ry="7" fill="#3d8aa0"/>
+  <g fill="#e0567a"><circle cx="100" cy="127" r="3"/><circle cx="110" cy="129" r="2.5"/><circle cx="120" cy="126" r="3"/></g>
+  <path d="M218 134 l4 -4 l4 4 l4 -4 l4 4" stroke="#f08c2a" stroke-width="2.5" fill="none"/>
+  <g fill="#2a2a2a"><ellipse cx="60" cy="118" rx="5" ry="3"/><ellipse cx="70" cy="121" rx="5" ry="3"/><ellipse cx="270" cy="118" rx="5" ry="3"/></g>
+ </symbol>
+ <symbol id="sc-polar" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="url(#g-ice)"/><circle cx="70" cy="40" r="16" fill="#fff6d8"/>
+  <path d="M0 96 L60 50 L110 88 L170 40 L240 92 L320 60 L320 160 L0 160Z" fill="#dbe8f3"/><path d="M170 40 L190 70 L176 66 L160 80 L150 60Z" fill="#fff"/>
+  <path d="M0 118 Q160 104 320 116 L320 160 L0 160Z" fill="#f6fafd"/>
+  <path d="M0 132 L320 132 L320 160 L0 160Z" fill="#2e5f83"/>
+  <path d="M40 132 L70 122 L110 124 L130 132Z" fill="#fff"/><path d="M200 132 L222 126 L250 128 L262 132Z" fill="#fff"/>
+  <g><polygon points="250,108 262,90 274,108" fill="#d9481c"/><rect x="261" y="108" width="2" height="8" fill="#3a2a22"/></g>
+ </symbol>
+ <symbol id="sc-forest" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="url(#g-jungle)"/>
+  <path d="M0 90 Q40 60 80 84 Q120 50 170 80 Q220 52 260 78 Q290 62 320 76 L320 160 L0 160Z" fill="#5d9a62"/>
+  <path d="M0 112 Q50 88 100 108 Q150 84 210 106 Q260 88 320 104 L320 160 L0 160Z" fill="#3f7a47"/>
+  <rect x="236" y="60" width="8" height="90" fill="#7a5b3d"/><path d="M240 56 q-28 6 -40 22 q22 -10 40 -14 q18 4 40 14 q-12 -16 -40 -22" fill="#2f6b3a"/>
+  <rect x="58" y="70" width="10" height="80" fill="#8a6a48"/><ellipse cx="63" cy="66" rx="30" ry="16" fill="#3f7a47"/>
+  <path d="M0 140 L320 140 L320 160 L0 160Z" fill="#2c5a33"/>
+  <g fill="#e8b04a"><circle cx="150" cy="120" r="3"/><circle cx="160" cy="124" r="3"/></g>
+ </symbol>
+ <symbol id="sc-mountain" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="url(#g-alp)"/>
+  <path d="M0 110 L70 40 L120 90 L180 30 L250 96 L320 50 L320 160 L0 160Z" fill="#6f8aa3"/>
+  <path d="M70 40 L86 56 L76 54 L64 62Z M180 30 L198 50 L186 48 L172 58Z M320 50 L300 68 L310 66Z" fill="#fff"/>
+  <path d="M0 124 Q100 104 200 122 T320 118 L320 160 L0 160Z" fill="#6aa36f"/>
+  <path d="M0 140 Q140 128 320 142 L320 160 L0 160Z" fill="#3e7fa0"/>
+  <g fill="#2f5d3a"><path d="M40 128 l8 -22 l8 22z"/><path d="M56 130 l7 -18 l7 18z"/><path d="M262 126 l8 -22 l8 22z"/></g>
+ </symbol>
+ <symbol id="sc-build" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="#f3ead8"/>
+  <rect x="70" y="28" width="180" height="120" fill="#e2d5bd"/>
+  <g fill="#6aa36f">
+   <path d="M90 44 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M122 44 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M154 44 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M186 44 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/>
+   <path d="M106 72 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M138 72 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M170 72 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M202 72 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/>
+   <path d="M90 100 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M122 100 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M154 100 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/><path d="M186 100 l14 -8 l14 8 v16 l-14 8 l-14 -8z"/>
+  </g>
+  <g fill="#e0567a"><circle cx="104" cy="50" r="3"/><circle cx="168" cy="78" r="3"/><circle cx="136" cy="106" r="3"/><circle cx="200" cy="50" r="3"/></g>
+  <rect y="148" width="320" height="12" fill="#b9a585"/>
+ </symbol>
+ <symbol id="sc-bench" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="#2a2f3a"/><rect y="104" width="320" height="56" fill="#8a6a48"/>
+  <rect x="40" y="30" width="110" height="64" rx="4" fill="#3d4a5c"/><path d="M50 80 L70 60 L84 72 L104 46 L120 64 L140 52" stroke="#7fe0c4" stroke-width="3" fill="none"/>
+  <rect x="180" y="62" width="70" height="44" rx="8" fill="#f2efe6"/><circle cx="215" cy="84" r="10" fill="#2a2f3a"/><rect x="186" y="56" width="58" height="8" rx="3" fill="#d9481c"/>
+  <rect x="268" y="70" width="10" height="36" fill="#c9b18a"/><rect x="263" y="66" width="20" height="6" fill="#6b5b4e"/>
+  <g stroke="#e8b04a" stroke-width="2"><path d="M60 118 h40"/><path d="M60 126 h28"/></g>
+ </symbol>
+</svg>
+<div id="v-finder">
+
+
+<style>
+.hero{background:linear-gradient(light-dark(#f7b267,#3b1e2b),light-dark(#f4e3c6,#1b120e));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end}
+.hero p{max-width:54ch;font-size:17px}
+.hero .art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:28px}
+.hero .art svg{width:100%;height:auto;display:block;border-radius:12px}
+.hero .art svg:first-child{grid-column:1/-1}
+.stats{display:flex;flex-wrap:wrap;gap:20px 32px;margin:20px 0 28px}
+.stats b{display:block;font:800 36px/1 Archivo,sans-serif;font-stretch:112%;color:var(--acc)}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <p style="margin:0 0 8px;color:var(--mute)">For Zoie: happy birthday and merry Christmas</p>
+   <h1>Engineering that happens outside</h1>
+   <p>If the engineering work you're doing now isn't the right fit, that doesn't mean engineering is wrong for you. It might just be the wrong setting. Conservation depends on engineers who build, install and fix things in deserts, on coastlines, in forests and on the ice.</p>
+   <p>Pick a place you'd like to be and you'll get three ways to get there. That's all you need to decide today.</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 320 160"><use href="#sc-desert"/></svg>
+   <svg viewBox="0 0 320 160"><use href="#sc-coast"/></svg>
+   <svg viewBox="0 0 320 160"><use href="#sc-polar"/></svg>
+   <svg viewBox="0 0 320 160"><use href="#sc-forest"/></svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.pick{background:var(--ink);color:var(--bg)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.path{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--bg) 8%,transparent);border:3px solid transparent;display:flex;flex-direction:column}
+.path svg{width:100%;height:auto;display:block}
+.path span{padding:10px 14px 12px;font:800 18px/1.2 Archivo,sans-serif;font-stretch:112%}
+.path small{display:block;font:400 14px/1.4 Inter,sans-serif;opacity:.8;margin-top:2px}
+.path[aria-pressed=true]{border-color:light-dark(#ffb08a,#c9401a)}
+.path:focus-visible{outline:3px solid light-dark(#ffb08a,#c9401a);outline-offset:2px}
+.tog{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.tog>span{font-size:15px;opacity:.8;margin-right:4px}
+.opt{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);background:none;color:var(--bg);cursor:pointer}
+.opt[aria-pressed=true]{background:light-dark(#ffb08a,#c9401a);border-color:light-dark(#ffb08a,#c9401a);color:light-dark(#2a1710,#fff);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.p3{background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.p3 svg{width:100%;height:auto;display:block}
+.p3 .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p3 h3{margin:0;font-size:19px;line-height:1.25}
+.p3 p{margin:0;font-size:15px}
+.p3 .row{margin-top:auto}
+.why3{font-size:14px;opacity:.8;margin-top:14px}
+@media(max-width:860px){.paths{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.paths{grid-template-columns:minmax(0,1fr)}}
+.top3{background:var(--card);border-bottom:2px solid var(--line)}
+.top3 ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.top3 li{border:2px dashed var(--line);border-radius:12px;padding:14px;min-height:72px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.top3 li.f{border-style:solid;border-color:var(--sup)}
+.top3 li b{font-size:16px}
+.top3 button{min-height:36px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px}
+.next{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.next a{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:22px;padding:11px 18px;font-weight:600}
+@media(max-width:700px){.top3 ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pick" aria-label="Choose a place">
+ <div class="wrap">
+  <h2>Where would you like to be working?</h2>
+  <div class="paths" id="paths"></div>
+  <div class="tog" id="tog-when"><span>When</span></div>
+  <div class="tog" id="tog-start"><span>Starting from</span></div>
+  <div class="three" id="three"></div>
+  <p class="why3">Ranked by how much is outdoors, fit for a mechanical engineer, and how soon it could start.</p>
+ </div>
+</section>
+
+<section class="band top3" aria-label="Shortlist">
+ <div class="wrap">
+  <h2 style="font-size:clamp(22px,3vw,30px)">Shortlist</h2>
+  <p class="note">Holds three. Remove one to add another.</p>
+  <ol id="top3"></ol>
+  <div class="next"><span>Ready for a first step?</span><a href="#start">See the plan</a></div>
+ </div>
+</section>
+
+<details class="all" id="all">
+<summary class="band">All options, regions and Mandarin</summary>
+<style>
+.all>summary{cursor:pointer;list-style:none;font:800 20px/1.2 Archivo,sans-serif;font-stretch:112%;background:var(--bg);border-bottom:2px solid var(--line)}
+.all>summary::-webkit-details-marker{display:none}
+.all>summary::before{content:"+ ";color:var(--acc)}
+.all[open]>summary::before{content:"– "}
+</style>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line);padding-block:12px}
+.bar .wrap{display:grid;gap:8px}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fr>span{font-size:14px;color:var(--mute);width:64px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.st[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#q{min-height:44px;flex:1 1 200px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:900px){.bar{position:static}.fr>span{width:100%}}
+</style>
+<nav class="band bar" aria-label="Filters">
+ <div class="wrap">
+  <div class="fr" id="f-stage"><span>Stage</span></div>
+  <div class="fr" id="f-theme"><span>Theme</span></div>
+  <div class="fr" id="f-region"><span>Where</span></div>
+  <div class="fr" id="f-more"><span>Also</span><input id="q" type="search" placeholder="Search labs, people, places" aria-label="Search"></div>
+ </div>
+</nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.c svg{width:calc(100% + 36px);margin:-18px -18px 4px;height:auto;display:block}
+.c{overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.c.fit{border-color:var(--acc)}
+.c h3{margin:0;font-size:19px;line-height:1.25}
+.org{color:var(--mute);font-size:14px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.t.me{background:var(--acc);color:#fff}
+.t.sg{background:var(--sup);color:#fff}
+.c p{margin:0}
+.c .how{font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.when{font-size:14px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.star{min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0 12px}
+.star[aria-pressed=true]{background:var(--sup);border-color:var(--sup);color:#fff}
+#empty{display:none;padding:24px;text-align:center;color:var(--mute)}
+</style>
+<main class="band">
+ <div class="wrap">
+  <h2 id="count">Opportunities</h2>
+  <p class="note">Orange outlines mark the strongest fits for a mechanical engineer. I collected these from official websites in December 2026. Deadlines change every year, so check each link before applying.</p>
+  <div class="grid" id="grid"></div>
+  <p id="empty">Nothing matches. Clear a filter or search Eureka directly.</p>
+ </div>
+</main>
+
+<style>
+.spot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.spot .mg{background:light-dark(#3d4f1e,#1f2a10);color:#f3f6e8}
+.spot>div{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.spot .tw{background:light-dark(#0f5a4f,#0b3a33);color:#eaf6f2}
+.spot .au{background:light-dark(#b8431c,#5a2214);color:#fff1e6}
+.spot h2{font-size:clamp(24px,3.4vw,34px)}
+.spot ol{margin:8px 0 0;padding-left:20px}.spot li{margin-bottom:6px}
+.spot button{margin-top:12px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;font-weight:600}
+@media(max-width:980px){.spot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="spot" aria-label="Taiwan and Australia routes">
+ <div class="tw">
+  <h2>Taiwan route</h2>
+  <p>Several Taiwan groups use acoustic recorders, AI and custom hardware for wildlife monitoring.</p>
+  <ol>
+   <li><b>Now:</b> join RISE in Austin for related acoustic-monitoring experience.</li>
+   <li><b>Summer 2028:</b> a TEEP internship with SILIC or MEIL, with a stipend and Mandarin classes.</li>
+   <li><b>After graduating:</b> a Fulbright Taiwan year, if she is eligible. Otherwise TEEP as a graduate, or grad school.</li>
+  </ol>
+  <button type="button" data-jump="taiwan">Show Taiwan cards</button>
+ </div>
+ <div class="au">
+  <h2>Outback route</h2>
+  <p>Arid-zone restoration in Australia includes fenced reserves, camera-trap AI and Indigenous ranger monitoring.</p>
+  <ol>
+   <li><b>Any trip:</b> volunteer on an AWC survey to meet people working there.</li>
+   <li><b>After graduating:</b> the 12-week paid Arid Recovery internship, pitched around field tech.</li>
+   <li><b>Grad level:</b> Fulbright Australia with a desert ecology host lab.</li>
+  </ol>
+  <button type="button" data-jump="australia">Show outback cards</button>
+ </div>
+ <div class="mg">
+  <h2>Madagascar route</h2>
+  <p>Most of Madagascar's wildlife is endemic. The dry spiny forest in the south is the closest match to desert work.</p>
+  <ol>
+   <li><b>Short first trip:</b> SEED's 2–8 week forest research camp.</li>
+   <li><b>A semester:</b> SIT Madagascar, ending in her own research project.</li>
+   <li><b>After graduating:</b> a field-tech placement at Centre ValBio, or spiny forest work with Turtle Survival Alliance.</li>
+  </ol>
+  <button type="button" data-jump="madagascar">Show Madagascar cards</button>
+ </div>
+</section>
+
+<style>
+.zh{background:light-dark(#e6f2ee,#0e2621);border-bottom:2px solid var(--line)}
+.zh .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.hrs{display:grid;gap:10px;margin-top:6px}
+.hrs div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.hrs i{display:block;height:26px;border-radius:6px;background:light-dark(#0f5a4f,#5fc2ad);font-style:normal;color:light-dark(#fff,#0e2621);font-size:13px;padding:4px 8px;white-space:nowrap}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.zgrid div{background:var(--card);border-radius:14px;padding:16px;border:2px solid var(--line)}
+.zgrid b{display:block;font-size:17px}
+.zgrid .tc{display:inline-block;margin:6px 0;font-weight:600;color:light-dark(#0f5a4f,#5fc2ad)}
+.zgrid p{margin:4px 0 0;font-size:15px}
+@media(max-width:760px){.zh .lead{grid-template-columns:minmax(0,1fr)}.hrs div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band zh" id="mandarin" aria-label="Learning Mandarin">
+ <div class="wrap">
+  <div class="lead">
+   <div>
+    <h2>Learning Mandarin: time commitment</h2>
+    <p><b>Estimated time commitment.</b> The US Foreign Service Institute puts Mandarin in its hardest group: about <b>2,200 class hours</b> (roughly 88 weeks of full-time study) to reach professional, research-meeting level. Everyday conversation, like chatting with lab mates, getting around and talking with family, comes much sooner, at roughly <b>350–700 hours</b>. At 5 hours a week, that's about 1½ to 3 years. An immersive summer in Taiwan covers a big part of it.</p>
+    <p class="note">These numbers assume English speakers starting from zero. Taiwan uses traditional characters and mainland China uses simplified. If Taiwan comes first, learn traditional; most learners can pick up simplified afterwards.</p>
+   </div>
+   <div class="hrs" aria-label="Hours to each level">
+    <div><span>Survival basics</span><i style="width:12%">~150 h</i></div>
+    <div><span>Everyday conversation</span><i style="width:30%">350–700 h</i></div>
+    <div><span>Professional (FSI Level 3)</span><i style="width:100%">~2,200 h</i></div>
+   </div>
+  </div>
+  <div class="zgrid">
+   <div><b>Self-study and a tutor</b><span class="tc">Time: 3–5 hrs/week, ongoing</span><p>An app that teaches traditional characters, plus one or two online tutor sessions a week. Starting now covers the basics before Taiwan.</p></div>
+   <div><b>UT first-year Chinese</b><span class="tc">Time: about 5 class hrs/week plus homework, per semester</span><p>Structured practice with tones and characters, for credit. Check the UT course schedule to see whether it fits beside ME courses.</p></div>
+   <div><b><a href="https://asia.ucla.edu/apc/article/281519">Huayu Enrichment Scholarship</a></b><span class="tc">Time: 2 months (summer) to 3–12 months, full-time</span><p>Taiwan's Ministry of Education pays for Mandarin study at university language centers in Taiwan, and beginners can apply. Recent listings show NT$28,000/month. In 2026 the summer deadline was March 31. She can't apply if she has already studied for a degree in Taiwan.</p></div>
+   <div><b><a href="https://clscholarship.org/">Critical Language Scholarship (Chinese)</a></b><span class="tc">Time: 8–10 weeks, intensive, summer</span><p>Fully funded by the State Department for currently enrolled US students. The summer 2027 round closed Nov 17, 2026, so aim for summer 2028 with a mid-November 2027 deadline. Sites are assigned and may not be in Taiwan.</p></div>
+   <div><b>TEEP internship + classes</b><span class="tc">Time: 2–6 months, part-time classes alongside lab work</span><p>Many TEEP programs include Mandarin classes, so she can do research and study the language on the same trip.</p></div>
+  </div>
+ </div>
+</section>
+
+</details>
+
+<style>
+.road{background:var(--card);border-block:2px solid var(--line)}
+.lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.lane div{border-top:6px solid var(--acc);padding:12px 14px 0 0}
+.lane div:nth-child(2){border-color:light-dark(#e07a3f,#ff9a5c)}.lane div:nth-child(3){border-color:var(--sup)}.lane div:nth-child(4){border-color:var(--ink)}
+.lane b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:20px}
+.lane small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.lane ul{margin:0;padding-left:18px;font-size:15px}
+@media(max-width:820px){.lane{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}}
+@media(max-width:480px){.lane{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band road">
+ <div class="wrap">
+  <h2>Timeline from now to after graduation</h2>
+  <div class="lane">
+   <div><b>Spring 2027</b><small>Get into a lab</small><ul><li>Join a UT lab (RISE, Project AVES, MAS Lab)</li><li>Apply to desert REUs and NPS/SCA internships</li><li>Plan Cockrell summer or Maymester abroad</li></ul></div>
+   <div><b>Summer–Fall 2027</b><small>Field season and the first fellowship applications</small><ul><li>REU, field season or summer abroad</li><li>Oct: NSF GRFP (first try)</li><li>Oct 15–Nov 30: DAAD RISE for summer 2028</li></ul></div>
+   <div><b>2028</b><small>Senior year</small><ul><li>Summer TEEP lab internship in Taiwan, or DAAD RISE</li><li>Capstone on a conservation device</li><li>Fall: grad apps, GRFP (second try), Fulbright</li></ul></div>
+   <div><b>2029 onward</b><small>After graduation</small><ul><li>Fulbright in Taiwan or Australia, or the Arid Recovery internship</li><li>Grad school, or</li><li>Conservation tech job via WILDLABS, SCA or NPS</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.plan{background:var(--ink);color:var(--bg)}
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:2px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:10px}
+.steps b{color:light-dark(#ffb08a,#c9401a);font-family:Archivo,sans-serif;font-stretch:112%}
+pre{white-space:pre-wrap;background:color-mix(in srgb,var(--bg) 10%,transparent);padding:16px;border-radius:12px;font:15px/1.5 Inter,sans-serif;margin:8px 0}
+#copy{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:light-dark(#ffb08a,#c9401a);color:light-dark(#2a1710,#fff);cursor:pointer;font-weight:600}
+@media(max-width:820px){.plan .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band plan" id="plan">
+ <div class="wrap">
+  <div>
+   <h2>Plan for the next 90 days</h2>
+   <ol class="steps">
+    <li><b>Late Dec</b><span>Star 5–8 cards. Read one recent paper or news story from each lab so the email can mention it.</span></li>
+    <li><b>Early Jan</b><span>Go to an Office of Undergraduate Research info session (FAC 33, 512-471-7152). They recommend going before contacting faculty.</span></li>
+    <li><b>Jan wk 1–2</b><span>Email the UT labs before the semester gets busy, and send one polite follow-up after 10 days. Also apply to NPS internships, which usually close in early February.</span></li>
+    <li><b>Feb–Mar</b><span>Apply to the desert REUs. Cockrell study-abroad applications for summer are due March 1.</span></li>
+    <li><b>Spring</b><span>Ask about earning credit for lab work, either ME 377K or UGS 310/320. See the courses page.</span></li>
+   </ol>
+  </div>
+  <div>
+   <h2>Cold email</h2>
+   <pre id="tpl">Subject: Mechanical engineering senior who wants to do fieldwork on [project], Spring 2027
+
+Dear Dr. [Last name],
+
+I'm a mechanical engineering senior at UT (graduating Fall 2028) and I'm interested in conservation technology in arid ecosystems. I read about [specific project or paper], and I'm especially curious about [one specific question].
+
+I'm most interested in field-based work: deploying, maintaining and fixing equipment on site, and collecting data. I can also help with [CAD and prototyping / weatherproof sensor housings]. I've sewn waterproof gear from Dyneema and canvas, I maintain my own van, and I work as a guide on multi-day trips, so I'm comfortable with long field days and remote logistics.
+
+Would you have time for a short meeting, or is there a graduate student I could talk to about undergraduate roles this spring or summer? I've attached my resume.
+
+Thank you,
+Your name</pre>
+   <button id="copy" type="button">Copy template</button> <span id="cmsg" class="note" style="color:inherit"></span>
+  </div>
+ </div>
+</section>
+</div>
+
+<div id="v-courses" hidden>
+<style>
+.ch{background:linear-gradient(light-dark(#f7b267,#3b1e2b),light-dark(#f4e3c6,#1b120e))}
+.ch p{max-width:62ch;font-size:17px}
+.pitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pitch div{background:var(--card);border-radius:14px;padding:18px;border:2px solid var(--line)}
+.pitch b{display:block;font:800 22px/1.1 Archivo,sans-serif;font-stretch:112%;color:var(--acc);margin-bottom:6px}
+@media(max-width:760px){.pitch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band ch">
+ <div class="wrap">
+  <h1>Mech E courses and conservation work</h1>
+  <p>The BSME is 126 hours, and most required courses apply to field equipment. Aim one course project per semester at a conservation problem and choose Career Gateway Electives that fit.</p>
+  <div class="pitch">
+   <div><b>Design</b>Hardware that works outdoors: enclosures, sensors and power, from 302, 338, 340 and 344.</div>
+   <div><b>Data</b>Measurement and statistics from 335, the labs and 318M, for defensible field data.</div>
+   <div><b>Field experience</b>Guiding, climbing, van repair and sewing gear.</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+td:first-child small{display:block;font-weight:400;color:var(--mute);white-space:normal}
+tr.hi td{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Required courses and how to use them</h2>
+  <p class="note">Course list from UT's BSME catalog. Highlighted rows are most relevant. Recent catalogs list capstone as ME 466E, and older plans split it into ME 266K and 266P.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Course</th><th>Conservation use</th><th>Project to aim for</th><th>What it proves</th></tr></thead><tbody id="ctab"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.cge{background:var(--card);border-block:2px solid var(--line)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
+.cg div{border-left:5px solid var(--sup);padding:4px 0 4px 14px}
+.cg b{display:block}
+</style>
+<section class="band cge">
+ <div class="wrap">
+  <h2>Career Gateway Electives to pick</h2>
+  <p>The degree includes 12 hours of Career Gateway Electives, grouped into tracks. These are the closest matches to her goals. Offerings change each semester, so check the current list with an ME advisor.</p>
+  <div class="cg" id="cge"></div>
+ </div>
+</section>
+
+<style>
+.xp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
+.xp div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.xp b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:20px;display:block;margin-bottom:4px}
+.xp p{margin:6px 0 0}
+.xp em{font-style:normal;color:var(--acc);font-weight:600}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Existing experience</h2>
+  <p>How each skill relates to field research.</p>
+  <div class="xp" id="xp"></div>
+ </div>
+</section>
+
+<style>
+.chk{background:var(--ink);color:var(--bg)}
+.chk ol{columns:2 300px;column-gap:40px;padding-left:22px;margin:0}
+.chk li{break-inside:avoid;margin-bottom:10px}
+</style>
+<section class="band chk">
+ <div class="wrap">
+  <h2>Before graduating, have these</h2>
+  <ol>
+   <li>One field-tested build, such as a weatherproof sensor housing, with photos and a one-page write-up</li>
+   <li>At least a semester in a lab, ideally with a poster at UT Research Week</li>
+   <li>A capstone project with a conservation client: a lab, the Wildflower Center or a park</li>
+   <li>Three faculty or supervisors who know her well enough to write strong letters</li>
+   <li>A portfolio site with her builds, field photos and short films</li>
+   <li>A WILDLABS profile, plus a post sharing one of her builds</li>
+   <li>An NSF GRFP application by October of her final undergraduate year</li>
+   <li>One experience abroad (Maymester, EWB or DAAD RISE) if she's aiming for a Fulbright</li>
+  </ol>
+ </div>
+</section>
+</div>
+
+<div id="v-start" hidden>
+<style>
+.sh{background:linear-gradient(light-dark(#f7b267,#3b1e2b),light-dark(#f4e3c6,#1b120e))}
+.sh p{max-width:62ch;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jump a{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 16px;text-decoration:none;color:var(--ink);font-weight:600}
+.sec{border-bottom:2px solid var(--line)}
+.sec:nth-of-type(even){background:var(--card)}
+.drafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:12px}
+.dr{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.dr h3{margin:0 0 4px;font-size:18px}
+.dr .ns{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.dr pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:8px 0;background:none;padding:0}
+.cp{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-weight:600}
+.dl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+.dl li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.dl b{font-family:Archivo,sans-serif;font-stretch:112%}
+.dl small{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.two ul,.two ol{padding-left:20px;margin:6px 0}
+.two li{margin-bottom:6px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:12px}
+.ph div{border-left:5px solid light-dark(#0f5a4f,#5fc2ad);padding:4px 0 4px 14px}
+.ph b{display:block}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.dl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band sh">
+ <div class="wrap">
+  <h1>First steps</h1>
+  <p>The dates are estimates from past cycles, so check each one on the official site.</p>
+  <div class="jump"><a href="#start" data-to="s-dates">Deadlines</a><a href="#start" data-to="s-build">Starter build</a><a href="#start" data-to="s-resume">Resume bullets</a><a href="#start" data-to="s-zh">Mandarin plan</a><a href="#start" data-to="s-grfp">GRFP outline</a></div>
+ </div>
+</header>
+
+
+<section class="band sec" id="s-dates">
+ <div class="wrap">
+  <h2>Deadlines for the next two years</h2>
+  <p class="note">Based on dates from the last cycle. Programs move their dates every year, so confirm on each official page. These are also in the calendar file shared in the chat.</p>
+  <ul class="dl" id="dates"></ul>
+ </div>
+</section>
+
+<section class="band sec" id="s-build">
+ <div class="wrap">
+  <h2>Starter build: desert housing for an acoustic recorder</h2>
+  <p>A small spring project at Texas Inventionworks that shows design, fabrication and field testing.</p>
+  <div class="two">
+   <div>
+    <h3>What it has to survive</h3>
+    <ul>
+     <li>Desert heat, around 45 °C air and much hotter in direct sun, without the electronics overheating</li>
+     <li>Wind-driven dust and the occasional downpour, with the microphone still able to pick up sound</li>
+     <li>UV exposure for a full season without the plastic getting brittle</li>
+     <li>Mounting on a post, tree or rock face, and one-handed servicing while wearing gloves</li>
+     <li>Holding a small open-source recorder (such as an AudioMoth-class board) and batteries</li>
+    </ul>
+    <h3>Build steps</h3>
+    <ol>
+     <li>CAD a two-part shell with a gasket and a hinge or latch (ME 302, 338)</li>
+     <li>Print a few versions in UV-stable filament such as ASA or PETG, in white and in tan (ME 334)</li>
+     <li>Sew a Dyneema or canvas sun fly that shades the housing and lets air through (her own skill)</li>
+     <li>Add a membrane-covered mic port so sound gets in and water doesn't</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Test plan</h3>
+    <ol>
+     <li><b>Heat:</b> put a temperature logger inside each version and leave them in full sun, with and without the fly. Plot the internal temperature (ME 339).</li>
+     <li><b>Water:</b> spray with a hose and check for water inside. Then dust it with fine sand and test again.</li>
+     <li><b>Sound:</b> play the same calls at a fixed distance and compare recordings with and without the housing (ME 335 statistics).</li>
+     <li><b>Field:</b> if a lab gives permission, deploy it for two weeks at one of their sites and log battery life and any failures.</li>
+    </ol>
+    <h3>What she ends up with</h3>
+    <ul>
+     <li>A one-page write-up with photos and three charts</li>
+     <li>A portfolio item, a GRFP talking point, and something to show at RISE, AVES or SILIC</li>
+     <li>Optionally, the CAD files posted openly and shared on WILDLABS</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="s-resume">
+ <div class="wrap">
+  <h2>Resume bullets for field-tech roles</h2>
+  <p class="note">A starting point drafted without her resume. She should fill in the blanks (___) with real numbers and dates and delete anything that doesn't fit. Put field skills near the top.</p>
+  <div class="two">
+   <div>
+    <h3>Field and leadership</h3>
+    <ul>
+     <li>Guide, ___: led ___ multi-day trips for groups of up to ___. Handled route planning, risk management and remote logistics.</li>
+     <li>Lead climber: comfortable with rope systems, anchors and working at height (useful for installing sensors on trees and cliffs).</li>
+     <li>Ultramarathon runner: used to long days in heat and remote terrain.</li>
+    </ul>
+    <h3>Hands-on building</h3>
+    <ul>
+     <li>Designed and sewed a waterproof canvas case for film cameras, plus bags in Dyneema composite fabric (pattern design, seam sealing, hardware).</li>
+     <li>Maintain and repair my own camper van, including diagnosing electrical and engine problems.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Engineering</h3>
+    <ul>
+     <li>Mechanical engineering, UT Austin, expected Fall 2028. Relevant coursework: Mechatronics (340), Materials (334), Engineering Statistics (335), Design and Graphics (302).</li>
+     <li>Project, spring 2027: designed and field-tested a desert-resistant housing for an acoustic recorder. Cut internal temperature by ___ °C in full sun.</li>
+     <li>Tools: CAD (___), 3D printing, machine shop at Texas Inventionworks, Python/MATLAB.</li>
+    </ul>
+    <h3>Communication</h3>
+    <ul>
+     <li>Film photography and video: documenting fieldwork and sharing science with the public.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="s-zh">
+ <div class="wrap">
+  <h2>Mandarin plan: about 4–5 hrs/week</h2>
+  <p>Goal: everyday conversation (roughly 350–700 hours) before a Taiwan trip in 2028. This plan adds up to about 390 hours by mid-2028. It uses traditional characters throughout, since that's what Taiwan uses.</p>
+  <div class="ph">
+   <div><b>Jan–May 2027 · ~4 hrs/wk (~80 h)</b>Two weeks on pinyin and tones first. Then 15 minutes a day in an app that teaches traditional characters, plus one online tutor session a week focused on speaking.</div>
+   <div><b>By Mar 31, 2027 · decide on summer</b>Apply for the 2-month Huayu summer scholarship (deadline was March 31 last cycle). About 160 hours of instruction. If not, keep doing 5 hrs/week (~60 h).</div>
+   <div><b>Fall 2027–spring 2028 · ~5 hrs/wk (~150 h)</b>Take UT first-year Chinese if it fits her schedule. If not, keep going with the tutor. Apply for the Critical Language Scholarship by mid-November 2027, or save summer 2028 for a TEEP internship.</div>
+   <div><b>Summer 2028 · in Taiwan</b>A TEEP internship with Mandarin classes, or a CLS summer.</div>
+  </div>
+  <p class="note">If she already knows some Mandarin, a tutor can place her at the right level.</p>
+ </div>
+</section>
+
+<section class="band sec" id="s-grfp">
+ <div class="wrap">
+  <h2>NSF GRFP research plan outline (fall 2027 application)</h2>
+  <p class="note">A starting point built from the starter project and her field interests. She'll fill it in with what she learns in a lab this spring.</p>
+  <div class="two">
+   <div>
+    <h3>Working title</h3>
+    <p>Field-hardened, low-power acoustic monitoring stations for arid-land wildlife</p>
+    <h3>The problem</h3>
+    <p>Recorders and camera traps help track species, but in deserts they often fail from heat, dust, UV and flash floods. That leaves holes in the data where monitoring matters most. This is a mechanical engineering problem that ecologists face but rarely get to work on directly.</p>
+    <h3>Aims</h3>
+    <ol>
+     <li><b>Design:</b> make passive thermal and dust protection that keeps the electronics in their safe temperature range and doesn't muffle the sound.</li>
+     <li><b>Field test:</b> compare the designs at a Chihuahuan Desert site (through an REU, a UT field station or a partner lab) and measure uptime, internal temperature and how well species are detected.</li>
+     <li><b>Share:</b> publish the designs as open hardware and test them with rangers or field teams.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Intellectual merit</h3>
+    <ul><li>Shows how housing design affects data quality in extreme environments, connecting heat transfer and materials with bioacoustics.</li></ul>
+    <h3>Broader impacts</h3>
+    <ul>
+     <li>Open-source designs that low-budget conservation groups can build</li>
+     <li>Outreach through guiding and short films about field engineering</li>
+     <li>Collaboration with land managers, including Indigenous ranger programs where invited</li>
+    </ul>
+    <h3>Schedule to get there</h3>
+    <ul>
+     <li>Spring 2027: starter build and a lab position (creates the preliminary data)</li>
+     <li>Summer 2027: field season or REU</li>
+     <li>Aug–Sep 2027: draft the essays and line up three recommenders</li>
+     <li>Late Oct 2027: submit (engineering was due Oct 23 last cycle)</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+</div>
+
+<footer class="band" style="font-size:14px;color:var(--mute)">
+ <div class="wrap">Find more at <a href="https://eureka.utexas.edu/">Eureka</a> (search "ecology", "sensor", "drought" or "landscape"), <a href="https://wildlabs.net/">WILDLABS</a> and <a href="https://fieldstations.utexas.edu/">UT field stations</a>. Starred cards are saved only in this browser.</div>
+</footer>
+
+<script>
+{
+const D=[
+{s:"now",n:"RISE: Resilient Species and Ecosystems",o:"Planet Texas 2050 · Liberal Arts, Jackson School, Walker Mech E",k:"Lab",th:["tech","field"],me:1,
+ why:"Statewide network of acoustic and visual sensors, with AI to identify species such as the golden-cheeked warbler. Preston Wilson from Walker Mechanical Engineering is on the team.",
+ how:"Email Prof. Wilson. Offer help building and weatherproofing sensors for field deployment.",when:"Spring or summer 2027",u:"https://bridgingbarriers.utexas.edu/planet-texas-2050/projects/resilient-species-and-ecosystems"},
+{s:"now",n:"Project AVES",o:"Nuclear and Applied Robotics Group (Cockrell)",k:"Lab",th:["tech"],me:1,
+ why:"An autonomous device that monitors environmental conditions and bird populations across different ecosystems. It's listed under the group's undergraduate research.",
+ how:"Ask whether AVES needs help with mechanical design, enclosures or field testing.",when:"Spring or summer 2027",u:"https://sites.utexas.edu/nrg/aves/"},
+{s:"now",n:"Field sensing with Keitt and Abelson",o:"Integrative Biology",k:"Lab",th:["tech","field"],me:1,
+ why:"They study how camera traps, audio recorders and field data stations are changing biology fieldwork.",
+ how:"Offer to help deploy and maintain sensor stations in the field. Ask around for a warm introduction before emailing.",when:"Spring or summer 2027",u:"https://cns.utexas.edu/news/features/technological-leaps-help-biologists-study-quickly-changing-landscapes"},
+{s:"now",n:"Brackenridge Field Lab assistant",o:"UT field station, 2907 Lake Austin Blvd",k:"Paid job",th:["field"],me:0,
+ why:"Undergraduate assistant jobs in an invasive grassland group, plus a long-running drought experiment that uses rain-out shelters. One past posting was 8–15 hrs/week.",
+ how:"Watch the BFL undergraduate page and HireUTexas.",when:"Rolling",u:"https://bfl.cns.utexas.edu/research/undergraduate-research"},
+{s:"now",n:"Ecosystem Design Group",o:"Lady Bird Johnson Wildflower Center · School of Architecture",k:"Lab",th:["arch","field"],me:1,
+ why:"Applies ecology to landscape and building design, including green roofs and low-water native landscapes. They work alongside architects and engineers.",
+ how:"Check the Wildflower Center's jobs and internships page, then email the research team.",when:"Spring or summer 2027",u:"https://fieldstations.utexas.edu/field-stations/wildflower-center"},
+{s:"now",n:"Danelle Briscoe: living architecture",o:"School of Architecture",k:"Lab",th:["arch"],me:1,
+ why:"Designed UT's drought-adapted honeycomb living wall with the Wildflower Center and has researched it since.",
+ how:"Email about structure, irrigation or monitoring work on living walls.",when:"Spring 2027",u:"https://soa.utexas.edu/news/other-nature-exhibit-explores-new-approaches-integrating-natural-systems-built-environment"},
+{s:"now",n:"Architected Materials (NACRE)",o:"UT MAS Lab",k:"Lab",th:["arch","tech"],me:1,
+ why:"Coastal infrastructure that combines advanced manufacturing, architected materials and ecological design to protect communities and restore ecosystems.",
+ how:"Check the lab's Join page. Mention fabrication experience.",when:"Spring or summer 2027",u:"https://sites.utexas.edu/utmaslab/research/"},
+{s:"now",n:"Jha Lab: pollinators and AI",o:"Integrative Biology",k:"Lab",th:["tech","field"],me:0,
+ why:"Studies plant–pollinator networks. A past undergraduate imaged pollen to build a pollen-recognition AI.",
+ how:"Search 'Jha' on Eureka.",when:"Spring or summer 2027",u:"https://eureka.utexas.edu/"},
+{s:"now",n:"FLARE-X wildfire drones",o:"Luis Sentis · Aerospace Engineering",k:"Lab",th:["tech"],me:1,
+ why:"Autonomous drones that detect and put out high-risk wildfires.",
+ how:"Email the Sentis lab about airframe or payload work.",when:"Spring or summer 2027",u:"https://www.ae.utexas.edu/news?start=20"},
+{s:"now",n:"Chihuahuan Desert Biodiversity REU",o:"UT El Paso · Indio Mountains Research Station",k:"Summer REU",th:["desert","field"],me:0,
+ why:"10-week NSF summer program on a 40,000-acre desert field station, with more than 10 faculty projects to choose from.",
+ how:"The current NSF grant ends March 2027, so confirm a 2027 cohort is running.",when:"Apply Feb–Mar",u:"https://www.utep.edu/couri/cdb-reu/"},
+{s:"now",n:"Jornada Basin LTER REU",o:"NMSU · Chihuahuan Desert, New Mexico",k:"Summer REU",th:["desert","field"],me:0,
+ why:"Long-term desert research on shrub encroachment, biocrusts and dryland soils.",
+ how:"Application asks for resume and transcripts. Mentors encourage applicants to contact them first.",when:"Apply in late winter",u:"https://lter.jornada.nmsu.edu/"},
+{s:"now",n:"Texas Inventionworks",o:"Cockrell maker space",k:"Resource",th:["tech"],me:1,
+ why:"Where she could prototype sensor housings and field gear. A built prototype makes a strong cold email.",
+ how:"Get trained on the tools in January.",when:"Any time",u:"https://cockrell.utexas.edu/student-life/research-and-projects/"},
+{s:"now",n:"Eureka database and OUR advising",o:"Office of Undergraduate Research · FAC 33 · 512-471-7152",k:"Resource",th:["tech","desert","arch","field"],me:0,
+ why:"UT's searchable database of faculty research and undergraduate projects, plus info sessions and advising.",
+ how:"Search 'drought', 'sensor', 'landscape', 'arid'.",when:"Any time",u:"https://eureka.utexas.edu/"},
+
+{s:"abroad",r:"germany",n:"DAAD RISE Germany",o:"German Academic Exchange Service",k:"Summer research",th:["tech","field"],me:1,
+ why:"Paid summer research at top German universities and institutes for undergraduate engineers, sophomore year and up. Placements last up to 3 months and labs work in English.",
+ how:"Applications open Oct 15 and close Nov 30. The summer 2027 round just closed, so aim for summer 2028 and search the database for environmental or field-sensing projects.",when:"Apply Oct 15–Nov 30, 2027",u:"https://www.daad.de/rise/en/"},
+{s:"abroad",r:"global",n:"Cockrell study abroad",o:"International Engineering Education (IEE) · EER 2.608",k:"Program",th:["tech"],me:1,
+ why:"Faculty-led Maymesters, 8-week summer programs with internships, and semester exchanges at 35+ partner universities. Past courses include building solar-powered water filtration for rural Kenya.",
+ how:"Summer and fall applications are due March 1, spring by October 1. Ask whether a required ME course can be taken abroad so it doesn't delay graduation.",when:"Apply by Mar 1",u:"https://cockrell.utexas.edu/student-life/study-abroad/"},
+{s:"abroad",r:"global",n:"Engineers Without Borders",o:"EWB-USA · student chapters",k:"Volunteer",th:["tech","arch"],me:1,
+ why:"Student and professional teams design and build sustainable engineering projects with partner communities around the world. Good practice in fieldwork and design with real constraints.",
+ how:"Join UT's chapter and volunteer for a project with a site trip, ideally water or energy work in a dry region.",when:"Join any semester",u:"https://ewb-usa.org/"},
+{s:"abroad",r:"global",n:"Fulbright U.S. Student Program",o:"US State Department · UT Fulbright advising",k:"Post-grad year",th:["tech","desert","arch","field"],me:0,
+ why:"A funded year of research or study abroad after the bachelor's. Taiwan and Australia have their own cards on this page. Other options include desert conservation tech in Chile, Israel or Morocco.",
+ how:"Applications need a completed bachelor's degree before the grant starts. The current national deadline was October 6, 2026, so she'd likely apply in fall 2028 for 2029–30.",when:"Apply fall 2028",u:"https://global.utexas.edu/abroad/fulbright/opportunities-ut-students"},
+
+{s:"grad",n:"NSF Graduate Research Fellowship",o:"National Science Foundation",k:"Fellowship",th:["tech","desert","arch","field"],me:1,
+ why:"Three years of funding spread over five, with a $37,000 annual stipend, for research-based master's or PhD programs. Expected awards are down to about 1,500 this cycle.",
+ how:"Engineering applications were due October 23 this year. She can apply in fall 2027 and again in fall 2028 while still an undergraduate. A field-tested build makes a strong research plan.",when:"Apply each October",u:"https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation"},
+{s:"grad",n:"UT integrated BSME/MSE",o:"Walker Mechanical Engineering",k:"Degree",th:["tech"],me:1,
+ why:"Earn both degrees in about five years, with graduate courses during senior year. Stay at UT and continue in RISE or a similar lab.",
+ how:"The application usually starts in the second term of junior year, and research experience counts. Ask ME advising if she's still eligible.",when:"Ask advising now",u:"https://catalog.utexas.edu/undergraduate/programs/mechanical-engineering-bsme-mse/"},
+{s:"grad",n:"Georgia Tech: conservation tech",o:"Woodruff School of Mechanical Engineering",k:"Grad lab",th:["tech"],me:1,
+ why:"An engineering–biology group that wrote a field guide to how conservation tools get built, and also made SlothBot, a slow, energy-efficient monitoring robot.",
+ how:"Read the 'Conservation Tools' paper, then email its authors about master's or PhD openings.",when:"Apply fall 2028",u:"https://arxiv.org/abs/2301.01103v1"},
+{s:"grad",n:"MS in Conservation Technology",o:"Florida Institute of Technology",k:"Degree",th:["tech","field"],me:0,
+ why:"Combines ecology with technical training in GIS, ecological modeling and conservation genetics. More biology-heavy than an engineering master's.",
+ how:"An option if she wants more ecology than an engineering MS.",when:"Apply fall 2028",u:"https://www.fit.edu/programs/conservation-technology-ms/"},
+
+{s:"abroad",r:"taiwan",n:"TEEP research internship",o:"Taiwan Ministry of Education · universities across Taiwan",k:"Paid internship",th:["tech","field"],me:1,
+ why:"Taiwan's government program for 2–6 month research internships in university labs, with a monthly stipend of up to NT$15,000 and Mandarin classes. Recent graduates can apply too.",
+ how:"Browse the TEEP site for engineering or ecology labs, then email the professor directly. Eligibility excludes anyone who has already studied in Taiwan. Check the eligibility rules on the TEEP site.",when:"Summer 2028, or right after graduation",u:"https://teep.studyintaiwan.org/"},
+{s:"abroad",r:"taiwan",n:"SILIC: AI for Taiwan's wildlife sounds",o:"National Sun Yat-sen University · Endemic Species Research Institute",k:"Lab to target",th:["tech","field"],me:1,
+ why:"An AI tool that identifies 169 native species, including 137 birds, from automated recorders placed in Yushan National Park's mountain forests. Similar work to RISE.",
+ how:"Ask the SILIC team to host her for TEEP or Fulbright and offer recorder hardware work. Experience with RISE in Austin would carry over directly.",when:"Contact 2027–28",u:"https://github.com/RedbirdTaiwan/silic"},
+{s:"abroad",r:"taiwan",n:"Wildlife-monitoring engineering in Taiwan",o:"MEIL · biodiv.tw",k:"Lab to target",th:["tech"],me:1,
+ why:"Turns ecology research needs into hardware and software for wildlife monitoring, human–wildlife conflict and conservation fieldwork. This is the closest match in Taiwan to what a mechanical engineer does in conservation.",
+ how:"Email the team about a TEEP placement or a Fulbright affiliation letter.",when:"Contact 2027–28",u:"https://meil.biodiv.tw/people/tseng-wei"},
+{s:"grad",r:"taiwan",n:"Academia Sinica Biodiversity Research Center",o:"Taipei · soundscape ecology and remote sensing",k:"Grad / research",th:["tech","field"],me:0,
+ why:"Combines remote sensing, acoustic monitoring and biodiversity data to track how ecosystems change. It's Taiwan's leading research institute.",
+ how:"Fulbright has a separate Academia Sinica award, but it's for doctoral-level applicants and needs an invitation letter. As a graduate, she'd go through the Open award with an Academia Sinica host instead.",when:"Later",u:"https://www.canr.msu.edu/people/mao-ning-tuanmu"},
+{s:"after",r:"taiwan",n:"Fulbright Taiwan Open Study/Research",o:"Foundation for Scholarly Exchange (Fulbright Taiwan)",k:"Post-grad year",th:["tech","desert","arch","field"],me:1,
+ why:"A 10-month research grant in Taiwan, open to all fields. It could pair Taiwan with conservation tech, for example acoustic monitoring with SILIC or human–wildlife conflict devices.",
+ how:"Check Fulbright Taiwan's eligibility rules before applying. TEEP or a direct lab placement are alternatives.",when:"Apply fall 2028",u:"https://us.fulbrightonline.org/countries/east-asia-pacific/taiwan/1596"},
+
+{s:"after",r:"australia",n:"Arid Recovery Conservation Internship",o:"Arid Recovery · Roxby Downs, South Australian outback",k:"Paid internship",th:["desert","field","tech"],me:0,
+ why:"A 12-week paid internship on a 123 km² arid-zone reserve that has Australia's largest fenced area free of feral cats, foxes and rabbits. One past intern built an AI and remote-camera system to identify individual quolls.",
+ how:"The 2026 listing required a science or natural resource management bachelor's and closed in late February. Ask whether they'd take an engineer for camera, tracking or fence-monitoring tech. Bringing her own car is recommended, which suits her.",when:"Apply ~Feb, after graduation",u:"https://aridrecovery.org.au/support-us/internships"},
+{s:"abroad",r:"australia",n:"Australian Wildlife Conservancy field volunteering",o:"AWC sanctuaries · arid and semi-arid Australia",k:"Volunteer",th:["desert","field"],me:0,
+ why:"Short volunteer stints helping ecologists with fauna and bird surveys and servicing camera traps. Bowra, in the outback, runs monthly arid-zone bird surveys.",
+ how:"Make a profile on AWC's volunteer portal and pick a survey that fits a trip. Volunteers usually bring their own food and gear.",when:"Any trip to Australia",u:"https://australianwildlife.org/support-us/volunteer"},
+{s:"grad",r:"australia",n:"Fulbright Australia postgraduate",o:"Australian-American Fulbright Commission",k:"Fellowship",th:["desert","tech","field"],me:1,
+ why:"Funds Americans for a graduate degree or research in Australia. A strong pitch would pair engineering with the Arid Zone Monitoring Project, which combines Indigenous tracking expertise with scientific analysis.",
+ how:"Find a host, such as the University of Sydney's Desert Ecology Research Group, and apply through the U.S. Fulbright cycle (October).",when:"Apply fall 2028",u:"https://www.fulbright.org.au/us-applicants/"},
+
+{s:"abroad",r:"madagascar",n:"SIT Madagascar: Biodiversity and Natural Resource Management",o:"SIT Study Abroad · Fort Dauphin and field sites",k:"Semester abroad",th:["field","desert"],me:0,
+ why:"A semester of field-based study across rainforest, coastal and dry southern ecosystems, ending in an independent research project or internship. Taught in English and French.",
+ how:"Costs about $21,700 and gives transfer credit. Ask Texas Global and ME advising whether it fits her degree plan, possibly as a semester where she also takes ME courses online, or in place of an elective.",when:"Fall or spring semester",u:"https://studyabroad.sit.edu/program/fall-2026-madagascar-biodiversity-and-natural-resource-management"},
+{s:"abroad",r:"madagascar",n:"Centre ValBio research station",o:"Stony Brook University · Ranomafana National Park",k:"Research station",th:["field","tech"],me:1,
+ why:"A major Madagascar research station that over 100 researchers visit each year, for projects lasting weeks to decades. Rainforest, not desert.",
+ how:"Pitch a short placement around field tech, such as recorders, camera traps or solar power for remote camps. Volunteer needs are posted on their social media. Visiting researchers are asked to support a Malagasy student.",when:"After graduation, or a summer",u:"https://www.stonybrook.edu/commcms/centre-valbio/"},
+{s:"abroad",r:"madagascar",n:"SEED Madagascar Conservation Research Programme",o:"Sainte Luce littoral forest, southeast Madagascar",k:"Volunteer",th:["field"],me:0,
+ why:"2–8 week stints at a forest research camp, surveying lemurs, reptiles and amphibians in one of the last remaining coastal forests. Starts in January, April, July and October.",
+ how:"Costs from about £795 plus travel.",when:"Jan, Apr, Jul or Oct",u:"https://www.goabroad.com/providers/seed-madagascar/programs/volunteer-conservation-research-program-196101"},
+{s:"after",r:"madagascar",n:"Spiny forest: Madagascar's dry south",o:"Turtle Survival Alliance · Seacology partners",k:"Orgs to contact",th:["desert","field","tech"],me:0,
+ why:"Southern Madagascar's dry spiny forest is the island's driest habitat, and more than 80% of it has been cut, mostly for charcoal. New protected areas need patrol gear, plant nurseries and monitoring.",
+ how:"Ask Turtle Survival Alliance what field equipment or monitoring help they need. Possible Fulbright project.",when:"Later",u:"https://seacology.org/?p=23263"},
+
+{s:"now",n:"UT Marine Science Institute REU",o:"UTMSI · Port Aransas, Gulf coast",k:"Summer REU",th:["coast","field"],me:0,
+ why:"A 10-week NSF summer program at UT's own marine station, studying coastal change in shallow bays, seagrass beds, mangroves, marshes and the 185,000-acre Mission-Aransas Reserve. A past cycle paid a $5,000 stipend plus room and board.",
+ how:"Apply in late winter. Coastal sensors and water-quality instruments are a natural fit for an engineer. UT also runs a spring Semester by the Sea there for UT undergraduates.",when:"Apply late winter for summer",u:"https://utmsi.utexas.edu/academics/undergraduate-research"},
+{s:"after",n:"Rocky intertidal monitoring (MARINe)",o:"Multi-Agency Rocky Intertidal Network · Pacific coast",k:"Field monitoring",th:["coast","field","tech"],me:1,
+ why:"Long-term tide pool monitoring at more than 200 sites from Mexico to Alaska, run by national parks, universities and other partners. Some parks also leave temperature loggers in the intertidal year-round, which is a hardware problem.",
+ how:"Look for seasonal intertidal technician jobs through NPS parks (Olympic, Cabrillo, Channel Islands) and UC Santa Cruz. Field tech at its most tide-pool-focused.",when:"After graduation, or summers",u:"https://marine.ucsc.edu/overview"},
+{s:"now",n:"Shoals Marine Lab intertidal internship",o:"Appledore Island, Gulf of Maine",k:"Summer internship",th:["coast","field"],me:0,
+ why:"An undergraduate summer research internship on rocky-shore intertidal ecology, with transect and quadrat surveys on a small island field station.",
+ how:"Check the Shoals site for the application window. A good tide pool summer before senior year.",when:"Summer",u:"https://shoalsmarinelaboratory.org/intertidal-ecology-internship"},
+
+{s:"abroad",r:"europe",n:"Station Biologique de Roscoff",o:"Sorbonne Université / CNRS · Brittany, France",k:"Marine station",th:["coast","field"],me:0,
+ why:"A marine station on the Brittany coast with more than 4,000 recorded species. Most of its habitats are reachable at low tide, which makes it a tide pool destination. It hosts field courses from universities in France and abroad.",
+ how:"Ask whether a lab would host a summer undergraduate or graduate. Pair it with DAAD-style funding, or plan it as a master's internship later.",when:"Later",u:"https://www.sb-roscoff.fr/en/roscoff-marine-station"},
+{s:"abroad",r:"polar",n:"UNIS Svalbard summer field courses",o:"University Centre in Svalbard · Norway, 78° N",k:"Field course",th:["field","tech"],me:1,
+ why:"The world's northernmost university, where every course is field-based. Summer courses for bachelor's students, such as the 5-week permafrost field school, include Arctic survival and safety training. It also teaches Arctic technology.",
+ how:"Summer applications have been due March 1. Ask UT Texas Global whether credit transfers. This is the most accessible polar experience for an undergraduate.",when:"Apply by Mar 1 for summer",u:"https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/"},
+{s:"after",r:"polar",n:"Antarctic field teams (USAP)",o:"NSF Polar Programs · research teams and support contract",k:"Field season",th:["field","tech"],me:1,
+ why:"Antarctic fieldwork runs October to February. PIs build their own field teams and often pick students from their field, and the support contractor hires people to run the stations.",
+ how:"Ask UT polar researchers about field-team openings, and watch the Antarctic Support Contract job listings for field and engineering roles.",when:"After graduation",u:"https://usap.gov/jobsandopportunities"},
+
+{s:"abroad",r:"nz",n:"New Zealand DOC volunteering",o:"Department of Conservation · nationwide",k:"Volunteer",th:["field"],me:0,
+ why:"DOC welcomes international visitors as conservation volunteers on bird counts, habitat restoration and wildlife work. At Pūkaha, volunteers have helped track kiwi with telemetry.",
+ how:"Browse the activity listings and line one up with a trip. Short stays are easy to fit in.",when:"Any trip",u:"https://doc.govt.nz/get-involved/volunteer/become-a-doc-volunteer"},
+{s:"after",r:"nz",n:"Research in New Zealand",o:"University of Otago and others",k:"Grad / research",th:["field","coast"],me:0,
+ why:"Otago's summer research scholarships run November to February but are only open to students continuing at a New Zealand university the next year. The usual way in is a semester, a master's or a Fulbright there.",
+ how:"Ask Texas Global about exchange partners in New Zealand. For after graduation, a Fulbright New Zealand or a master's with a coastal or conservation lab is the realistic route.",when:"Later",u:"https://ask.otago.ac.nz/knowledgebase/article/KA-10000544"},
+
+{s:"abroad",r:"china",n:"Duke Kunshan Biodiversity Lab internship",o:"Dr. Binbin Li · southwest China",k:"Field internship",th:["field"],me:0,
+ why:"A past undergraduate intern spent two weeks surveying how grazing affects giant panda habitat in Sichuan and two weeks doing vegetation surveys in Yunnan, followed by remote report writing.",
+ how:"Email the lab about a summer field internship. Her Mandarin study would help a lot here.",when:"Summer",u:"https://brynmawr.edu/news/summer-internship-arya-yue-22"},
+{s:"abroad",r:"china",n:"Middlebury School of the Environment, Yunnan",o:"Middlebury · Yunnan, China",k:"Summer program",th:["field"],me:0,
+ why:"A field-based summer program in a major biodiversity hotspot. Faculty fields include conservation and filmmaking, and one course has students make short environmental films.",
+ how:"Combines her film and conservation interests. Check whether it's currently running and whether UT accepts the credit.",when:"Summer",u:"https://www.middlebury.edu/schools-abroad/node/1212"},
+
+{s:"now",ab:1,n:"Projects with Underserved Communities (PUC)",o:"Cockrell + Social Work + Texas Global · partner communities abroad",k:"Course + trip",th:["tech","arch"],me:1,
+ why:"A yearlong engineering course: design in the fall (ES 277K), build in the spring (ES 277L), then install the project with the partner community abroad in May (ES 177L). Nearly 300 students have worked on projects across four continents since 2009, and UT has a partnership with the International Federation of Red Cross and Red Crescent Societies (IFRC) through the program.",
+ how:"Ask the PUC coordinator which countries the next cohort is working in, since locations change each year. It also counts toward Career Gateway Electives.",when:"Apply in spring for the next fall",u:"https://global.utexas.edu/abroad/programs/service-learning/projects-underserved-communities"},
+{s:"now",ab:1,n:"Casey and Brandl labs: coral reef ecology",o:"UT Marine Science Institute · collaborators in France and Finland",k:"Lab",th:["coast","field"],me:0,
+ why:"UT marine science faculty who worked with French and Finnish researchers on the most complete study yet of coral reef food webs worldwide. A coastal lab with active international partners.",
+ how:"Ask about helping with field gear or instruments at Port Aransas, with a path to their international reef sites later.",when:"Spring or summer 2027",u:"https://global.utexas.edu/news/ut-austin-collaborates-french-and-finnish-researchers-study-coral-reefs-around-world"},
+{s:"now",ab:1,n:"Ryan Lab: túngara frogs in Panama",o:"Integrative Biology · field site in Gamboa, Panama",k:"Lab",th:["field"],me:0,
+ why:"A UT lab with a long-running field site in Gamboa, Panama, which has hosted student interns.",
+ how:"Ask whether field recording or playback equipment work could lead to a Panama field stint.",when:"Spring or summer 2027",u:"https://sites.utexas.edu/the-ryan-lab/people/"},
+{s:"now",ab:1,n:"Koltz Lab: Arctic food webs",o:"Integrative Biology · Arctic field research",k:"Lab",th:["field"],me:0,
+ why:"Studies how climate change is affecting high-latitude food webs, including Arctic wolf spiders. A UT route to polar fieldwork in biology.",
+ how:"Ask whether the lab needs help with field equipment and whether there are future Arctic field seasons.",when:"Spring or summer 2027",u:"https://cns.utexas.edu/news/tag/biodiversity-and-sustainability?page=0"},
+{s:"now",ab:1,n:"UTIG polar groups",o:"UT Institute for Geophysics · Antarctica and Greenland",k:"Lab",th:["field","tech"],me:1,
+ why:"UTIG's glacier and ice research works with international polar programs. Undergraduates have worked as research assistants there.",
+ how:"Ask about engineering-side needs, such as instrument enclosures and field hardware.",when:"Spring 2027",u:"https://ig.utexas.edu/?p=23985"},
+{s:"now",ab:1,n:"Texas Global research abroad",o:"Texas Global · UT's international office",k:"Program",th:["field","tech","coast","desert"],me:0,
+ why:"Helps UT students find and confirm research placements with partner institutions abroad. Its Global Career Launch funding has paid for faculty to bring undergraduates on research trips.",
+ how:"Meet a Texas Global advisor with her shortlist of countries (Europe, New Zealand, China, Madagascar). They can find which partners already work with UT.",when:"Any time",u:"https://global.utexas.edu/abroad/programs/research"},
+
+{s:"after",n:"WILDLABS",o:"The conservation technology network",k:"Community and jobs",th:["tech"],me:1,
+ why:"A global conservation tech community with an Early Career group, discussion boards and job and internship posts, such as research associate roles in San Diego Zoo Wildlife Alliance's Conservation Technology Lab.",
+ how:"Make a profile now, join Early Career, and post photos of builds as she makes them.",when:"Join now",u:"https://wildlabs.net/"},
+{s:"after",n:"Student Conservation Association",o:"SCA · national parks, refuges, forests",k:"Paid internship",th:["field","desert"],me:0,
+ why:"Expense-paid conservation internships of 8 weeks to 12 months, open to students and recent graduates. Some are engineering or hydrology roles.",
+ how:"Look for engineering roles at desert parks such as Big Bend, Joshua Tree and White Sands. Some roles lead to faster federal hiring later.",when:"Rolling",u:"https://thesca.org/"},
+{s:"after",n:"National Park Service internships",o:"NPS facility management and partners",k:"Paid internship",th:["arch","field"],me:1,
+ why:"Paid internships in park facility management, covering engineering, architecture, planning and GIS. Conservation architecture work in real parks.",
+ how:"Spring and summer applications run mid-December to early February. Also check USAJobs.",when:"Apply Dec–Feb",u:"https://www.nps.gov/subjects/youthprograms/jobs-and-internships.htm"}
+];
+const ST={now:"Research now",abroad:"Abroad",grad:"Grad school",after:"After graduation"};
+const TH={tech:"Conservation tech",desert:"Desert ecology",coast:"Coastal and tide pools",arch:"Conservation architecture",field:"Field ecology"};
+const RG={us:"Texas and US",europe:"Europe",germany:"Germany",polar:"Polar",nz:"New Zealand",australia:"Australian outback",taiwan:"Taiwan",china:"China",madagascar:"Madagascar"};
+const FIELD=new Set(["RISE: Resilient Species and Ecosystems","Project AVES","Field sensing with Keitt and Abelson","Brackenridge Field Lab assistant","Ecosystem Design Group","Chihuahuan Desert Biodiversity REU","Jornada Basin LTER REU","Engineers Without Borders","SILIC: AI for Taiwan's wildlife sounds","Wildlife-monitoring engineering in Taiwan","Arid Recovery Conservation Internship","Australian Wildlife Conservancy field volunteering","Fulbright Australia postgraduate","SIT Madagascar: Biodiversity and Natural Resource Management","Centre ValBio research station","SEED Madagascar Conservation Research Programme","Spiny forest: Madagascar's dry south","Student Conservation Association","National Park Service internships","UT Marine Science Institute REU","Rocky intertidal monitoring (MARINe)","Shoals Marine Lab intertidal internship","Station Biologique de Roscoff","UNIS Svalbard summer field courses","Antarctic field teams (USAP)","New Zealand DOC volunteering","Duke Kunshan Biodiversity Lab internship","Middlebury School of the Environment, Yunnan","Casey and Brandl labs: coral reef ecology","Ryan Lab: túngara frogs in Panama","Koltz Lab: Arctic food webs","UTIG polar groups"]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={s:null,th:null,r:null,me:false,fd:false,star:false,q:""};
+let stars=[];try{stars=JSON.parse(localStorage.getItem("zr-stars")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("zr-stars",JSON.stringify(stars))}catch(e){}};
+const G=document.getElementById("grid"),q=document.getElementById("q");
+const chip=(f,v,l,c="")=>`<button class="chip ${c}" type="button" data-f="${f}" data-v="${v}" aria-pressed="false">${l}</button>`;
+document.getElementById("f-stage").insertAdjacentHTML("beforeend",Object.entries(ST).map(([k,v])=>chip("s",k,v,"st")).join(""));
+document.getElementById("f-theme").insertAdjacentHTML("beforeend",Object.entries(TH).map(([k,v])=>chip("th",k,v)).join(""));
+document.getElementById("f-region").insertAdjacentHTML("beforeend",Object.entries(RG).map(([k,v])=>chip("r",k,v)).join(""));
+q.insertAdjacentHTML("beforebegin",chip("fd",1,"Mostly outdoors","st")+chip("me",1,"Best Mech E fit")+chip("star",1,"My shortlist"));
+document.getElementById("stats").innerHTML=[[6,"kinds of places"],[3,"options at a time"],[D.filter(d=>FIELD.has(d.n)).length,"mostly outdoor roles"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+function draw(){
+ const L=D.map((d,i)=>({...d,i})).filter(d=>(!st.s||d.s===st.s)&&(!st.th||d.th.includes(st.th))&&(!st.r||(d.r||"us")===st.r||d.r==="global")&&(!st.me||d.me)&&(!st.fd||FIELD.has(d.n))&&(!st.star||stars.includes(d.n))&&(!st.q||(d.n+d.o+d.why+d.how).toLowerCase().includes(st.q)));
+ const order=Object.keys(ST);L.sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s)||FIELD.has(b.n)-FIELD.has(a.n)||b.me-a.me);
+ G.innerHTML=L.map(d=>`<article class="c${d.me?" fit":""}">${art(scene(d),"")}<h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><div class="tags"><span class="t sg">${ST[d.s]}</span>${d.r&&RG[d.r]?`<span class="t">${RG[d.r]}</span>`:""}<span class="t">${esc(d.k)}</span>${d.th.map(t=>`<span class="t">${TH[t]}</span>`).join("")}${d.me?'<span class="t me">Mech E fit</span>':""}${d.ab?'<span class="t">UT, with partners abroad</span>':""}<span class="t">${FIELD.has(d.n)?"Mostly outdoors":"Mostly lab or desk"}</span></div><p>${esc(d.why)}</p><p class="when">${esc(d.when)}</p><p class="how"><b>Next step:</b> ${esc(d.how)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-i="${d.i}" aria-pressed="${stars.includes(d.n)}">${stars.includes(d.n)?"On shortlist":"Add to shortlist"}</button></div></article>`).join("");
+ document.getElementById("count").textContent=`${L.length} of ${D.length} opportunities`;
+ document.getElementById("empty").style.display=L.length?"none":"block";
+}
+document.querySelector(".bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const f=b.dataset.f,v=b.dataset.v;
+ const tog=["me","star","fd"];if(tog.includes(f))st[f]=!st[f];else st[f]=st[f]===v?null:v;
+ document.querySelectorAll(".bar .chip").forEach(c=>{const ff=c.dataset.f;c.setAttribute("aria-pressed",String(tog.includes(ff)?st[ff]:st[ff]===c.dataset.v))});draw();});
+document.querySelector(".spot").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;st={s:null,th:null,r:b.dataset.jump,me:false,fd:false,star:false,q:""};q.value="";
+ document.querySelectorAll(".bar .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f==="r"&&c.dataset.v===st.r)));draw();document.getElementById("count").scrollIntoView();});
+q.addEventListener("input",()=>{st.q=q.value.trim().toLowerCase();draw()});
+function toggleStar(n){if(stars.includes(n))stars=stars.filter(x=>x!==n);else if(stars.length>=3){flash();return}else stars=[...stars,n];save();draw();pickDraw();topDraw();}
+function flash(){const t=document.querySelector(".top3");t.scrollIntoView({block:"center"});t.querySelector(".note").textContent="Shortlist is full. Remove one to add another.";}
+G.addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;toggleStar(D[+b.dataset.i].n);});
+const PATHS=[
+["desert","Deserts and dry lands","Chihuahuan, Australian outback, Madagascar's spiny forest","sc-desert",d=>d.th.includes("desert")],
+["coast","Coasts and tide pools","Gulf coast, rocky shores, coral reefs, Brittany","sc-coast",d=>d.th.includes("coast")],
+["polar","Ice and polar","Svalbard, Antarctica, Arctic field seasons","sc-polar",d=>reg(d)==="polar"||/polar|Arctic|Antarctic/i.test(d.n)],
+["wild","Forests and islands","Madagascar, Taiwan, China, Panama, New Zealand","sc-forest",d=>["madagascar","taiwan","china","nz"].includes(reg(d))||/Panama/.test(d.n)],
+["tech","Building field gear","Sensors, recorders, robots and drones for conservation","sc-bench",d=>d.th.includes("tech")&&d.me],
+["arch","Designing with nature","Living walls, green infrastructure, park design","sc-build",d=>d.th.includes("arch")]
+];
+const reg=d=>d.r||"us";
+const scene=d=>reg(d)==="nz"?"sc-mountain":reg(d)==="polar"||/polar|Arctic|Antarctic/i.test(d.n)?"sc-polar":d.th.includes("coast")?"sc-coast":d.th.includes("desert")?"sc-desert":(["madagascar","taiwan","china"].includes(reg(d))||/Panama/.test(d.n))?"sc-forest":d.th.includes("arch")?"sc-build":d.th.includes("field")?"sc-forest":"sc-bench";
+const art=(id,lab)=>`<svg viewBox="0 0 320 160" role="img" aria-label="${lab}"><use href="#${id}"/></svg>`;
+let pk={path:"desert",when:"soon",start:"ut"};try{Object.assign(pk,JSON.parse(localStorage.getItem("zr-pick2")||"{}"))}catch(e){}
+const savePk=()=>{try{localStorage.setItem("zr-pick2",JSON.stringify(pk))}catch(e){}};
+document.getElementById("paths").innerHTML=PATHS.map(p=>`<button class="path" type="button" data-p="${p[0]}" aria-pressed="${pk.path===p[0]}">${art(p[3],p[1])}<span>${p[1]}<small>${p[2]}</small></span></button>`).join("");
+const TG={"tog-when":["when",[["soon","Within the next year"],["later","After graduating"]]],"tog-start":["start",[["ut","From UT / the US"],["any","Anywhere"]]]};
+for(const id in TG){const [k,o]=TG[id];document.getElementById(id).insertAdjacentHTML("beforeend",o.map(([v,l])=>`<button class="opt" type="button" data-k="${k}" data-v="${v}" aria-pressed="${pk[k]===v}">${l}</button>`).join(""));}
+document.getElementById("paths").addEventListener("click",e=>{const b=e.target.closest(".path");if(!b)return;pk.path=b.dataset.p;document.querySelectorAll(".path").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));savePk();pickDraw();});
+document.querySelectorAll(".tog").forEach(t=>t.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;pk[b.dataset.k]=b.dataset.v;t.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));savePk();pickDraw();}));
+const soon=d=>d.s==="now"||(d.s==="abroad"&&!/fall 2028|later|after/i.test(d.when));
+function picks(){const P=PATHS.find(p=>p[0]===pk.path),F=d=>FIELD.has(d.n);
+ const L=D.filter(d=>d.k!=="Resource"&&d.k!=="Community and jobs"&&P[4](d));
+ const sc=d=>(F(d)?4:0)+(d.me?2:0)+((pk.when==="soon")===soon(d)?6:0)+(pk.start==="ut"?((reg(d)==="us"||d.ab)?5:0):0);
+ return L.sort((a,b)=>sc(b)-sc(a)).slice(0,3);}
+function pickDraw(){const P=picks();document.getElementById("three").innerHTML=P.map(d=>{const on=stars.includes(d.n);return `<article class="p3">${art(scene(d),"")}<div class="in"><h3>${esc(d.n)}</h3><p class="org">${esc(d.o)}</p><p>${esc(d.why)}</p><p><b>Next step:</b> ${esc(d.how)}</p><p class="when">${esc(d.when)}</p><div class="row"><a href="${esc(d.u)}">Open site</a><button class="star" type="button" data-n="${esc(d.n)}" aria-pressed="${on}">${on?"On shortlist":"Add to shortlist"}</button></div></div></article>`}).join("");}
+document.getElementById("three").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;toggleStar(b.dataset.n);});
+function topDraw(){const s=[0,1,2].map(i=>stars[i]);document.getElementById("top3").innerHTML=s.map((n,i)=>n?`<li class="f"><b>${i+1}. ${esc(n)}</b><button type="button" data-rm="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button></li>`:`<li><span class="note">Empty</span></li>`).join("");if(stars.length<3)document.querySelector(".top3 .note").textContent="Holds three. Remove one to add another.";}
+document.getElementById("top3").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b)toggleStar(b.dataset.rm);});
+if(stars.length>3){stars=stars.slice(0,3);save();}
+pickDraw();topDraw();
+document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText(document.getElementById("tpl").textContent);m.textContent="Copied."}catch(e){m.textContent="Select the text above to copy it."}});
+
+const C=[
+["ME 302","Design and Graphics",1,"CAD for enclosures, mounts and sensor housings","Model a weatherproof acoustic-sensor housing with a solar mount","Can design field hardware"],
+["ME 318M","Programming and Computational Methods",1,"Processing sensor data, scripts for audio or camera-trap batches","Write a script that flags bird calls in recorder audio","Can handle the data, not just the box"],
+["E M 306 · ME 314D","Statics · Dynamics",0,"Loads on towers, wind on mounts, drone and robot motion","Wind-load check for a sensor pole in desert storms","Structures that stay standing"],
+["ME 316T","Thermodynamics",0,"Energy budgets for off-grid stations, passive cooling","Thermal budget for a solar logger in 45 °C heat","Designs for extreme heat"],
+["ME 330 · 130L","Fluid Mechanics + lab",0,"Water flow in desert washes, irrigation for living walls, airflow","Flow model for a drip system on a living wall","Water-aware design"],
+["ME 334 · 134L","Materials Engineering + lab",1,"UV-stable plastics, corrosion, biodegradable sensor materials","Compare UV breakdown of 3D-printed housing materials","Picks materials that survive outdoors"],
+["ME 335","Engineering Statistics",1,"Experiment design and uncertainty, which papers require","Statistics for a field test: sensor accuracy vs. a reference","Publishable results"],
+["ME 338","Machine Elements",0,"Fasteners, seals, hinges, latches for field gear","Tool-free latch for a camera trap that can be serviced in gloves","Hardware people can fix in the field"],
+["ME 339 · 139L","Heat Transfer + lab",0,"Keeping electronics alive in desert sun, cooling for buildings","Shaded vs. vented housing temperature test","Electronics that survive desert heat"],
+["ME 340 · 140L","Mechatronics + lab",1,"Microcontrollers, sensors, power: central to conservation tech","Build a low-power environmental logger (temperature, humidity, sound)","Builds working sensing devices"],
+["ME 344 · 144L","Dynamic Systems and Controls + lab",0,"Drones, robots, automated irrigation and shading","Control loop for a sun-tracking panel or automatic vent","Autonomy"],
+["ME 353","Engineering Finance",0,"Cost per sensor at scale, grant budgets","Cost model for deploying 100 sensors in a park","Can write a realistic budget"],
+["ME 366J","Design Methodology",1,"Designing with users such as rangers and ecologists, not for them","Interview three field researchers about their equipment pain points","Designs around user needs"],
+["ME 466E","Capstone Design",1,"A whole year on one conservation device","Pitch a capstone to RISE, the Wildflower Center or a park","Full design cycle with a real client"],
+["E S 333T","Engineering Communication",0,"Proposals, reports, outreach","Write the RISE or REU research statement as a class assignment","Can write fellowship applications"]
+];
+document.getElementById("ctab").innerHTML=C.map(c=>`<tr${c[2]?' class="hi"':''}><td>${c[0]}<small>${c[1]}</small></td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td></tr>`).join("");
+const E=[
+["Advanced Mechatronics (ME 348E/348F)","Robotics & Mechatronics or Energy tracks","Builds on 340. The best preparation for sensor-network work."],
+["Engineering Acoustics (ME 379N)","Dynamics, Vibrations, Acoustics & Controls","The basis of bioacoustic monitoring, and it fits with RISE's acoustic sensors."],
+["Theory and Design of Mechanical Measurement (ME 372C / 379M)","Several tracks","Designing sensors that give data you can trust."],
+["Humanitarian Product Design (ES 277) and Projects with Underserved Communities (ES 277K+L)","Design & Manufacturing","Design with communities and real field constraints. Relevant to EWB and work abroad."],
+["Materials Selection (ME 359) and Robot Mechanism Design (ME 350R)","Design & Manufacturing","Picking materials for harsh environments, and building mechanisms."],
+["Renewable Energy Technology (ME 374T)","Energy Systems","Off-grid power for field stations and sustainable buildings."],
+["Projects in Mechanical Engineering (ME 377K)","Robotics & Mechatronics (project-based)","Gets course credit for lab research, with a faculty project advisor."]
+];
+document.getElementById("cge").innerHTML=E.map(e=>`<div><b>${e[0]}</b><span class="note">${e[1]}</span><p style="margin:4px 0 0">${e[2]}</p></div>`).join("");
+const X=[
+["Trip guiding","Remote logistics, risk management, leading groups over several days.","<em>Relevance:</em> field seasons depend on someone who can plan, keep people safe and adapt."],
+["Sewing technical gear","A waterproof canvas camera case and Dyneema bag projects.","<em>Relevance:</em> soft enclosures, waterproofing and light field gear are real conservation tech problems."],
+["Van repair","Diagnosing electrical and engine faults on her own vehicle.","<em>Relevance:</em> comfortable fixing systems in the field with limited tools."],
+["Film and photography","Shooting and editing, and working with cameras.","<em>Relevance:</em> camera traps, documenting fieldwork and explaining science to the public."],
+["Lead climbing","Rope systems, anchors and working at height.","<em>Relevance:</em> sensors get installed on cliffs, trees and towers."],
+["Ultrarunning and travel","Endurance, discipline and comfort in unfamiliar places.","<em>Relevance:</em> long field days and international programs such as DAAD RISE or Fulbright."]
+];
+document.getElementById("xp").innerHTML=X.map(x=>`<div><b>${x[0]}</b>${x[1]}<p>${x[2]}</p></div>`).join("");
+
+const DT=[
+["Now–early Feb 2027","NPS spring/summer internships","Mid-December to early February window"],
+["Early Jan 2027","OUR info session, then lab emails","Start with one or two labs"],
+["~Mar 1, 2027","Cockrell study abroad (summer/fall)","Maymester, summer + internship"],
+["~Mid-Mar 2027","Desert REUs (UTEP CDB, Jornada)","Confirm UTEP's 2027 cohort is running"],
+["~Mar 31, 2027","Huayu Enrichment Scholarship","2-month summer Mandarin in Taiwan"],
+["Late Oct 2027","NSF GRFP (engineering)","First try. Was Oct 23 last cycle"],
+["Oct 15–Nov 30, 2027","DAAD RISE Germany","For summer 2028"],
+["~Mid-Nov 2027","Critical Language Scholarship (Chinese)","For summer 2028. Was Nov 17 last cycle"],
+["Spring 2028","TEEP placements in Taiwan","Email SILIC and MEIL labs early"],
+["Early Oct 2028","Fulbright (Taiwan, Australia, other)","UT's campus deadline comes earlier. Check eligibility for each country"],
+["Late Oct 2028","NSF GRFP, second try","While still an undergraduate"],
+["~Late Feb 2029","Arid Recovery internship","After graduation. Pitch the field-tech angle"]
+];
+document.getElementById("dates").innerHTML=DT.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span><small>${d[2]}</small></li>`).join("");
+document.querySelector("#v-start .jump").addEventListener("click",e=>{const a=e.target.closest("[data-to]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView();});
+function route(){const h=location.hash,v=h==="#courses"?"courses":h==="#start"?"start":"finder";
+ ["finder","courses","start"].forEach(k=>{document.getElementById("v-"+k).hidden=k!==v;const n=document.getElementById("nav-"+k);if(k===v)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");});}
+window.addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+route();draw();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
