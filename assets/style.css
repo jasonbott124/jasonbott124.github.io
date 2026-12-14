@@ -19,7 +19,6 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
-img{height:auto}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
