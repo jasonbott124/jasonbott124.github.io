@@ -7,30 +7,34 @@
 <meta name="description" content="Jason A. Bott — geophysics researcher at UT Austin. Ice-penetrating radar, subglacial geothermal flux, ice-sheet modeling, Antarctic fieldwork, and the On the Subject of Life* podcast.">
 <meta property="og:title" content="Jason Bott — Geophysics & Glaciology">
 <meta property="og:description" content="Ice-penetrating radar, subglacial geothermal flux, and Antarctic fieldwork at UT Austin.">
-<meta property="og:image" content="assets/img/flight-poster.jpg">
+<meta property="og:image" content="https://jasonbott124.github.io/assets/img/flight-poster.jpg">
+<meta property="og:url" content="https://jasonbott124.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasonbott124.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="nav">
   <a class="nav-name" href="#top">J. Bott</a>
-  <nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav">
     <a href="#research">Research</a>
     <a href="#field">Fieldwork</a>
     <a href="#output">Output</a>
     <a href="#beyond">Beyond</a>
-    <a href="#travel">Travel</a>
+    <a href="travel/">Travel</a>
     <a href="assets/docs/Jason_Bott_CV.pdf" class="nav-cv">CV ↓</a>
   </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <video class="hero-video" autoplay muted loop playsinline poster="assets/img/flight-poster.jpg">
+  <video class="hero-video" aria-hidden="true" autoplay muted loop playsinline poster="assets/img/flight-poster.webp">
     <source src="assets/video/flight-ice-front.mp4" type="video/mp4">
   </video>
   <div class="hero-shade"></div>
@@ -54,7 +58,7 @@
 <section class="snapshot wrap">
   <div class="snap-text">
     <div class="bio-head">
-      <h2 class="label">At a glance</h2>
+      <h2 class="visually-hidden">About</h2>
       <div class="lang-toggle" role="group" aria-label="Bio language">
         <button class="on" data-lang="en" aria-pressed="true">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
       </div>
@@ -62,16 +66,16 @@
     <div class="bio" data-bio="en">
     <p>B.S. Geophysics (Honors) at the <strong>University of Texas at Austin</strong>, Jackson School of Geosciences, with a Certificate in Computational Science &amp; Engineering from the Oden Institute. I've been a research associate at the <strong>University of Texas Institute for Geophysics (UTIG)</strong> since 2022, and I was on UTIG's airborne radar team during the 2025–26 Antarctic field season.</p>
     <p>Next, I plan to pursue research that keeps one foot in geoscience and one in ecology, giving a voice to ecological underdogs: species too misunderstood, cryptic, or remote to register against the whims of industrial expansion. My computational and geoscience background lets me ask how Earth systems shape ecosystems, and how ecosystems shape them in return.</p>
-    <p>Outside the lab, I host a long-form science interview podcast. I'm happiest in places where the work and the landscape are both a little extreme.</p>
+    <p>Outside the lab, I host a long-form science interview podcast.</p>
     </div>
     <div class="bio" data-bio="ja" lang="ja" hidden>
     <p><strong>テキサス大学オースティン校</strong>ジャクソン地球科学部にて地球物理学（優等）の学士号を取得し、オーデン研究所の計算科学・工学サーティフィケートを修了しています。2022年から<strong>テキサス大学地球物理学研究所（UTIG）</strong>で研究助手を務め、2025〜26年の南極フィールドシーズンではUTIGの航空機搭載レーダーチームの一員として参加しました。</p>
     <p>今後は、地球科学と生態学の両方に軸足を置いた研究に取り組みたいと考えています。誤解されていたり、人目につきにくかったり、人里離れた場所に生息していたりするために、産業開発の波の中で見過ごされがちな絶滅危惧種や脆弱な種に光を当てることが目標です。計算科学と地球科学のバックグラウンドを活かし、地球のシステムが生態系をどのように形づくり、また生態系が地球のシステムにどのような影響を与えるのかを探究しています。</p>
-    <p>研究以外では、科学者や専門家を招いてじっくり話を聞くロングフォームのポッドキャストを主宰しています。仕事も風景も少し過酷な場所にいるときが、いちばん幸せです。</p>
+    <p>研究以外では、科学者や専門家を招いてじっくり話を聞くロングフォームのポッドキャストを主宰しています。</p>
     </div>
   </div>
   <div class="snap-side">
-  <figure class="portrait"><img src="assets/img/portrait-merbabu.jpg" alt="Jason on a ridge above a sea of clouds with volcanoes in the distance, Central Java"><figcaption>Mt. Merbabu, Central Java</figcaption></figure>
+  <figure class="portrait"><img src="assets/img/portrait-merbabu.webp" alt="Jason on a ridge above a sea of clouds with volcanoes in the distance, Central Java" width="675" height="900"><figcaption>Mt. Merbabu, Central Java</figcaption></figure>
   <dl class="facts">
     <div><dt>Based</dt><dd>Austin, Texas</dd></div>
     <div><dt>Interests</dt><dd>Glaciology, geophysics, ecology &amp; wildlife conservation</dd></div>
@@ -96,16 +100,16 @@
   <template id="haynes-full">
     <div class="project-media">
       <a href="assets/docs/Bott_EGU2025_poster.pdf" target="_blank" rel="noopener">
-        <img src="assets/img/egu-poster.jpg" alt="EGU 2025 poster: Why assumptions and uncertainties in bed DEMs matter, Haynes Glacier">
+        <img src="assets/img/egu-poster.webp" alt="EGU 2025 poster: Why assumptions and uncertainties in bed DEMs matter, Haynes Glacier" width="1600" height="900">
       </a>
       <p class="caption">EGU 2025, Vienna: why bed DEM assumptions matter. <a href="assets/docs/Bott_EGU2025_poster.pdf" target="_blank" rel="noopener">Full poster (PDF)</a></p>
       <div class="poster-pair">
         <div>
-          <a href="assets/docs/Bott_EGU2024_poster.pdf" target="_blank" rel="noopener"><img src="assets/img/egu2024-poster.jpg" alt="EGU 2024 poster: The potential role of anomalous geothermal flux at Haynes Glacier"></a>
+          <a href="assets/docs/Bott_EGU2024_poster.pdf" target="_blank" rel="noopener"><img src="assets/img/egu2024-poster.webp" alt="EGU 2024 poster: The potential role of anomalous geothermal flux at Haynes Glacier" width="1600" height="914"></a>
           <p class="caption">EGU 2024, Vienna: anomalous geothermal flux and a "sticky spot." <a href="assets/docs/Bott_EGU2024_poster.pdf" target="_blank" rel="noopener">PDF</a></p>
         </div>
         <div>
-          <a href="assets/docs/Bott_AGU2023_poster.pdf" target="_blank" rel="noopener"><img src="assets/img/agu2023-poster.jpg" alt="AGU 2023 poster: Potential sources for a velocity anomaly at the grounding line of Haynes Glacier"></a>
+          <a href="assets/docs/Bott_AGU2023_poster.pdf" target="_blank" rel="noopener"><img src="assets/img/agu2023-poster.webp" alt="AGU 2023 poster: Potential sources for a velocity anomaly at the grounding line of Haynes Glacier" width="1600" height="1167"></a>
           <p class="caption">AGU 2023: my first-ever poster, where it all started. <a href="assets/docs/Bott_AGU2023_poster.pdf" target="_blank" rel="noopener">PDF</a></p>
         </div>
       </div>
@@ -114,15 +118,15 @@
       <p class="tag">UTIG · 2022 – present</p>
       <h3>Geothermal heat and bed uncertainty at Haynes Glacier</h3>
       <p class="sub-tag">EGU 2025 · Why bed DEMs matter</p>
-      <p>Bed topography is the most important boundary condition for an ice model, yet the standard bed products each break down at Haynes: Bedmap struggles with its trough-dominated bed, and BedMachine's mass-conservation approach struggles with heterogeneous geothermal flux from nearby volcanoes like Mt. Takahe. Along a flowband traced from MEaSUREs surface velocity, I built bed DEMs from the raw radar using deterministic interpolation (tension splines, inverse-distance weighting, curvature minimization) and conditional stochastic simulation of bed roughness. I then fed each into a 2.5D shallow-ice model and compared its simulated layers with the dipping reflectors observed in the radar, showing how bed assumptions shape model output.</p>
+      <p>Bed topography is the most important boundary condition for an ice model, yet the standard bed products each break down at Haynes: Bedmap struggles with its trough-dominated bed, and BedMachine's mass-conservation approach struggles with heterogeneous geothermal flux from nearby volcanoes like Mount Takahe. Along a flowband traced from MEaSUREs surface velocity, I built bed DEMs from the raw radar using deterministic interpolation (tension splines, inverse-distance weighting, curvature minimization) and conditional stochastic simulation of bed roughness. I then fed each into a 2.5D shallow-ice model and compared its simulated layers with the dipping reflectors observed in the radar, showing how bed assumptions shape model output.</p>
       <p class="sub-tag">EGU 2024 · Anomalous geothermal flux</p>
       <p>Near its grounding line, Haynes Glacier has a "sticky spot," a patch of ice moving far slower than the flow around it. Upstream, radar shows internal layers drawn sharply down toward the bed. I proposed that anomalous geothermal heat (or strong basal friction) melts basal ice upstream, pulling cold surface snow deep into the ice column, which then refreezes to the bed downstream as the ice thins, producing the slow patch. I tested the idea with coupled thermal and kinematic models, with implications for heat flux and ice-stream stability in West Antarctica.</p>
       <p class="sub-tag">AGU 2023 · A velocity anomaly at the grounding line</p>
-      <p>Where it started: fast ice stopping just short of the grounding line beside the Mt. Murphy volcano, with layers drawn down through nearly half the ice thickness. A simple temperature model found nothing unusual at the bed, which raised the possibility of an upstream transient from Mt. Takahe, whose last activity is roughly 2,000 years old.</p>
+      <p>Where it started: fast ice stopping just short of the grounding line beside the Mount Murphy volcano, with layers drawn down through nearly half the ice thickness. A simple temperature model found nothing unusual at the bed, which raised the possibility of an upstream transient from Mount Takahe, whose last activity is roughly 2,000 years old.</p>
       <ul class="chips"><li>Ice-penetrating radar</li><li>Geostatistics</li><li>Shallow ice approximation</li><li>West Antarctica</li></ul>
       <p class="collab"><b>Collaborators</b> Don Blankenship, Duncan Young, Shuai Yan, Lucas Beem (UTIG)</p>
-      <a class="more" href="https://doi.org/10.5194/egusphere-egu25-14386" target="_blank" rel="noopener">EGU25 abstract →</a>&nbsp;&nbsp;
-      <a class="more" href="https://doi.org/10.5194/egusphere-egu24-14072" target="_blank" rel="noopener">EGU24 abstract →</a>
+      <a class="more" href="https://doi.org/10.5194/egusphere-egu25-14386" target="_blank" rel="noopener">EGU 2025 abstract →</a>&nbsp;&nbsp;
+      <a class="more" href="https://doi.org/10.5194/egusphere-egu24-14072" target="_blank" rel="noopener">EGU 2024 abstract →</a>
     </div>
   </template>
   <template id="haynes-card">
@@ -135,7 +139,7 @@
   <template id="takahe-full">
     <div class="project-media">
       <a href="assets/docs/Bott_SpaceGrant2026_poster.pdf" target="_blank" rel="noopener">
-        <img src="assets/img/spacegrant-poster.jpg" alt="Texas Space Grant poster: Late-Holocene subglacial volcanism at Mount Takahe, Thwaites Glacier, West Antarctica">
+        <img src="assets/img/spacegrant-poster.webp" alt="Texas Space Grant poster: Late-Holocene subglacial volcanism at Mount Takahe, Thwaites Glacier, West Antarctica" width="1200" height="1600">
       </a>
       <p class="caption">Texas Space Grant Consortium, 2026: late-Holocene subglacial volcanism at Mount Takahe. <a href="assets/docs/Bott_SpaceGrant2026_poster.pdf" target="_blank" rel="noopener">Full poster (PDF)</a></p>
     </div>
@@ -157,7 +161,7 @@
 
   <template id="birdsong-full">
     <div class="project-media">
-      <a href="assets/img/research/antbird-sites-map.jpg" target="_blank" rel="noopener"><img src="assets/img/research/antbird-sites-map.jpg" alt="Map of Amazonia showing recording sites for the top 10 antbird species by usable Xeno-canto songs, overlaid on major rivers"></a>
+      <a href="assets/img/research/antbird-sites-map.jpg" target="_blank" rel="noopener"><img src="assets/img/research/antbird-sites-map.webp" alt="Map of Amazonia showing recording sites for the top 10 antbird species by usable Xeno-canto songs, overlaid on major rivers" width="1600" height="1225"></a>
       <p class="caption">Recording sites for the 10 antbird species with the most usable Xeno-canto songs (quality A/B, no playback), over the Amazon river network. Point size shows songs per site.</p>
     </div>
     <div class="project-body">
@@ -178,7 +182,7 @@
 
   <template id="collabs-full">
     <div class="project-media">
-      <img src="assets/img/ipr-rack.jpg" alt="Ice-penetrating radar electronics rack installed in a helicopter cabin">
+      <img src="assets/img/ipr-rack.webp" alt="Ice-penetrating radar electronics rack installed in a helicopter cabin" width="1400" height="1050">
       <p class="caption">The UTIG ice-penetrating radar, installed for the 2025–26 Thwaites season.</p>
     </div>
     <div class="project-body">
@@ -203,6 +207,26 @@
     <ul class="chips"><li>Devon Island</li><li>Ice fabric</li><li>Paleo-ice sheets</li></ul>
   </template>
 
+  <template id="japan-full">
+    <div class="project-media">
+      <img class="crop43" src="assets/img/travel/japan-thatched-hut.webp" alt="A thatched dwelling in Tōno, northern Japan" width="900" height="1200">
+      <p class="caption">Tōno, Iwate, northern Japan.</p>
+    </div>
+    <div class="project-body">
+      <p class="tag">Proposed · Sep 2027 – Jul 2028</p>
+      <h3>River form and juvenile habitat of the Japanese giant salamander</h3>
+      <p>Adult Japanese giant salamanders (<i>Andrias japonicus</i>) are fairly well studied, but juveniles are rarely found, so we know little about where they live. I plan to survey juvenile habitat alongside the geomorphology of the rivers they live in (channel shape, bed sediment, and changes from dams and concrete banks) to work out which river features young salamanders depend on.</p>
+      <p>This is the next project I'm working toward. I have a host in Japan and am lining up funding.</p>
+      <ul class="chips"><li>Fluvial geomorphology</li><li>Amphibian ecology</li><li>Japan</li></ul>
+    </div>
+  </template>
+  <template id="japan-card">
+    <p class="tag">Proposed · 2027 – 28</p>
+    <h3>River form and juvenile habitat of the Japanese giant salamander</h3>
+    <p>Which river features do young giant salamanders depend on? A field project in Japan.</p>
+    <ul class="chips"><li>Fluvial geomorphology</li><li>Amphibian ecology</li><li>Japan</li></ul>
+  </template>
+
   <noscript><p>Enable JavaScript to browse research projects.</p></noscript>
 </section>
 
@@ -212,18 +236,13 @@
     <h2 class="section-title light"><span>02</span>Fieldwork</h2>
     <div class="field-intro">
       <div>
-        <p class="tag light">Dec 2025 – Feb 2026 · RV <em>Araon</em> · UTIG &amp; KOPRI</p>
         <h3>Airborne radar over Thwaites Glacier</h3>
-        <p>I was a field technician on UTIG's four-person airborne ice-penetrating radar team during an international expedition to the Amundsen Sea Embayment aboard the Korean icebreaker RV <em>Araon</em>. I planned helicopter radar surveys, helped the senior radar engineer run and troubleshoot the instrument, and processed and quality-checked radar data in real time.</p>
-        <p>Over six survey flights we flew roughly 3,000 line-km of multi-polarization radar over the Thwaites, Haynes and Crosson glaciers, recording every line in both polarizations. The lines included the first helicopter survey of Haynes Glacier and the first look at the largely unsurveyed Crosson Ice Shelf. The data target ice-shelf damage, crystal fabric, grounding-line change and support for the BAS/KOPRI hot-water drill camp. Fractured floating ice at Thwaites is also a terrestrial analog for Europa, where our group's REASON instrument aboard Europa Clipper will sound the ice shell.</p>
+        <p>From December 2025 to February 2026, I was a field technician on UTIG's four-person airborne ice-penetrating radar team during an international expedition to the Amundsen Sea Embayment aboard the Korean icebreaker RV <em>Araon</em>. I planned helicopter radar surveys, helped the senior radar engineer run and troubleshoot the instrument, and processed and quality-checked radar data in real time.</p>
+        <p>We flew multi-polarization radar over the Thwaites, Haynes and Crosson glaciers, recording every line in both polarizations. The lines included the first helicopter survey of Haynes Glacier and the first look at the largely unsurveyed Crosson Ice Shelf. The data target ice-shelf damage, crystal fabric, grounding-line change, and support the BAS/KOPRI hot-water drill camp. Fractured floating ice at Thwaites is also a terrestrial analog for Europa, where our group's REASON instrument aboard Europa Clipper will sound the ice shell.</p>
         <p>The work was covered by <a href="https://www.nytimes.com/2026/01/27/climate/antarctica-thwaites-radar.html" target="_blank" rel="noopener">The New York Times</a> and <a href="https://www.youtube.com/watch?v=T5KnkhG_obc" target="_blank" rel="noopener">PBS NewsHour</a>.</p>
-        <div class="stats">
-          <div><b>6</b><span>survey flights</span></div>
-          <div><b>~3,000</b><span>line-km flown</span></div>
-        </div>
       </div>
       <figure class="field-video">
-        <video autoplay muted loop playsinline poster="assets/img/heli-poster.jpg">
+        <video autoplay muted loop playsinline poster="assets/img/heli-poster.webp">
           <source src="assets/video/radar-heli-takeoff.mp4" type="video/mp4">
         </video>
         <figcaption>Radar-equipped helicopter lifting off the <em>Araon</em> helideck · Footage: The New York Times</figcaption>
@@ -231,76 +250,74 @@
     </div>
 
     <div class="gallery">
-      <figure class="g-wide"><img src="assets/img/ipr-rack.jpg" alt="Ice-penetrating radar electronics rack installed in a helicopter cabin" loading="lazy"><figcaption>The IPR electronics rack, installed in the helicopter cabin</figcaption></figure>
-      <figure><img src="assets/img/mirror-portrait.jpg" alt="Jason reflected in a helicopter mirror while working on the radar antenna" loading="lazy"><figcaption>Antenna work on the helideck</figcaption></figure>
-      <figure><img src="assets/img/antarctic-camp.jpg" alt="Jason tossing a snowball at an Antarctic field camp" loading="lazy"><figcaption>Downtime at an Antarctic field camp</figcaption></figure>
+      <figure class="g-wide"><img src="assets/img/ipr-rack.webp" alt="Ice-penetrating radar electronics rack installed in a helicopter cabin" loading="lazy" width="1400" height="1050"><figcaption>The IPR electronics rack, installed in the helicopter cabin</figcaption></figure>
+      <figure><img src="assets/img/mirror-portrait.webp" alt="Jason reflected in a helicopter mirror while working on the radar antenna" loading="lazy" width="750" height="1000"><figcaption>Antenna work on the helideck</figcaption></figure>
+      <figure><img src="assets/img/antarctic-camp.webp" alt="Jason tossing a snowball at an Antarctic field camp" loading="lazy" width="913" height="850"><figcaption>Downtime at an Antarctic field camp</figcaption></figure>
     </div>
 
     <div class="gallery g3">
-      <figure><video muted loop playsinline preload="none" poster="assets/img/travel/antarctic-under-ice-poster.jpg" data-src="assets/video/antarctic-under-ice.mp4"></video><figcaption>A Weddell seal gliding beneath the surface, Amundsen Sea</figcaption></figure>
-      <figure><img src="assets/img/doom-cube.jpg" alt="Hand-lettered sign reading Thwaites Special, the Doom Cube, next to a box of ice cubes" loading="lazy"><figcaption>Galley humor: the "Thwaites Special," courtesy of the sea ice team</figcaption></figure>
-      <figure><img src="assets/img/araon-port.jpg" alt="Jason with Dr. Cho, the RV Araon's ship doctor, on deck in harbor" loading="lazy"><figcaption>Back in port with Dr. Cho, the <em>Araon</em>'s ship doctor</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="assets/img/travel/antarctic-under-ice-poster.webp" data-src="assets/video/antarctic-under-ice.mp4"></video><figcaption>A Weddell seal gliding beneath the surface, Amundsen Sea</figcaption></figure>
+      <figure><img src="assets/img/doom-cube.webp" alt="Hand-lettered sign reading Thwaites Special, the Doom Cube, next to a box of ice cubes" loading="lazy" width="1200" height="900"><figcaption>Galley humor: the "Thwaites Special," courtesy of the sea ice team</figcaption></figure>
+      <figure><img src="assets/img/araon-port.webp" alt="Jason with Dr. Cho, the RV Araon's ship doctor, on deck in harbor" loading="lazy" width="1200" height="675"><figcaption>Back in port with Dr. Cho, the <em>Araon</em>'s ship doctor</figcaption></figure>
     </div>
 
-    <h3 class="sub light">The season in pictures</h3>
+    <h3 class="sub light">Some cool pictures and videos</h3>
     <div class="s-grid">
-      <figure><img src="assets/img/ant/adelie.jpg" alt="An Adélie penguin on the sea ice, flippers out" loading="lazy"><figcaption>An Adélie penguin comes to say hello</figcaption></figure>
-      <figure><img src="assets/img/ant/sea-ice-sunset.jpg" alt="Low sun over pack ice with icebergs on the horizon" loading="lazy"><figcaption>Midnight sun over the pack ice, January 2026</figcaption></figure>
-      <figure><img src="assets/img/ant/nyt-boom.jpg" alt="Team fitting an antenna boom to the helicopter on the Araon's deck" loading="lazy"><figcaption>Fitting the antenna booms on deck · Photo: Chang W. Lee/The New York Times</figcaption></figure>
-      <figure><img src="assets/img/ant/nyt-hangar.jpg" alt="Looking out from the hangar beneath the helicopter toward the helideck" loading="lazy"><figcaption>From the hangar, beneath the radar helicopter · Photo: Chang W. Lee/The New York Times</figcaption></figure>
-      <figure><img src="assets/img/ant/processing-desk.jpg" alt="Crowded processing table with laptops, flight-plan maps, a data server, and cables" loading="lazy"><figcaption>The radar processing table: flight plans, QC checklists, and a lot of cables</figcaption></figure>
-      <figure><img src="assets/img/ant/processing-selfie.jpg" alt="Jason and a teammate at the radar processing table aboard the Araon" loading="lazy"><figcaption>Late-night data processing aboard the <em>Araon</em></figcaption></figure>
-      <figure><img src="assets/img/ant/34f5b542.jpg" alt="An Adélie penguin inspects the Araon in the fast ice" loading="lazy"><figcaption>An Adélie penguin inspects the <em>Araon</em> in the fast ice</figcaption></figure>
-      <figure><img src="assets/img/ant/078f5fc0.jpg" alt="Lenticular clouds over the coast, from the helicopter" loading="lazy"><figcaption>Lenticular clouds over the coast, from the helicopter</figcaption></figure>
-      <figure><video muted loop playsinline preload="none" poster="assets/img/ant/sling-load-poster.jpg" data-src="assets/video/sling-load.mp4"></video><span class="play-badge">▶ clip</span><figcaption>Sling-loading cargo to a field site</figcaption></figure>
-      <figure><img src="assets/img/ant/800b306c.jpg" alt="Company on the sea ice" loading="lazy"><figcaption>Company on the sea ice</figcaption></figure>
-      <figure><img src="assets/img/ant/88a876cb.jpg" alt="Ice front in evening light" loading="lazy"><figcaption>Ice front in evening light</figcaption></figure>
-      <figure><img src="assets/img/ant/aedae8e0.jpg" alt="Strapped in for a survey flight" loading="lazy"><figcaption>Strapped in for a survey flight</figcaption></figure>
-      <figure><img src="assets/img/ant/07d8c1c3.jpg" alt="Tabular iceberg at dusk" loading="lazy"><figcaption>Tabular iceberg at dusk</figcaption></figure>
-      <figure><img src="assets/img/ant/52361461.jpg" alt="Three Adélies below an ice cliff" loading="lazy"><figcaption>Three Adélies below an ice cliff</figcaption></figure>
-      <figure><img src="assets/img/ant/48cbec50.jpg" alt="Pre-flight checks on the helideck" loading="lazy"><figcaption>Pre-flight checks on the helideck</figcaption></figure>
-      <figure><img src="assets/img/ant/8672fd02.jpg" alt="Breaking through sea ice" loading="lazy"><figcaption>Breaking through sea ice</figcaption></figure>
-      <figure><img src="assets/img/ant/affe0402.jpg" alt="On the helideck between flights" loading="lazy"><figcaption>On the helideck between flights</figcaption></figure>
-      <figure><img src="assets/img/ant/bb00e5b2.jpg" alt="Altocumulus sunset over the Southern Ocean" loading="lazy"><figcaption>Altocumulus sunset over the Southern Ocean</figcaption></figure>
-      <figure><img src="assets/img/ant/db4a4730.jpg" alt="Helideck crew" loading="lazy"><figcaption>Helideck crew</figcaption></figure>
-      <figure><img src="assets/img/ant/097b6975.jpg" alt="A tabular berg in the fog" loading="lazy"><figcaption>A tabular berg in the fog</figcaption></figure>
-      <figure><img src="assets/img/ant/0bcb4112.jpg" alt="The ping-pong room, below decks" loading="lazy"><figcaption>The ping-pong room, below decks</figcaption></figure>
-      <figure><img src="assets/img/ant/4d7ce827.jpg" alt="Low sun along an ice shelf" loading="lazy"><figcaption>Low sun along an ice shelf</figcaption></figure>
-      <figure><img src="assets/img/ant/b53fe6ee.jpg" alt="Glassy water off the stern" loading="lazy"><figcaption>Glassy water off the stern</figcaption></figure>
-      <figure><img src="assets/img/ant/dc404554.jpg" alt="Home for two months" loading="lazy"><figcaption>Home for two months</figcaption></figure>
-      <figure><img src="assets/img/ant/2feeea09.jpg" alt="KOPRI hard hat; helicopter in the hangar behind" loading="lazy"><figcaption>KOPRI hard hat; helicopter in the hangar behind</figcaption></figure>
+      <figure><img src="assets/img/ant/adelie.webp" alt="An Adélie penguin on the sea ice, flippers out" loading="lazy" width="1100" height="824"><figcaption>An Adélie penguin comes to say hello</figcaption></figure>
+      <figure><img src="assets/img/ant/sea-ice-sunset.webp" alt="Low sun over pack ice with icebergs on the horizon" loading="lazy" width="1100" height="825"><figcaption>Midnight sun over the pack ice, January 2026</figcaption></figure>
+      <figure><img src="assets/img/ant/nyt-boom.webp" alt="Team fitting an antenna boom to the helicopter on the Araon's deck" loading="lazy" width="1100" height="733"><figcaption>Fitting the antenna booms on deck · Photo: Chang W. Lee/The New York Times</figcaption></figure>
+      <figure><img src="assets/img/ant/nyt-hangar.webp" alt="Looking out from the hangar beneath the helicopter toward the helideck" loading="lazy" width="1100" height="733"><figcaption>From the hangar, beneath the radar helicopter · Photo: Chang W. Lee/The New York Times</figcaption></figure>
+      <figure><img src="assets/img/ant/processing-desk.webp" alt="Crowded processing table with laptops, flight-plan maps, a data server, and cables" loading="lazy" width="825" height="1100"><figcaption>The radar processing table: flight plans, QC checklists, and a lot of cables</figcaption></figure>
+      <figure><img src="assets/img/ant/processing-selfie.webp" alt="Jason and a teammate at the radar processing table aboard the Araon" loading="lazy" width="1100" height="825"><figcaption>Late-night data processing aboard the <em>Araon</em></figcaption></figure>
+      <figure><img src="assets/img/ant/34f5b542.webp" alt="An Adélie penguin inspects the Araon in the fast ice" loading="lazy" width="1100" height="619"><figcaption>An Adélie penguin inspects the <em>Araon</em> in the fast ice</figcaption></figure>
+      <figure><img src="assets/img/ant/078f5fc0.webp" alt="Lenticular clouds over the coast, from the helicopter" loading="lazy" width="1100" height="825"><figcaption>Lenticular clouds over the coast, from the helicopter</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="assets/img/ant/sling-load-poster.webp" data-src="assets/video/sling-load.mp4"></video><span class="play-badge">▶ clip</span><figcaption>Sling-loading cargo to a field site</figcaption></figure>
+      <figure><img src="assets/img/ant/800b306c.webp" alt="Company on the sea ice" loading="lazy" width="825" height="1100"><figcaption>Company on the sea ice</figcaption></figure>
+      <figure><img src="assets/img/ant/88a876cb.webp" alt="Ice front in evening light" loading="lazy" width="825" height="1100"><figcaption>Ice front in evening light</figcaption></figure>
+      <figure><img src="assets/img/ant/aedae8e0.webp" alt="Strapped in for a survey flight" loading="lazy" width="825" height="1100"><figcaption>Strapped in for a survey flight</figcaption></figure>
+      <figure><img src="assets/img/ant/07d8c1c3.webp" alt="Tabular iceberg at dusk" loading="lazy" width="1100" height="825"><figcaption>Tabular iceberg at dusk</figcaption></figure>
+      <figure><img src="assets/img/ant/52361461.webp" alt="Three Adélies below an ice cliff" loading="lazy" width="1100" height="733"><figcaption>Three Adélies below an ice cliff</figcaption></figure>
+      <figure><img src="assets/img/ant/48cbec50.webp" alt="Pre-flight checks on the helideck" loading="lazy" width="1100" height="619"><figcaption>Pre-flight checks on the helideck</figcaption></figure>
+      <figure><img src="assets/img/ant/8672fd02.webp" alt="Breaking through sea ice" loading="lazy" width="825" height="1100"><figcaption>Breaking through sea ice</figcaption></figure>
+      <figure><img src="assets/img/ant/affe0402.webp" alt="On the helideck between flights" loading="lazy" width="1100" height="825"><figcaption>On the helideck between flights</figcaption></figure>
+      <figure><img src="assets/img/ant/bb00e5b2.webp" alt="Altocumulus sunset over the Southern Ocean" loading="lazy" width="825" height="1100"><figcaption>Altocumulus sunset over the Southern Ocean</figcaption></figure>
+      <figure><img src="assets/img/ant/db4a4730.webp" alt="Helideck crew" loading="lazy" width="1100" height="619"><figcaption>Helideck crew</figcaption></figure>
+      <figure><img src="assets/img/ant/097b6975.webp" alt="A tabular berg in the fog" loading="lazy" width="1100" height="825"><figcaption>A tabular berg in the fog</figcaption></figure>
+      <figure><img src="assets/img/ant/0bcb4112.webp" alt="The ping-pong room, below decks" loading="lazy" width="1100" height="825"><figcaption>The ping-pong room, below decks</figcaption></figure>
+      <figure><img src="assets/img/ant/4d7ce827.webp" alt="Low sun along an ice shelf" loading="lazy" width="1100" height="825"><figcaption>Low sun along an ice shelf</figcaption></figure>
+      <figure><img src="assets/img/ant/b53fe6ee.webp" alt="Glassy water off the stern" loading="lazy" width="1100" height="389"><figcaption>Glassy water off the stern</figcaption></figure>
+      <figure><img src="assets/img/ant/dc404554.webp" alt="Home for two months" loading="lazy" width="1100" height="825"><figcaption>Home for two months</figcaption></figure>
+      <figure><img src="assets/img/ant/2feeea09.webp" alt="KOPRI hard hat; helicopter in the hangar behind" loading="lazy" width="825" height="1100"><figcaption>KOPRI hard hat; helicopter in the hangar behind</figcaption></figure>
     </div>
 
     <div class="field-intro bahamas">
       <div>
-        <p class="tag light">May 2024 · Port Aransas, Texas</p>
         <h3>Marine geology &amp; geophysics</h3>
-        <p>A shipboard field course on the Texas Gulf Coast: deploying instruments over the side, running marine geophysical surveys, and processing the data aboard as it came in.</p>
+        <p>A shipboard field course out of Port Aransas on the Texas Gulf Coast, May 2024: deploying instruments over the side, running marine geophysical surveys, and processing the data aboard as it came in.</p>
       </div>
       <div class="bahamas-grid pa-grid">
-        <figure class="b-wide"><img src="assets/img/pa-buoy.jpg" alt="Field course students hauling a line as a marker buoy is thrown overboard" loading="lazy"><figcaption>Deploying gear over the stern</figcaption></figure>
-        <figure><img src="assets/img/pa-cabin.jpg" alt="Students and instructors gathered around a laptop reviewing survey data in a boat cabin" loading="lazy"><figcaption>Reviewing survey data in the cabin</figcaption></figure>
-        <figure><img src="assets/img/pa-boat.jpg" alt="Jason taking a selfie on the bow of a survey boat" loading="lazy"><figcaption>Heading out on the survey boat</figcaption></figure>
-        <figure class="b-wide"><img src="assets/img/pa-crew.jpg" alt="Field course crew in life vests giving thumbs up, shot on film" loading="lazy"><figcaption>The crew, on film</figcaption></figure>
+        <figure class="b-wide"><img src="assets/img/pa-buoy.webp" alt="Field course students hauling a line as a marker buoy is thrown overboard" loading="lazy" width="1200" height="900"><figcaption>Deploying gear over the stern</figcaption></figure>
+        <figure><img src="assets/img/pa-cabin.webp" alt="Students and instructors gathered around a laptop reviewing survey data in a boat cabin" loading="lazy" width="1200" height="900"><figcaption>Reviewing survey data in the cabin</figcaption></figure>
+        <figure><img src="assets/img/pa-boat.webp" alt="Jason taking a selfie on the bow of a survey boat" loading="lazy" width="1200" height="900"><figcaption>Heading out on the survey boat</figcaption></figure>
+        <figure class="b-wide"><img src="assets/img/pa-crew.webp" alt="Field course crew in life vests giving thumbs up, shot on film" loading="lazy" width="1200" height="796"><figcaption>The crew, on film</figcaption></figure>
       </div>
     </div>
 
     <div class="field-intro bahamas">
       <div>
-        <p class="tag light">Feb – Mar 2024 · San Salvador Island, Bahamas</p>
         <h3>Marine sediments &amp; sea-level reconstruction</h3>
-        <p>I mapped carbonate coastal deposits and used RTK-GNSS to survey exposed dune and beach sequences. Precise elevations of these deposits help reconstruct past sea levels.</p>
+        <p>On San Salvador Island in the Bahamas (February–March 2024), I mapped carbonate coastal deposits and used RTK-GNSS to survey exposed dune and beach sequences. Precise elevations of these deposits help reconstruct past sea levels.</p>
       </div>
       <div class="bahamas-grid">
-        <figure><img src="assets/img/bahamas-gnss.jpg" alt="Jason holding a GNSS survey pole atop a sand scarp while a teammate records data" loading="lazy"><figcaption>GNSS survey of a dune scarp</figcaption></figure>
-        <figure><img src="assets/img/bahamas-gnss2.jpg" alt="Jason holding a GNSS antenna pole on a dune scarp while a teammate records" loading="lazy"><figcaption>Logging a survey point</figcaption></figure>
-        <figure><img src="assets/img/bahamas-coast.jpg" alt="Rocky carbonate coastline on San Salvador Island" loading="lazy"><figcaption>Carbonate coastline</figcaption></figure>
-        <figure class="b-team"><img src="assets/img/bahamas-team.jpg" alt="Field course group photo on San Salvador Island" loading="lazy"><figcaption>The field team</figcaption></figure>
+        <figure><img src="assets/img/bahamas-gnss.webp" alt="Jason holding a GNSS survey pole atop a sand scarp while a teammate records data" loading="lazy" width="419" height="742"><figcaption>GNSS survey of a dune scarp</figcaption></figure>
+        <figure><img src="assets/img/bahamas-gnss2.webp" alt="Jason holding a GNSS antenna pole on a dune scarp while a teammate records" loading="lazy" width="462" height="607"><figcaption>Logging a survey point</figcaption></figure>
+        <figure><img src="assets/img/bahamas-coast.webp" alt="Rocky carbonate coastline on San Salvador Island" loading="lazy" width="663" height="875"><figcaption>Carbonate coastline</figcaption></figure>
+        <figure class="b-team"><img src="assets/img/bahamas-team.webp" alt="Field course group photo on San Salvador Island" loading="lazy" width="643" height="552"><figcaption>The field team</figcaption></figure>
       </div>
     </div>
 
     <h3 class="sub light">Other field experience</h3>
-    <figure class="field-map-photo"><img src="assets/img/travel/field-mapping.jpg" alt="Two students crossing a desert slope with field notebooks" loading="lazy"><figcaption>Structural geology mapping, West Texas</figcaption></figure>
+    <figure class="field-map-photo"><img src="assets/img/travel/field-mapping.webp" alt="Two students crossing a desert slope with field notebooks" loading="lazy" width="1200" height="675"><figcaption>Structural geology mapping, West Texas</figcaption></figure>
     <ul class="timeline">
       <li><span>Nov 2025</span>Structural geology mapping, Big Bend National Park, TX</li>
       <li><span>May 2024</span>Marine geology &amp; geophysics field course, Port Aransas, TX</li>
@@ -308,8 +325,7 @@
       <li><span>Fall 2022</span>Introductory geoscience field course, Austin, TX</li>
     </ul>
     <div class="cert-row">
-    <figure class="cert-photo"><img src="assets/img/stcw-firefighting.jpg" alt="Jason in full turnout gear and breathing apparatus during STCW firefighting training, next to his instructor" loading="lazy"><figcaption>STCW Basic Firefighting training, in full breathing apparatus (right)</figcaption></figure>
-    <figure class="cert-photo"><img src="assets/img/stcw-firefighting2.jpg" alt="Jason in breathing apparatus beside a fellow trainee" loading="lazy"><figcaption>With a fellow trainee</figcaption></figure>
+    <figure class="cert-photo"><img src="assets/img/stcw-firefighting.webp" alt="Jason in full turnout gear and breathing apparatus during STCW firefighting training, next to his instructor" loading="lazy" width="900" height="1200"><figcaption>STCW Basic Firefighting training, in full breathing apparatus (right)</figcaption></figure>
     </div>
     <p class="certs">STCW-certified: Basic Firefighting · First Aid/CPR/AED · Personal Survival Techniques · Personal Safety &amp; Social Responsibilities</p>
   </div>
@@ -317,18 +333,22 @@
 
 <!-- OUTPUT -->
 <section class="output wrap" id="output">
-  <h2 class="section-title"><span>03</span>Abstracts, talks &amp; media</h2>
+  <h2 class="section-title"><span>03</span>Output</h2>
   <div class="cols">
     <div>
+      <h3 class="sub">Thesis</h3>
+      <ol class="pubs thesis">
+        <li><b>Bott, J.</b> (2026). A case for late-Holocene subglacial volcanism at Mount Takahe, West Antarctica. <i>Undergraduate honors thesis</i>, Jackson School of Geosciences, University of Texas at Austin.</li>
+      </ol>
       <h3 class="sub">Conference abstracts &amp; posters</h3>
       <ol class="pubs">
-        <li><b>Bott, J.</b>, Blankenship, D., Yan, S., Young, D. (2026). Late-Holocene subglacial volcanism at Mount Takahe, Thwaites Glacier, West Antarctica. <i>Texas Space Grant Consortium poster competition</i>. <a href="assets/docs/Bott_SpaceGrant2026_poster.pdf" target="_blank" rel="noopener">poster</a></li>
-        <li><b>Bott, J.</b>, Blankenship, D., Young, D., Yan, S. (2025). Why assumptions and uncertainties in bed DEMs matter: A geothermal example from Haynes Glacier, West Antarctica. <i>EGU General Assembly</i>, Vienna. <a href="https://doi.org/10.5194/egusphere-egu25-14386" target="_blank" rel="noopener">doi</a> · <a href="assets/docs/Bott_EGU2025_poster.pdf" target="_blank" rel="noopener">poster</a></li>
-        <li><b>Bott, J.</b>, Blankenship, D. D., Yan, S., Beem, L., Young, D. A. (2024). The potential role of anomalous geothermal flux for enhanced basal melting and suppressed ice velocity at Haynes Glacier, West Antarctica. <i>EGU</i>. <a href="assets/docs/Bott_EGU2024_poster.pdf" target="_blank" rel="noopener">poster</a></li>
+        <li><b>Bott, J.</b>, Blankenship, D. D., Yan, S., Young, D. A. (2026). Late-Holocene subglacial volcanism at Mount Takahe, Thwaites Glacier, West Antarctica. <i>Texas Space Grant Consortium poster competition</i>. <a href="assets/docs/Bott_SpaceGrant2026_poster.pdf" target="_blank" rel="noopener">poster</a></li>
+        <li><b>Bott, J.</b>, Blankenship, D. D., Young, D. A., Yan, S. (2025). Why assumptions and uncertainties in bed DEMs matter: A geothermal example from Haynes Glacier, West Antarctica. <i>EGU General Assembly</i>, Vienna. <a href="https://doi.org/10.5194/egusphere-egu25-14386" target="_blank" rel="noopener">doi</a> · <a href="assets/docs/Bott_EGU2025_poster.pdf" target="_blank" rel="noopener">poster</a></li>
+        <li><b>Bott, J.</b>, Blankenship, D. D., Yan, S., Beem, L., Young, D. A. (2024). The potential role of anomalous geothermal flux for enhanced basal melting and suppressed ice velocity at Haynes Glacier, West Antarctica. <i>EGU General Assembly</i>, Vienna. <a href="https://doi.org/10.5194/egusphere-egu24-14072" target="_blank" rel="noopener">doi</a> · <a href="assets/docs/Bott_EGU2024_poster.pdf" target="_blank" rel="noopener">poster</a></li>
         <li><b>Bott, J.</b>, Blankenship, D. D., Yan, S., Young, D. A. (2023). Potential sources of a velocity anomaly at the grounding line of Haynes Glacier. <i>AGU Fall Meeting</i>, San Francisco. <a href="assets/docs/Bott_AGU2023_poster.pdf" target="_blank" rel="noopener">poster</a></li>
-        <li>Li, D., Blankenship, D. D., Young, D., Yan, S., … <b>Bott, J.</b>, … Lee, W. S. (2026). Radar-derived ice fabric anisotropy and anisotropic scattering in Thwaites Glacier, West Antarctica. <i>IGS Radioglaciology</i>.</li>
-        <li>Yan, S., Pierce, C., Dapeng, Z., Czwakiel, N., Jackson, H., <b>Bott, J.</b>, Blankenship, D. (2026). On the possibility of a substantial but ephemeral salty lake beneath the Laurentide Ice Sheet. <i>AGU</i>.</li>
-        <li>Gerekos, C., Rutishauser, A., Scanlan, K., Wolfenbarger, N., Beem, L., <b>Bott, J.</b>, Blankenship, D. (2023). Airborne radar radiometry and coastline mapping of specular subglacial terrain on Devon Island. <i>EGU</i>. <a href="https://doi.org/10.5194/egusphere-egu23-9149" target="_blank" rel="noopener">doi</a></li>
+        <li>Li, D., Blankenship, D. D., Young, D. A., Yan, S., … <b>Bott, J.</b>, … Lee, W. S. (2026). Radar-derived ice fabric anisotropy and anisotropic scattering in Thwaites Glacier, West Antarctica. <i>IGS Radioglaciology</i>.</li>
+        <li>Yan, S., Pierce, C., Dapeng, Z., Czwakiel, N., Jackson, H., <b>Bott, J.</b>, Blankenship, D. D. (2026). On the possibility of a substantial but ephemeral salty lake beneath the Laurentide Ice Sheet. <i>AGU</i>.</li>
+        <li>Gerekos, C., Rutishauser, A., Scanlan, K., Wolfenbarger, N., Beem, L., <b>Bott, J.</b>, Blankenship, D. D. (2023). Airborne radar radiometry and coastline mapping of specular subglacial terrain on Devon Island. <i>EGU General Assembly</i>, Vienna. <a href="https://doi.org/10.5194/egusphere-egu23-9149" target="_blank" rel="noopener">doi</a></li>
       </ol>
     </div>
     <div>
@@ -340,8 +360,9 @@
       </ul>
       <h3 class="sub">Media</h3>
       <ul class="plain">
+        <li><span class="date">PBS · Full episode</span><a href="https://www.youtube.com/watch?v=YzLra9Yp4FI&amp;t=115s" target="_blank" rel="noopener">Resolve to Solve with Miles O'Brien</a>: Inside Antarctica's Doomsday Glacier</li>
         <li><span class="date">Feb 2026</span><a href="https://www.youtube.com/watch?v=T5KnkhG_obc" target="_blank" rel="noopener">PBS NewsHour</a>: Despite setback, researchers uncover new findings at Antarctica's Thwaites Glacier</li>
-        <li><span class="date">Jan 2026</span><a href="https://www.instagram.com/utgeophysics/p/DUI6OZ_gEXt/" target="_blank" rel="noopener">UT Institute for Geophysics</a> (<a href="https://www.instagram.com/utgeophysics/p/DUI6OZ_gEXt/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/posts/europa-utig-europaclipper-share-7423008298905313280-UQq4/" target="_blank" rel="noopener">LinkedIn</a>): How do you prepare to study the icy shell of Europa? Featuring Jason Bott on Thwaites Glacier</li>
+        <li><span class="date">Jan 2026</span>UT Institute for Geophysics (<a href="https://www.instagram.com/utgeophysics/p/DUI6OZ_gEXt/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/posts/europa-utig-europaclipper-share-7423008298905313280-UQq4/" target="_blank" rel="noopener">LinkedIn</a>): How do you prepare to study the icy shell of Europa? Featuring Jason Bott on Thwaites Glacier</li>
         <li><span class="date">Jan 2026</span><a href="https://www.nytimes.com/2026/01/27/climate/antarctica-thwaites-radar.html" target="_blank" rel="noopener">The New York Times</a>: Scanning Ice for Monster Cracks, on This World and Another <em>(featured/quoted)</em></li>
         <li><span class="date">Jun 2024</span><a href="https://thedailytexan.com/2024/06/28/ut-student-hosts-video-podcast-featuring-conversations-with-expert-guests/" target="_blank" rel="noopener">The Daily Texan</a>: UT student hosts video podcast featuring conversations with expert guests</li>
       </ul>
@@ -364,10 +385,10 @@
     <div class="beyond-grid">
       <article class="podcast">
         <div class="pod-photos">
-          <img src="assets/img/podcast-fossils-guest.jpg" alt="A guest speaking into a microphone in front of shelves of fossil specimens" loading="lazy">
-          <img src="assets/img/podcast-fossils-host.jpg" alt="Jason hosting an episode recorded among fossil collections" loading="lazy">
-          <img src="assets/img/podcast-guest3.jpg" alt="A podcast guest speaking by a window" loading="lazy">
-          <img src="assets/img/podcast-guest4.jpg" alt="A podcast guest mid-conversation" loading="lazy">
+          <img src="assets/img/podcast-fossils-guest.webp" alt="A guest speaking into a microphone in front of shelves of fossil specimens" loading="lazy" width="763" height="568">
+          <img src="assets/img/podcast-fossils-host.webp" alt="Jason hosting an episode recorded among fossil collections" loading="lazy" width="755" height="569">
+          <img src="assets/img/podcast-guest3.webp" alt="A podcast guest speaking by a window" loading="lazy" width="1200" height="589">
+          <img src="assets/img/podcast-guest4.webp" alt="A podcast guest mid-conversation" loading="lazy" width="567" height="316">
         </div>
         <div class="pod-text">
         <p class="tag">Founder, host &amp; producer · 2023 – 2025</p>
@@ -381,126 +402,14 @@
         <h3>DOE Geothermal Collegiate Competition</h3>
         <p>I led a six-person applied science and engineering team that designed a dual-use, carbon-capturing greenhouse complex in Presidio County, Texas, powered by direct-use geothermal energy.</p>
       </article>
-      <article class="travel">
-                <h3>Travel &amp; the Outdoors</h3>
-        <p>Volcanoes in Java, Tasmanian and New Zealand backcountry, Mediterranean islands, Byzantine mosaics, and a fair amount of time at sea.</p>
-        <a class="more" href="#travel">See the travel gallery ↓</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- TRAVEL -->
-<section class="travel-sec" id="travel">
-  <div class="wrap">
-    <h2 class="section-title light"><span>05</span>Travel</h2>
-    <div class="travel-head">
-      <p>Field seasons and conferences have taken me far from Texas, and I try to add a few extra days on foot wherever I land. These are a few of the places so far.</p>
-      <div class="filters" role="group" aria-label="Filter by region">
-        <button class="on" data-f="all">All</button><button data-f="asia">Asia</button><button data-f="europe">Europe</button><button data-f="americas">Americas</button><button data-f="oceania">Oceania</button><button data-f="africa">Africa</button>
-      </div>
-    </div>
-    <div class="map-wrap">
-      <div id="travel-map" role="region" aria-label="Map of photo locations"></div>
-      <p class="map-key"><span class="dot t"></span>Travel <span class="dot f"></span>Fieldwork &amp; conferences · click a pin to see photos</p>
-    </div>
-    <p class="pano-hint">Panoramas · scroll →</p>
-    <div class="pano-strip" aria-label="Panoramas" tabindex="0">
-      <figure class="t-pano-s" data-region="americas"><img src="assets/img/travel/pano-monjeau.jpg" alt="Moonrise over the Sacramento Mountains from the Monjeau Peak fire lookout, New Mexico" loading="lazy"><figcaption><b>Monjeau Peak Lookout, New Mexico</b>Moonrise from the stone fire lookout</figcaption></figure>
-      <figure class="t-pano-s" data-region="europe"><img src="assets/img/travel/austria-pano.jpg" alt="Panorama of hay barns in a green valley under low cloud, Salzkammergut, Austria" loading="lazy"><figcaption><b>Salzkammergut, Austria</b>Hay barns under low cloud</figcaption></figure>
-      <figure class="t-pano-s" data-region="europe"><img src="assets/img/travel/iceland-pano.jpg" alt="Panorama of a gravel plateau with snow patches and distant mountains, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Crossing the high plateau</figcaption></figure>
-      <figure class="t-pano-s" data-region="oceania"><img src="assets/img/travel/pano-stewart-beach.jpg" alt="Rakiura coastline, Stewart Island, New Zealand" loading="lazy"><figcaption><b>Stewart Island, New Zealand</b>Rakiura coastline</figcaption></figure>
-      <figure class="t-pano-s" data-region="americas"><img src="assets/img/travel/pano-fitzroy.jpg" alt="Laguna Sucia below the Fitz Roy massif, Los Glaciares, Argentina" loading="lazy"><figcaption><b>Los Glaciares, Argentina</b>Laguna Sucia below the Fitz Roy massif</figcaption></figure>
-      <figure class="t-pano-s" data-region="oceania"><img src="assets/img/travel/pano-milford.jpg" alt="Milford Sound in the clouds, Fiordland, New Zealand" loading="lazy"><figcaption><b>Fiordland, New Zealand</b>Milford Sound in the clouds</figcaption></figure>
-      <figure class="t-pano-s" data-region="europe"><img src="assets/img/travel/pano-laugavegur.jpg" alt="Moss, snow and the ice cap beyond, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Moss, snow and the ice cap beyond</figcaption></figure>
-      <figure class="t-pano-s" data-region="oceania"><img src="assets/img/travel/pano-stewart-dunes.jpg" alt="Dunes at dusk, Stewart Island, New Zealand" loading="lazy"><figcaption><b>Stewart Island, New Zealand</b>Dunes at dusk</figcaption></figure>
-      <figure class="t-pano-s" data-region="europe"><img src="assets/img/travel/pano-dolomites.jpg" alt="Summit cross above the Pale di San Martino, Dolomites, Italy" loading="lazy"><figcaption><b>Dolomites, Italy</b>Summit cross above the Pale di San Martino</figcaption></figure>
-      <figure class="t-pano-s" data-region="oceania"><img src="assets/img/travel/pano-stewart-forest.jpg" alt="Crown ferns and podocarp forest, Stewart Island, New Zealand" loading="lazy"><figcaption><b>Stewart Island, New Zealand</b>Crown ferns and podocarp forest</figcaption></figure>
-      <figure class="t-pano-s" data-region="asia"><img src="assets/img/travel/pano-japan-temple.jpg" alt="A temple courtyard, Tōno, Japan" loading="lazy"><figcaption><b>Tōno, Japan · 遠野</b>A temple courtyard</figcaption></figure>
-    </div>
-    <div class="t-grid">
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/java-merapi-view.jpg" alt="Merapi from the slopes of Merbabu, Central Java, Indonesia" loading="lazy"><figcaption><b>Central Java, Indonesia</b>Merapi from the slopes of Merbabu</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/dolomites.jpg" alt="Alpine meadow below the peaks, Dolomites, Italy" loading="lazy"><figcaption><b>Dolomites, Italy</b>Alpine meadow below the peaks</figcaption></figure>
-      <figure class="t-item" data-region="europe"><video muted loop playsinline preload="none" poster="assets/img/travel/istanbul-bosphorus-poster.jpg" data-src="assets/video/istanbul-bosphorus.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Istanbul, Türkiye</b>The Bosphorus, Galata Tower behind</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/taiwan-coast-ridge.jpg" alt="Ridgeline above the northeast coast from Teapot Mountain, Taiwan" loading="lazy"><figcaption><b>Teapot Mountain, Taiwan · 無耳茶壺山</b>Ridgeline above the northeast coast</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/istanbul-blue-mosque.jpg" alt="Inside the Blue Mosque, Istanbul, Türkiye" loading="lazy"><figcaption><b>Istanbul, Türkiye</b>Inside the Blue Mosque</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/taipei-night.jpg" alt="Taipei 101 after dark, Taipei, Taiwan" loading="lazy"><figcaption><b>Taipei, Taiwan</b>Taipei 101 after dark</figcaption></figure>
-      <figure class="t-item" data-region="asia"><video muted loop playsinline preload="none" poster="assets/img/travel/japan-akita-coast-poster.jpg" data-src="assets/video/japan-akita-coast.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Akita, Japan · 秋田</b>Sea of Japan at dawn</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/istanbul-hagia-sophia.jpg" alt="The Deësis mosaic, Hagia Sophia, Istanbul, Türkiye" loading="lazy"><figcaption><b>Istanbul, Türkiye</b>The Deësis mosaic, Hagia Sophia</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/rome-colosseum.jpg" alt="The Colosseum, Rome, Italy" loading="lazy"><figcaption><b>Rome, Italy</b>The Colosseum</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/ravenna-galla-placidia.jpg" alt="Star-field vault, Mausoleum of Galla Placidia, Ravenna, Italy" loading="lazy"><figcaption><b>Ravenna, Italy</b>Star-field vault, Mausoleum of Galla Placidia</figcaption></figure>
-      <figure class="t-item" data-region="europe"><video muted loop playsinline preload="none" poster="assets/img/travel/sailing-north-sea-poster.jpg" data-src="assets/video/sailing-north-sea.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>North Sea, England</b>Under sail off the Northumberland coast</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/greece-petrified-tree.jpg" alt="Petrified tree trunk, Lesvos Petrified Forest, Greece" loading="lazy"><figcaption><b>Lesvos, Greece</b>Lesvos Petrified Forest</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/athens-stele.jpg" alt="Classical funerary stele, National Archaeological Museum, Athens, Greece" loading="lazy"><figcaption><b>Athens, Greece</b>Classical funerary stele, National Archaeological Museum</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/japan-thatched-hut.jpg" alt="A thatched dwelling, Tōno, Japan" loading="lazy"><figcaption><b>Tōno, Japan · 遠野</b>A thatched dwelling</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/rome-capitoline.jpg" alt="Marcus Aurelius on the Capitoline, Rome, Italy" loading="lazy"><figcaption><b>Rome, Italy</b>Marcus Aurelius on the Capitoline</figcaption></figure>
-      <figure class="t-item" data-region="asia"><video muted loop playsinline preload="none" poster="assets/img/travel/japan-koinobori-poster.jpg" data-src="assets/video/japan-koinobori.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Yamagata, Japan · 山形</b>Koinobori along the coast</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/taipei-101.jpg" alt="Taipei 101 from street level, Taipei, Taiwan" loading="lazy"><figcaption><b>Taipei, Taiwan</b>Taipei 101 from street level</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/tas-cape-hauy.jpg" alt="Dolerite cliffs and the Candlestick sea stack, Cape Hauy, Tasmania" loading="lazy"><figcaption><b>Cape Hauy, Tasmania</b>Dolerite cliffs and the Candlestick sea stack</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/lesvos-sunset.jpg" alt="Golden hour over the west coast, Lesvos, Greece" loading="lazy"><figcaption><b>Lesvos, Greece</b>Golden hour over the west coast</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/merbabu-merapi-portrait.jpg" alt="Merapi steaming at sunrise, Mt. Merbabu, Central Java" loading="lazy"><figcaption><b>Mt. Merbabu, Central Java</b>Merapi steaming at sunrise</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><video muted loop playsinline preload="none" poster="assets/img/travel/fiordland-forest-poster.jpg" data-src="assets/video/fiordland-forest.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Dusky Track, Fiordland, New Zealand</b>A cheeky kea</figcaption></figure>
-      <figure class="t-item" data-region="africa"><img src="assets/img/travel/carthage-cathedral.jpg" alt="Saint Louis Cathedral (the Acropolium), Carthage, Tunisia" loading="lazy"><figcaption><b>Carthage, Tunisia</b>Saint Louis Cathedral (the Acropolium)</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/tas-buttongrass.jpg" alt="Buttongrass plain and boardwalk, Tasmania, Australia" loading="lazy"><figcaption><b>Tasmania, Australia</b>Buttongrass plain and boardwalk</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/prambanan.jpg" alt="Prambanan temple compound, Yogyakarta, Indonesia" loading="lazy"><figcaption><b>Yogyakarta, Indonesia</b>Prambanan temple compound</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/nz-ridge-selfie.jpg" alt="Lunch on an exposed ridge on the Dusky Track, Fiordland, New Zealand" loading="lazy"><figcaption><b>Dusky Track, Fiordland, New Zealand</b>Lunch on an exposed ridge</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/lesvos-hauling.jpg" alt="Hauling a pack through the hills, Lesvos, Greece" loading="lazy"><figcaption><b>Lesvos, Greece</b>Hauling a pack through the hills</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/tas-spires-cloud.jpg" alt="Quartzite spires in the cloud, Tasmania, Australia" loading="lazy"><figcaption><b>Tasmania, Australia</b>Quartzite spires in the cloud</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/merbabu-guide.jpg" alt="With my guide on the ridge, Mt. Merbabu, Central Java" loading="lazy"><figcaption><b>Mt. Merbabu, Central Java</b>With my guide on the ridge</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/nz-basalt.jpg" alt="Columnar basalt, New Zealand" loading="lazy"><figcaption><b>New Zealand</b>Columnar basalt</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/japan-bbq.jpg" alt="Cooking yakisoba with friends met while hitchhiking, Japan" loading="lazy"><figcaption><b>Kinugawa Onsen, Japan · 鬼怒川温泉</b>Yakisoba with friends I met hitchhiking</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/tas-quartzite.jpg" alt="Quartzite underfoot, Tasmania, Australia" loading="lazy"><figcaption><b>Tasmania, Australia</b>Quartzite underfoot</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><video muted loop playsinline preload="none" poster="assets/img/travel/adelaide-koala-poster.jpg" data-src="assets/video/adelaide-koala.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Adelaide Hills, Australia</b>A koala at lunch</figcaption></figure>
-      <figure class="t-item" data-region="asia"><img src="assets/img/travel/java-shared-meal.jpg" alt="A shared evening meal, Central Java, Indonesia" loading="lazy"><figcaption><b>Central Java, Indonesia</b>A shared evening meal</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><img src="assets/img/travel/tas-sand-creek.jpg" alt="A sand-choked creek on the coast, Stewart Island, New Zealand" loading="lazy"><figcaption><b>Stewart Island, New Zealand</b>A sand-choked creek on the coast</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/fitzroy-sign.jpg" alt="Fitz Roy at dusk above El Chaltén, Los Glaciares, Argentina" loading="lazy"><figcaption><b>Los Glaciares, Argentina</b>Fitz Roy at dusk above El Chaltén</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/perito-moreno.jpg" alt="Perito Moreno Glacier, Los Glaciares, Argentina" loading="lazy"><figcaption><b>Los Glaciares, Argentina</b>Perito Moreno Glacier</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/cuernos.jpg" alt="Cuernos del Paine, Torres del Paine, Chile" loading="lazy"><figcaption><b>Torres del Paine, Chile</b>Cuernos del Paine</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/fitzroy-swim.jpg" alt="A cold swim below the glacier, Fitz Roy massif, Argentina" loading="lazy"><figcaption><b>Fitz Roy massif, Argentina</b>A cold swim below the glacier</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/hallstatt.jpg" alt="Lakefront houses, Hallstatt, Austria" loading="lazy"><figcaption><b>Hallstatt, Austria</b>Lakefront houses</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/fitzroy-rainbow.jpg" alt="Rainbow under the Fitz Roy massif, Los Glaciares, Argentina" loading="lazy"><figcaption><b>Los Glaciares, Argentina</b>Rainbow under the Fitz Roy massif</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/salto-grande.jpg" alt="Salto Grande, Torres del Paine, Chile" loading="lazy"><figcaption><b>Torres del Paine, Chile</b>Salto Grande</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/austria-tunnel.jpg" alt="A road tunnel cut through the cliff, Salzkammergut, Austria" loading="lazy"><figcaption><b>Salzkammergut, Austria</b>A road tunnel cut through the cliff</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/patagonia-estancia.jpg" alt="Evening walk at an estancia, Patagonia, Argentina" loading="lazy"><figcaption><b>Patagonia, Argentina</b>Evening walk at an estancia</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/austria-sheep.jpg" alt="Curious locals, Salzkammergut, Austria" loading="lazy"><figcaption><b>Salzkammergut, Austria</b>Curious locals</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/iceland-waterfall.jpg" alt="Waterfall and rainbow in a basalt gorge, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Waterfall and rainbow in a basalt gorge</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/nm-angel-peak.jpg" alt="Angel Peak above the badlands, San Juan Basin, New Mexico" loading="lazy"><figcaption><b>Angel Peak, New Mexico</b>Angel Peak above the badlands</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/iceland-canyon.jpg" alt="A braided river cutting a deep canyon, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>A braided river cutting a deep canyon</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/nm-sunset.jpg" alt="Sunset over the badlands, Angel Peak, New Mexico" loading="lazy"><figcaption><b>Angel Peak, New Mexico</b>Sunset over the badlands</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/iceland-bridge.jpg" alt="Footbridge over a glacial river, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Footbridge over a glacial river</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/iceland-snowfield.jpg" alt="Snowfields under a mackerel sky, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Snowfields under a mackerel sky</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/nm-rim-trail.jpg" alt="Rim trail as a storm rolls in, Angel Peak, New Mexico" loading="lazy"><figcaption><b>Angel Peak, New Mexico</b>Rim trail as a storm rolls in</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/iceland-canyon2.jpg" alt="Looking up-canyon toward the ice caps, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Looking up-canyon toward the ice caps</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/rainier.jpg" alt="On the trail below the Nisqually Glacier, Mount Rainier, Washington" loading="lazy"><figcaption><b>Mount Rainier, Washington</b>On the trail below the Nisqually Glacier</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/pompeii-vesuvius.jpg" alt="Vesuvius at dusk over the ruins, Pompeii, Italy" loading="lazy"><figcaption><b>Pompeii, Italy</b>Vesuvius at dusk over the ruins</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/laugavegur-lakes.jpg" alt="Lakes and snow-streaked ridges from a summit, Laugavegur Trail, Iceland" loading="lazy"><figcaption><b>Laugavegur Trail, Iceland</b>Lakes and snow-streaked ridges from a summit</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/rio-grande-gorge.jpg" alt="The Rio Grande at first light, White Rock Canyon, New Mexico" loading="lazy"><figcaption><b>White Rock Canyon, New Mexico</b>The Rio Grande at first light</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/pnw-forest-jason.jpg" alt="Old-growth undergrowth, Pacific Northwest" loading="lazy"><figcaption><b>Pacific Northwest</b>Old-growth undergrowth</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/vesuvius-selfie.jpg" alt="Climbing Vesuvius, Mt. Vesuvius, Italy" loading="lazy"><figcaption><b>Mt. Vesuvius, Italy</b>Climbing Vesuvius</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/holguin-view.jpg" alt="The city from the hilltop, Holguín, Cuba" loading="lazy"><figcaption><b>Holguín, Cuba</b>The city from the hilltop</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/dunes.jpg" alt="Dune field at sunset, Monahan Sandhills State Park" loading="lazy"><figcaption><b>Monahans, TX</b>Dune field at sunset</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/laugavegur-dog.jpg" alt="A ranch dog checks in, Landmannahellir, Iceland" loading="lazy"><figcaption><b>Landmannahellir, Iceland</b>A ranch dog checks in</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/guadalupe-canyon.jpg" alt="McKittrick Canyon walls, Guadalupe Mountains, Texas" loading="lazy"><figcaption><b>McKittrick Canyon, Guadalupe Mountains, Texas</b>McKittrick Canyon walls</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/stone-stairs.jpg" alt="Stone stairs in the fog, Bergen, Norway" loading="lazy"><figcaption><b>Bergen, Norway</b>Stone stairs in the fog</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/cuba-street.jpg" alt="Street in the old town, Holguín, Cuba" loading="lazy"><figcaption><b>Holguín, Cuba</b>Street in the old town</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/pnw-moss.jpg" alt="Moss-draped alder, Pacific Northwest" loading="lazy"><figcaption><b>Pacific Northwest</b>Moss-draped alder</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/pompeii-vineyard.jpg" alt="Replanted Roman vineyard, Pompeii, Italy" loading="lazy"><figcaption><b>Pompeii, Italy</b>Replanted Roman vineyard</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/gecko.jpg" alt="A gecko hitches a ride, San Salvador, Bahamas" loading="lazy"><figcaption><b>San Salvador, Bahamas</b>A gecko hitches a ride</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/trail-rest.jpg" alt="Done for the day, McKittrick Canyon" loading="lazy"><figcaption><b>Guadalupe Mountains</b>Done for the day</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/scot-glen.jpg" alt="A highland glen, Glenfinnan to Old Forge trail, Scotland" loading="lazy"><figcaption><b>Glenfinnan to Old Forge, Scotland</b>A highland glen</figcaption></figure>
-      <figure class="t-item" data-region="oceania"><video muted loop playsinline preload="none" poster="assets/img/travel/dusky-wade-poster.jpg" data-src="assets/video/dusky-wade.mp4"></video><span class="play-badge">▶ clip</span><figcaption><b>Dusky Track, Fiordland, New Zealand</b>Wading through Supper Cove, Dusky Sound</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/scot-loch.jpg" alt="Long summer dusk on the loch, Glenfinnan to Old Forge trail, Scotland" loading="lazy"><figcaption><b>Glenfinnan to Old Forge, Scotland</b>Long summer dusk on the loch</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/limestone-cliff.jpg" alt="Limestone cliffs above the valley, French Alps" loading="lazy"><figcaption><b>French Alps</b>Limestone cliffs above the valley</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/scot-bothy.jpg" alt="A bothy stop, Glenfinnan to Old Forge trail, Scotland" loading="lazy"><figcaption><b>Glenfinnan to Old Forge, Scotland</b>A bothy stop</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/slug.jpg" alt="A large black slug on the trail, Gosaukamm, Austria" loading="lazy"><figcaption><b>Gosaukamm, Austria</b>A large black slug on the trail</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/scrabble.jpg" alt="Scrabble, with opinions, Delft, Netherlands" loading="lazy"><figcaption><b>Delft, Netherlands</b>Scrabble, with opinions</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/croatia-group.jpg" alt="Study abroad group on a hilltop, Croatia" loading="lazy"><figcaption><b>Croatia</b>Six weeks of study abroad, with the crew</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/blm-cave.jpg" alt="Dissolution-sculpted limestone in a cave near Sunset Reef Campground, New Mexico" loading="lazy"><figcaption><b>Sunset Reef, New Mexico</b>Dissolution-carved limestone in a BLM cave</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/portugal-gun.jpg" alt="A decommissioned coastal gun battery, Serra da Arrábida, Portugal" loading="lazy"><figcaption><b>Serra da Arrábida, Portugal</b>A decommissioned coastal gun battery</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/setubal-boat.jpg" alt="Fishing harbor, Setúbal, Portugal" loading="lazy"><figcaption><b>Setúbal, Portugal</b>Fishing harbor</figcaption></figure>
-      <figure class="t-item" data-region="europe"><img src="assets/img/travel/braga-eucalyptus.jpg" alt="Eucalyptus and bracken on the granite hills, Braga, Portugal" loading="lazy"><figcaption><b>Braga, Portugal</b>Eucalyptus and bracken on the granite hills</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/ouachita-salamander.jpg" alt="A salamander on wet leaf litter in a stream, Ouachita National Forest" loading="lazy"><figcaption><b>Ouachita National Forest</b>A salamander on wet leaf litter in a stream</figcaption></figure>
-      <figure class="t-item" data-region="americas"><img src="assets/img/travel/beavers-bend.jpg" alt="Fall color on the Mountain Fork River, Beavers Bend State Park, Oklahoma" loading="lazy"><figcaption><b>Beavers Bend State Park, Oklahoma</b>Fall color on the Mountain Fork River</figcaption></figure>
+      <a class="travel-card" href="travel/">
+        <img src="assets/img/travel/pano-fitzroy.webp" alt="Laguna Sucia below the Fitz Roy massif, Patagonia" loading="lazy" width="2396" height="600">
+        <div>
+          <h3>Travel &amp; the outdoors</h3>
+          <p>Volcanoes in Java, Tasmanian and New Zealand backcountry, Patagonian glaciers, Mediterranean islands, and a fair amount of time at sea. Photos, clips and a map of where I've been.</p>
+          <span class="more">Open the travel page →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -545,7 +454,14 @@
 <script>
 (function(){
   var btns=document.querySelectorAll('.lang-toggle button');
+  function jpFont(){
+    if(document.getElementById('jp-font')) return;
+    var l=document.createElement('link');l.id='jp-font';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap';
+    document.head.appendChild(l);
+  }
   function set(l){
+    if(l==='ja') jpFont();
     document.querySelectorAll('.bio').forEach(function(b){b.hidden=b.dataset.bio!==l;});
     btns.forEach(function(x){var on=x.dataset.lang===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
     try{localStorage.setItem('bioLang',l);}catch(e){}
@@ -554,11 +470,9 @@
   try{var s=localStorage.getItem('bioLang');if(s)set(s);}catch(e){}
 })();
 </script>
-<script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="assets/map.js"></script>
 <script>
 (function(){
-  var order=['haynes','takahe','birdsong','collabs'];
+  var order=['haynes','takahe','birdsong','japan','collabs'];
   var featured='haynes', cards=order.slice(1);
   var feat=document.getElementById('feature'), grid=document.getElementById('project-grid');
   function tpl(id){return document.getElementById(id).content.cloneNode(true);}
@@ -566,7 +480,7 @@
   function makeCard(id){
     var a=document.createElement('article');a.className='project swap';a.dataset.id=id;a.tabIndex=0;a.setAttribute('role','button');
     a.appendChild(tpl(id+'-card'));
-    var b=document.createElement('button');b.type='button';b.className='more view';b.textContent='View project →';a.appendChild(b);
+    var b=document.createElement('span');b.className='more view';b.textContent='View project →';a.appendChild(b);
     return a;
   }
   function renderCards(){grid.innerHTML='';cards.forEach(function(id){grid.appendChild(makeCard(id));});}
@@ -583,6 +497,16 @@
   grid.addEventListener('click',function(e){var c=e.target.closest('.swap'); if(c) swap(c.dataset.id);});
   grid.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('swap')){e.preventDefault();swap(e.target.dataset.id);}});
   renderFeature(); renderCards();
+})();
+</script>
+<script>
+(function(){
+  var t=document.querySelector('.nav-toggle'),h=document.querySelector('.nav');
+  if(!t) return;
+  function set(o){h.classList.toggle('open',o);t.setAttribute('aria-expanded',o);}
+  t.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  document.querySelectorAll('#site-nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
 </script>
 </body>
