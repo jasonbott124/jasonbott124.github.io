@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code — Jason Bott</title>
+<meta name="description" content="Jason Bott's public code: ice-flow and radar analysis for West Antarctica, bioacoustics, and interactive 3D maps.">
+<meta property="og:title" content="Code — Jason Bott">
+<meta property="og:url" content="https://jasonbott124.github.io/code/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jasonbott124.github.io/code/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261216">
+<link rel="stylesheet" href="../assets/code.css?v=20261216">
+</head>
+<body class="code-page">
+
+<header class="nav">
+  <a class="nav-name" href="../">J. Bott</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav">
+    <a href="../#research">Research</a>
+    <a href="../#field">Fieldwork</a>
+    <a href="../#output">Output</a>
+    <a href="../#beyond">Beyond</a>
+    <a href="../code/" aria-current="page">Code</a>
+    <a href="../travel/">Travel</a>
+    <a href="../assets/docs/Jason_Bott_CV.pdf" class="nav-cv">CV ↓</a>
+  </nav>
+</header>
+
+<main>
+  <section class="code-head">
+    <div class="wrap">
+      <a class="back" href="../">← Back to the main site</a>
+      <h1>Code</h1>
+      <p class="lede">The code behind my research: radar and ice-flow analysis for West Antarctica, birdsong analysis for the Amazon, and a few interactive maps. Everything here is public on <a href="https://github.com/jasonbott124" target="_blank" rel="noopener">GitHub</a>.</p>
+      <div class="code-stats" aria-live="polite">
+        <div><b id="st-repos">10</b><span>public projects</span></div>
+        <div><b id="st-langs">5</b><span>languages</span></div>
+        <div><b id="st-last">Dec 2026</b><span>last push</span></div>
+      </div>
+      <div class="langbar" id="langbar" role="img" aria-label="Share of projects by primary language"></div>
+      <ul class="langkey" id="langkey"></ul>
+    </div>
+  </section>
+
+  <section class="code-featured">
+    <div class="wrap">
+      <a class="feature-3d" href="https://jasonbott124.github.io/takahe-3d/" target="_blank" rel="noopener">
+        <svg class="layers" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" id="layers"></svg>
+        <div class="feature-body">
+          <p class="kicker">Live demo</p>
+          <h2>Mount Takahe in 3D</h2>
+          <p>Spin around the bed, the ice surface and the dated radar layers beneath Mount Takahe, West Antarctica. Built from Bedmap3 and AGASEA radar picks for my honors thesis.</p>
+          <span class="btn-amber">Open the 3D viewer →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="code-groups">
+    <div class="wrap" id="groups">
+      <noscript><p>Enable JavaScript to see the project list, or browse <a href="https://github.com/jasonbott124?tab=repositories">github.com/jasonbott124</a>.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Jason Bott · <a href="https://github.com/jasonbott124" target="_blank" rel="noopener">github.com/jasonbott124</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var GROUPS=[
+    {title:'Research code',note:'Analysis pipelines behind my thesis and current projects.',repos:[
+      {name:'TAKAHE_PROJ',lang:'Python',updated:'2026-11-18',desc:'The full workflow behind my honors thesis on late-Holocene subglacial volcanism at Mount Takahe: dated radar isochrones from the AGASEA survey, combined with ice velocity, strain, basal melt and heat-flux models.',tags:['Radar isochrones','Heat flux','Thesis']},
+      {name:'thamno-birdsong',lang:'Python',updated:'2026-12-15',desc:'Do Amazonian rivers split antbird populations? Pulls song recordings and river geodata, extracts song features with librosa and BirdNET embeddings, and tests four hypotheses with distance, resistance and hierarchical models.',tags:['Bioacoustics','BirdNET','Amazon']},
+      {name:'Glaciology-Code',lang:'Jupyter Notebook',updated:'2025-01-22',desc:'Flowband tracing: functions and a notebook for following ice flowlines through velocity fields to set up flowband models.',tags:['Flowbands','Ice velocity']}
+    ]},
+    {title:'Ice-flow models',note:'Models of Thwaites Glacier shear margins, from simple to full Stokes.',repos:[
+      {name:'ThwaitesShearMargin',lang:'Jupyter Notebook',updated:'2025-10-27',desc:'A FEniCSx finite-element model of Thwaites Glacier shear margins, coupling Stokes flow with heat advection and diffusion.',tags:['FEniCSx','Stokes flow','Thermomechanics']},
+      {name:'Shear-Margin-Box-Model',lang:'MATLAB',updated:'2025-11-10',desc:'A finite-volume box model of an ice-stream shear margin, a quick way to test how heat and strain interact.',tags:['Finite volumes','Shear margins']}
+    ]},
+    {title:'Maps & web',note:'Interactive viewers and the sites I build and run.',repos:[
+      {name:'takahe-3d',lang:'HTML',updated:'2026-11-15',demo:'https://jasonbott124.github.io/takahe-3d/',desc:'Interactive 3D view of the bed, ice surface and dated radar layers around Mount Takahe.',tags:['3D','Bedmap3']},
+      {name:'WestAntarctica.github.io',lang:'HTML',updated:'2024-10-13',desc:'An early 3D model of West Antarctic bed topography in the browser, my first try at a web viewer.',tags:['3D','Bed topography']},
+      {name:'Python-Maps',lang:'Jupyter Notebook',updated:'2024-10-05',desc:'Notebooks for making maps in Python: projections, polar basemaps and plotting gridded data.',tags:['Cartography','Python']},
+      {name:'on-the-subject-of-life',lang:'HTML',updated:'2026-11-14',demo:'https://jasonbott124.github.io/on-the-subject-of-life/',desc:'The website for my podcast, On the Subject of Life.',tags:['Podcast','Website']},
+      {name:'jasonbott124.github.io',lang:'HTML',updated:'2026-12-16',demo:'https://jasonbott124.github.io/',desc:'This website. Hand-written HTML and CSS, no framework.',tags:['Website']}
+    ]}
+  ];
+  var COLORS={'Python':'#3d7cc9','Jupyter Notebook':'#e0a526','MATLAB':'#5f9a72','HTML':'#d4593f','JavaScript':'#c9a400'};
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmt(d){var x=new Date(d);return MONTHS[x.getUTCMonth()]+' '+x.getUTCFullYear();}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var all=[];GROUPS.forEach(function(g){g.repos.forEach(function(r){all.push(r);});});
+
+  function render(){
+    var host=document.getElementById('groups'),html='';
+    GROUPS.forEach(function(g,i){
+      html+='<div class="group"><div class="group-head"><h2><span>0'+(i+1)+'</span>'+esc(g.title)+'</h2><p>'+esc(g.note)+'</p></div><div class="repo-grid">';
+      g.repos.slice().sort(function(a,b){return b.updated<a.updated?-1:1;}).forEach(function(r){
+        var url='https://github.com/jasonbott124/'+r.name;
+        html+='<article class="repo"><div class="repo-top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8Z"/></svg>'
+          +'<h3><a href="'+url+'" target="_blank" rel="noopener">'+esc(r.name)+'</a></h3></div>'
+          +'<p class="repo-desc">'+esc(r.desc)+'</p>'
+          +'<ul class="chips">'+r.tags.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'
+          +'<div class="repo-meta"><span class="lang"><i style="background:'+(COLORS[r.lang]||'#888')+'"></i>'+esc(r.lang)+'</span>'
+          +'<span class="upd" data-repo="'+esc(r.name)+'">Updated '+fmt(r.updated)+'</span>'
+          +'<span class="links">'+(r.demo?'<a class="demo" href="'+r.demo+'" target="_blank" rel="noopener">Live ↗</a>':'')+'<a href="'+url+'" target="_blank" rel="noopener">Repo ↗</a></span></div></article>';
+      });
+      html+='</div></div>';
+    });
+    host.innerHTML=html;
+  }
+
+  function stats(){
+    var counts={},last='';
+    all.forEach(function(r){counts[r.lang]=(counts[r.lang]||0)+1;if(r.updated>last)last=r.updated;});
+    var langs=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];});
+    document.getElementById('st-repos').textContent=all.length;
+    document.getElementById('st-langs').textContent=langs.length;
+    document.getElementById('st-last').textContent=fmt(last);
+    document.getElementById('langbar').innerHTML=langs.map(function(l){return '<span style="flex:'+counts[l]+';background:'+(COLORS[l]||'#888')+'" title="'+esc(l)+'"></span>';}).join('');
+    document.getElementById('langkey').innerHTML=langs.map(function(l){return '<li><i style="background:'+(COLORS[l]||'#888')+'"></i>'+esc(l)+' <em>'+Math.round(100*counts[l]/all.length)+'%</em></li>';}).join('');
+  }
+
+  // Decorative radar layers for the 3D feature card
+  (function(){
+    var svg=document.getElementById('layers'),p='';
+    for(var k=0;k<9;k++){
+      var d='M0 '+(60+k*24);
+      for(var x=0;x<=600;x+=20){
+        var y=60+k*24+Math.sin(x/90+k*.6)*(6+k*1.4)-Math.exp(-Math.pow((x-380)/70,2))*(10+k*5);
+        d+=' L'+x+' '+y.toFixed(1);
+      }
+      p+='<path d="'+d+'" fill="none" stroke="rgba(224,165,38,'+(0.55-k*0.045).toFixed(2)+')" stroke-width="1.4"/>';
+    }
+    svg.innerHTML=p;
+  })();
+
+  render(); stats();
+
+  // Refresh "last updated" dates from GitHub when the API is reachable
+  fetch('https://api.github.com/users/jasonbott124/repos?per_page=100&sort=pushed').then(function(r){return r.ok?r.json():null;}).then(function(list){
+    if(!Array.isArray(list)) return;
+    var map={};list.forEach(function(r){map[r.name]=r;});
+    all.forEach(function(r){if(map[r.name]&&map[r.name].pushed_at) r.updated=map[r.name].pushed_at.slice(0,10);});
+    render(); stats();
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var t=document.querySelector('.nav-toggle'),h=document.querySelector('.nav');
+  if(!t) return;
+  function set(o){h.classList.toggle('open',o);t.setAttribute('aria-expanded',o);}
+  t.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  document.querySelectorAll('#site-nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
