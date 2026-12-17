@@ -345,3 +345,37 @@ figcaption{font:12px var(--mono);color:var(--ice-muted);margin-top:10px}
 .code-card-text p{color:#c9d6de}
 .code-card .btn{margin-top:18px}
 @media (max-width:900px){.code-card{grid-template-columns:1fr}.code-tree{border-right:0;border-bottom:1px solid rgba(224,165,38,.2)}}
+
+/* ===== Desktop polish (2026-12-17). Phones/tablets unaffected: all rules are min-width. ===== */
+@media (min-width:901px){
+  /* Keep media beside long text in view while reading */
+  .project.feature .project-media,
+  .field-intro > .field-video,
+  .field-intro.bahamas > div:first-child{position:sticky;top:96px;align-self:start}
+  .field-intro{align-items:start}
+  /* Other field experience: photo left, timeline + certification right */
+  .other-field{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"photo time" "photo side";gap:8px 48px;align-items:start}
+  .other-field .field-map-photo{grid-area:photo;margin:0}
+  .other-field .field-map-photo img{width:100%}
+  .other-field .timeline{grid-area:time;margin-top:4px}
+  .other-field .other-side{grid-area:side}
+  .other-field .cert-row{margin-top:12px}
+  .other-field .cert-row .cert-photo{max-width:260px}
+}
+/* Wider screens: use the space instead of a narrow column */
+@media (min-width:1400px){
+  :root{--max:1280px}
+  body{font-size:18px}
+  .s-grid{columns:5}
+  .hero h1{font-size:clamp(72px,6.5vw,112px)}
+}
+@media (min-width:1800px){
+  :root{--max:1440px}
+  .project.feature h3{font-size:36px}
+  .section-title{font-size:60px}
+}
+@media (min-width:901px){
+  .other-field .field-map-photo{max-width:none;width:100%}
+  .other-field .timeline li{display:grid;grid-template-columns:120px 1fr;gap:8px}
+  .other-field .timeline span{min-width:0}
+}
