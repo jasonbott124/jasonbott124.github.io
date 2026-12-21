@@ -426,3 +426,8 @@ figcaption{font:12px var(--mono);color:var(--ice-muted);margin-top:10px}
   .skill-list{margin-left:132px}
   .facts .skill-list div{grid-template-columns:1fr;gap:2px}
 }
+/* Mobile: portrait above the bio */
+@media (max-width:900px){
+  .snapshot .snap-side{display:contents}
+  .snapshot .portrait{order:-1}
+}
