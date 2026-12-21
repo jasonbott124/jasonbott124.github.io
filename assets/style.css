@@ -379,3 +379,29 @@ figcaption{font:12px var(--mono);color:var(--ice-muted);margin-top:10px}
   .other-field .timeline li{display:grid;grid-template-columns:120px 1fr;gap:8px}
   .other-field .timeline span{min-width:0}
 }
+
+/* ===== mobile: rotating photo slots ===== */
+@media (max-width:760px){
+  .rot{display:block!important;position:relative;aspect-ratio:4/3;overflow:hidden;columns:auto!important;grid-template-columns:none!important;margin-bottom:28px;background:#0c1620;cursor:pointer;height:auto!important}
+  .rot .rot-item{position:absolute!important;inset:0;margin:0!important;opacity:0;transition:opacity .9s ease;pointer-events:none;width:100%!important;height:100%!important}
+  .rot .rot-item.on{opacity:1;pointer-events:auto}
+  .rot .rot-item img,.rot img.rot-item{width:100%!important;height:100%!important;object-fit:cover;min-height:0!important;aspect-ratio:auto!important;border:0}
+  .rot figcaption{position:absolute;left:0;right:0;bottom:0;margin:0!important;padding:28px 14px 22px;background:linear-gradient(transparent,rgba(12,22,32,.85));color:#e8eef2!important;font-size:12px}
+  .rot .play-badge{display:none}
+  .rot-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
+  .rot-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,transform .3s}
+  .rot-dots i.on{background:var(--accent);transform:scale(1.4)}
+  .rot-folded{display:none!important}
+  .pod-photos.rot{aspect-ratio:1/1}
+  .pod-photos.rot .rot-dots{bottom:10px}
+  /* tighter mobile rhythm */
+  .field,.output,.beyond,.research{padding-top:64px!important;padding-bottom:64px!important}
+  .section-title{margin-bottom:28px;font-size:34px}
+  .field-intro{margin-bottom:32px}
+  .field-intro.bahamas{padding-top:32px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.rot .rot-item{transition:none}}
+@media (max-width:760px){
+  .rot>:not(.rot-item):not(.rot-dots){display:none!important}
+  .rot-dots.count{left:auto;right:10px;bottom:auto;top:10px;font:500 11px var(--mono);color:#fff;background:rgba(12,22,32,.6);padding:3px 8px;border-radius:2px;letter-spacing:.06em}
+}
