@@ -435,3 +435,12 @@ figcaption{font:12px var(--mono);color:var(--ice-muted);margin-top:10px}
 .inline-fig{margin:4px 0 20px}
 .inline-fig img{width:100%;display:block;border-radius:4px}
 .inline-fig figcaption{margin-top:8px}
+/* Outreach + Travel sections */
+#outreach .beyond-grid,#travel .beyond-grid{grid-template-columns:1fr}
+.travel-sec{background:var(--paper)}
+@media (min-width:901px){
+  #travel .travel-card{flex-direction:row}
+  #travel .travel-card img{width:58%;object-fit:cover;min-height:320px}
+  #travel .travel-card>div{padding:40px;align-self:center}
+}
+#travel .section-title{color:var(--ink)}
