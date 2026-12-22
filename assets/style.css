@@ -431,3 +431,7 @@ figcaption{font:12px var(--mono);color:var(--ice-muted);margin-top:10px}
   .snapshot .snap-side{display:contents}
   .snapshot .portrait{order:-1}
 }
+
+.inline-fig{margin:4px 0 20px}
+.inline-fig img{width:100%;display:block;border-radius:4px}
+.inline-fig figcaption{margin-top:8px}
