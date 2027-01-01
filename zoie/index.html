@@ -19,44 +19,45 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid #2f62c9;outline-offset:3px}
 [hidden]{display:none!important}
-.hero,.wrap{max-width:1040px;margin-inline:auto;padding-inline:var(--pad)}
-.hero{padding-top:calc(48px + env(safe-area-inset-top));padding-bottom:48px}
-h1{font-size:clamp(28px,7.5vw,40px)}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;max-width:560px}
-.clock b{display:block;font-size:clamp(40px,12.5vw,72px);font-weight:600;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.clock span,.lands{color:var(--mute);font-size:16px}
-.lands{margin-top:20px}
-h2{font-size:clamp(25px,6.5vw,34px)}
-section{padding-block:40px;border-top:1px solid var(--line)}
-.show{margin-top:20px;max-width:720px}
-.stage{position:relative;overflow:hidden;border-radius:6px;background:#eef0f4;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hero{position:relative;min-height:152px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-align:center;padding:calc(22px + env(safe-area-inset-top)) var(--pad) 20px}
+.hero>*{position:relative}
+.clock{width:100%}
+.hero .tetons{position:absolute;inset:0}
+.tetons img{position:absolute;left:0;top:0;width:100%;height:155%;object-fit:cover;object-position:50% 0;opacity:.3}
+h1{font-size:clamp(23px,6vw,32px)}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);margin:8px auto 0;max-width:480px}
+.clock b{display:block;font-size:clamp(38px,11.5vw,62px);font-weight:650;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock span{font-size:16px;font-weight:500}
+.stage{position:relative;overflow:hidden;height:min(66svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage .back{position:absolute;inset:-40px;background:center/cover;filter:blur(24px) brightness(.72);transition:opacity .5s;opacity:0}
+.stage .back.on{opacity:1}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
+.stage img.fill{object-fit:cover}
 .stage img.on{opacity:1}
-#us .stage{aspect-ratio:1}
-#places .stage{aspect-ratio:3/2}
-#places .stage img{object-fit:cover}
-.arrow{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.arrow{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .arrow.prev{left:10px}.arrow.next{right:10px}
 .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.num{position:absolute;left:10px;top:10px;min-width:52px;height:52px;padding:0 12px;border-radius:6px;background:#1d2433;color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center;pointer-events:none}
-.text{display:grid;padding-top:14px}
-.text>div{grid-area:1/1;visibility:hidden}
+.bar{position:absolute;right:10px;bottom:10px}
+.bar button{width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.bar svg{width:20px;height:20px;fill:currentColor}
+.text{display:grid;max-width:720px;margin-inline:auto;padding:16px var(--pad) 0;text-align:center}
+.text>div{grid-area:1/1;visibility:hidden;text-wrap:pretty}
 .text>div.on{visibility:visible}
-.text h3{font-size:22px;font-weight:650;line-height:1.25}
+.text .mine{font-size:19px;line-height:1.4}
+.text h2{font-size:21px;line-height:1.25}
 .where{color:var(--mute)}
-.fact{margin-top:8px;max-width:62ch}
-.bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:16px;font-variant-numeric:tabular-nums}
-.bar button{min-height:46px;padding:0 12px;margin-right:-12px;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fact{margin-top:6px;font-size:16px}
 footer{padding:8px var(--pad) calc(36px + env(safe-area-inset-bottom));max-width:1040px;margin-inline:auto;font-size:15px;color:var(--mute)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;width:max-content}
 footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
-@media (min-width:800px){#us .stage{aspect-ratio:3/2}}
-@media (prefers-reduced-motion:reduce){.stage img{transition:none}}
+@media (min-width:800px){.show{max-width:1180px;margin:24px auto 0;padding-inline:24px}.stage{height:min(70vh,760px);border-radius:8px}}
+@media (prefers-reduced-motion:reduce){.stage img,.stage .back{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <div class="tetons" aria-hidden="true"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Barns_grand_tetons.jpg/1280px-Barns_grand_tetons.jpg" alt=""></div>
   <h1 id="title">Zoie gets home in</h1>
   <div id="clock" role="timer" aria-live="off">
     <div class="clock">
@@ -65,17 +66,11 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
       <div><b id="m">–</b><span>minutes</span></div>
       <div><b id="s">–</b><span>seconds</span></div>
     </div>
-    <p class="lands">Thursday, January 14, around midnight</p>
   </div>
 </header>
 
 <main>
-  <section id="us" hidden>
-    <div class="wrap"><h2>Photos of us</h2><div class="show" id="photoshow"></div></div>
-  </section>
-  <section id="places">
-    <div class="wrap"><h2>What I want to do with you</h2><div class="show" id="placeshow"></div></div>
-  </section>
+  <div class="show" id="show"></div>
 </main>
 
 <footer>
@@ -83,7 +78,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 </footer>
 
 <script src="photos.js?v=7"></script>
-<script src="places.js?v=4"></script>
+<script src="places.js?v=5"></script>
 <script>
 (function(){
   // Midnight at the start of Jan 14, 2027, Austin time (UTC-6)
@@ -105,38 +100,57 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   }
   tick();
 
-  // Big photo numbers, for picking captions. Set to false to hide them.
-  var NUMBER_PHOTOS = false;
+  var SECONDS = 5;
+  // Add ?nocaptions to the address to see the pictures with no text under them.
+  var CAPTIONS = !/[?&]nocaptions\b/.test(location.search);
 
-  /* one-at-a-time viewer, used for the photos and the places */
-  function viewer(root, items, seconds, label, fill){
+  // One show: a photo of us, then two places, and so on.
+  var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
+  var us=(window.PHOTOS||[]).slice(), rest=all.slice(), items=[];
+  while(us.length||rest.length){
+    if(us.length) items.push(us.shift());
+    items=items.concat(rest.splice(0, us.length ? 2 : rest.length));
+  }
+
+  (function(root){
     var N=items.length, cur=0, timer=null, seen=false;
     var playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
-    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label",label);
-    var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), pos=el("span"), play=el("button"), tag=el("div","num");
+    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label","Photos");
+    var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), play=el("button");
+    var backs=[el("div","back"),el("div","back")], bi=0;
+    backs.forEach(function(b){ stage.appendChild(b); });
     play.type="button";
-    var imgs=items.map(function(p){ var i=el("img"); i.alt=p.alt||p.caption||""; i.draggable=false; if(p.pos)i.style.objectPosition=p.pos; stage.appendChild(i); return i; });
-    var texts=items.map(function(p){ var t=el("div"); fill(t,p); text.appendChild(t); return t; });
+    var imgs=items.map(function(p){ var i=el("img",p.name&&!p.whole?"fill":""); i.alt=p.alt||p.caption||""; i.draggable=false; if(p.pos)i.style.objectPosition=p.pos; stage.appendChild(i); return i; });
+    var texts=items.map(function(p){
+      var t=el("div");
+      if(p.name){ t.appendChild(el("h2",null,p.name)); if(p.note) t.appendChild(el("p","where",p.note)); if(p.fact) t.appendChild(el("p","fact",p.fact)); }
+      else t.appendChild(el("p","mine",p.caption||""));
+      text.appendChild(t); return t;
+    });
     function arrow(cls,name,d,step){
       var b=el("button","arrow "+cls); b.type="button"; b.setAttribute("aria-label",name);
       b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
       b.onclick=function(){ go(cur+step); }; stage.appendChild(b);
     }
     function load(i){ i=(i+N)%N; if(!imgs[i].src) imgs[i].src=items[i].src; }
-    function arm(){ clearTimeout(timer); if(playing&&seen&&!document.hidden&&N>1) timer=setTimeout(function(){ go(cur+1); },seconds*1000); }
+    function arm(){ clearTimeout(timer); if(playing&&seen&&!document.hidden&&N>1) timer=setTimeout(function(){ go(cur+1); },SECONDS*1000); }
     function go(i){
       cur=(i+N)%N; load(cur); if(seen){ load(cur+1); load(cur-1); }
+      bi=1-bi; var pad=!items[cur].name||items[cur].whole; if(pad) backs[bi].style.backgroundImage='url("'+items[cur].src+'")';
+      backs[bi].classList.toggle("on",!!pad); backs[1-bi].classList.remove("on");
       imgs.forEach(function(x,j){ x.classList.toggle("on",j===cur); x.setAttribute("aria-hidden",j!==cur); });
       texts.forEach(function(x,j){ x.classList.toggle("on",j===cur); });
-      pos.textContent=(cur+1)+" of "+N; tag.textContent=cur+1; arm();
+      arm();
     }
-    function name(){ play.textContent=playing?"Pause":"Play"; }
+    function name(){
+      play.setAttribute("aria-label",playing?"Pause":"Play");
+      play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z")+'"/></svg>';
+    }
     play.onclick=function(){ playing=!playing; name(); arm(); };
-    if(N>1){ arrow("prev","Previous","M15 5l-7 7 7 7",-1); arrow("next","Next","M9 5l7 7-7 7",1); bar.appendChild(pos); bar.appendChild(play); }
-    root.appendChild(stage); root.appendChild(text); root.appendChild(bar);
-    if(NUMBER_PHOTOS && root.id==="photoshow") stage.appendChild(tag);
+    arrow("prev","Previous","M15 5l-7 7 7 7",-1); arrow("next","Next","M9 5l7 7-7 7",1); bar.appendChild(play); stage.appendChild(bar);
+    root.appendChild(stage); if(CAPTIONS) root.appendChild(text);
     var x0=null,y0=0;
-    stage.addEventListener("pointerdown",function(e){ if(e.target.closest(".arrow")) return; x0=e.clientX; y0=e.clientY; });
+    stage.addEventListener("pointerdown",function(e){ if(e.target.closest("button")) return; x0=e.clientX; y0=e.clientY; });
     window.addEventListener("pointerup",function(e){
       if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1));
@@ -144,20 +158,10 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     window.addEventListener("pointercancel",function(){ x0=null; });
     document.addEventListener("visibilitychange",arm);
     name(); go(0);
-    // only turn pages while it is on screen
-    new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; if(seen){ load(cur+1); load(cur-1); } arm(); },{threshold:.4}).observe(root);
-  }
+    new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; if(seen){ load(cur+1); load(cur-1); } arm(); },{threshold:.4}).observe(stage);
+  })($("show"));
 
-  var P=window.PHOTOS||[];
-  if(P.length){
-    $("us").hidden=false;
-    viewer($("photoshow"),P,5,"Photos of us",function(t,p){ t.textContent=p.caption||""; });
-  }
-
-  var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
-  viewer($("placeshow"),all,5,"What I want to do with you",function(t,p){
-    t.appendChild(el("h3",null,p.name)); if(p.note) t.appendChild(el("p","where",p.note)); if(p.fact) t.appendChild(el("p","fact",p.fact));
-  });
+  all=[{name:"The Tetons",by:"Jon Sullivan",lic:"public domain",page:"https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg"}].concat(all);
   all.forEach(function(p){
     if(!p.by) return;
     var li=el("li"), a=el("a",null,p.name); a.href=p.page; li.appendChild(a);

@@ -32,7 +32,8 @@ window.PLACES = [
     "by": "McKay Savage",
     "lic": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Chile_-_Cocham%C3%B3_climbing_25_-_horse_trekking_%286873707266%29.jpg",
-    "fact": "Magellan’s crew sailed past in 1520 and saw fires burning along the shore, which is how it became the Land of Fire. The riders in the photo are farther north, in Cochamó, Chile."
+    "fact": "Magellan’s crew sailed past in 1520 and saw fires burning along the shore, which is how it became the Land of Fire. The riders in the photo are farther north, in Cochamó, Chile.",
+    "whole": true
    }
   ]
  },
@@ -203,7 +204,8 @@ window.PLACES = [
     "lic": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Africa_natural_tours_kilimanjaro_climbing_%28159%29.jpg",
     "fact": "At 5,895 m (19,341 ft) it is the highest point in Africa. The climb goes from farmland through rainforest, heath and high desert to ice at the top.",
-    "pos": "50% 45%"
+    "pos": "50% 45%",
+    "whole": true
    },
    {
     "name": "Go to the Atlas Mountains",
@@ -334,7 +336,8 @@ window.PLACES = [
     "by": "G310ScottS",
     "lic": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Climbers_Crossing_Crevasse_Mt._rainier.jpg",
-    "fact": "Rainier has more glacier ice than any other mountain in the lower 48. It is also an active volcano, and heat from below melts caves into the ice at the summit."
+    "fact": "Rainier has more glacier ice than any other mountain in the lower 48. It is also an active volcano, and heat from below melts caves into the ice at the summit.",
+    "whole": true
    }
   ]
  },
