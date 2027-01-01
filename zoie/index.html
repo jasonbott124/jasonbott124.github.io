@@ -5,118 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Until Zoie’s home</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffb81c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23fff'/><rect x='5' y='9' width='22' height='14' fill='%23ffb81c'/></svg>">
-<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d2433'/><path d='M16 8v9l6 3' stroke='white' stroke-width='3' fill='none'/></svg>">
 <style>
-@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
-:root{
-  --gold:#ffb81c; --ink:#14235a; --light:#e9f0f7; --mount:#fff; --film:#1c1714; --red:#c9203f;
-  --pad:max(20px,env(safe-area-inset-left)); color-scheme:light;
-}
+:root{--ink:#1d2433;--mute:#596273;--line:#d9dde4;--pad:max(20px,env(safe-area-inset-left));color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--light);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure,ol{margin:0;padding:0}
-h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h1,h2{font-weight:650;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 button{font:inherit;color:inherit}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid #2f62c9;outline-offset:3px}
 [hidden]{display:none!important}
-
-/* Countdown */
-.hero{background:var(--gold);min-height:100svh;padding:calc(28px + env(safe-area-inset-top)) var(--pad) 32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.hero>*{width:100%;max-width:1040px;margin-inline:auto}
-h1{font-size:clamp(34px,9.5vw,68px)}
-.days{display:flex;align-items:flex-end;gap:.07em;font-family:Caprasimo,Georgia,serif;line-height:.78;font-size:clamp(150px,54vw,440px);letter-spacing:-.05em;margin-left:-.03em}
-.days small{font-size:clamp(30px,9vw,64px);line-height:1;letter-spacing:0;padding-bottom:.05em}
-.hms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;max-width:560px}
-.hms b{display:block;font:400 clamp(44px,14vw,84px)/1 Caprasimo,Georgia,serif;font-variant-numeric:tabular-nums}
-.hms span{font-weight:600}
-.lands{font-weight:600;margin-top:20px}
-.welcome{font-family:Caprasimo,Georgia,serif;font-size:clamp(56px,20vw,200px);line-height:.9}
-
-/* Roll of film: one frame per day away */
-.roll{background:var(--film);color:#fff;padding:0 0 4px;border-radius:3px;display:grid;grid-template-columns:repeat(10,1fr)}
-.roll li{list-style:none;padding:9px 2px 9px;position:relative;
-  background:radial-gradient(circle,transparent,transparent) , repeating-linear-gradient(90deg,transparent 0 4px,rgba(255,255,255,.85) 4px 9px,transparent 9px 11px) 0 3px/100% 4px no-repeat}
-.roll i{display:block;aspect-ratio:3/2;background:#3a302a center/cover;border-radius:1px}
-.roll .today i{outline:2px solid var(--gold);outline-offset:-1px}
-.roll .home i{background:var(--gold)}
-.roll em{display:block;font:600 11px/1 Figtree,sans-serif;color:#ffcf66;text-align:center;padding-top:4px;font-variant-numeric:tabular-nums}
-.rollnote{font-size:15px;margin-top:10px}
-
-/* A slide in its mount */
-.slide{background:var(--mount);border-radius:5px;padding:16px 16px 0;box-shadow:0 1px 0 #c3cfdb,0 10px 24px -14px rgba(20,35,90,.5)}
-.slide .pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:#cdd9e5}
-.slide figcaption{padding:10px 0 14px;min-height:88px}
-.slide h3{font:400 25px/1.1 "Patrick Hand",cursive}
-.slide p{font-size:16px;line-height:1.35;margin-top:3px}
-
-/* Us */
-section{padding-block:56px}
-.wrap{max-width:1040px;margin-inline:auto;padding-inline:var(--pad)}
-h2{font-size:clamp(34px,9vw,60px)}
-.us{background:var(--ink);color:#fff}
-.show{margin-top:24px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.show .slide{color:var(--ink);max-width:720px;margin-inline:auto}
-.stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:3px;background:#0b1438}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
+.hero,.wrap{max-width:1040px;margin-inline:auto;padding-inline:var(--pad)}
+.hero{padding-top:calc(48px + env(safe-area-inset-top));padding-bottom:48px}
+h1{font-size:clamp(28px,7.5vw,40px)}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;max-width:560px}
+.clock b{display:block;font-size:clamp(40px,12.5vw,72px);font-weight:600;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock span,.lands{color:var(--mute);font-size:16px}
+.lands{margin-top:20px}
+h2{font-size:clamp(25px,6.5vw,34px)}
+section{padding-block:40px;border-top:1px solid var(--line)}
+.show{margin-top:20px;max-width:720px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#eef0f4}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
 .stage img.on{opacity:1}
-.show .slide figcaption{font:400 26px/1.15 "Patrick Hand",cursive;min-height:60px;text-align:center}
-.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px}
-.ctl button{min-width:0;flex:0 1 96px;min-height:48px;border:2px solid #fff;background:none;border-radius:4px;font-weight:600;cursor:pointer}
+.show figcaption{padding-top:12px;min-height:62px}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ctl button{flex:0 1 92px;min-height:46px;border:1px solid #8b94a5;background:#fff;border-radius:6px;font-weight:550;cursor:pointer}
 .ctl output{min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
-
-/* Places */
-.places{padding-bottom:32px}
-.region{margin-top:36px}
-.region h3.rh{max-width:1040px;margin-inline:auto;padding-inline:var(--pad);font:700 20px/1.2 Figtree,sans-serif}
-.tray{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(var(--pad),calc((100vw - 1040px)/2 + var(--pad))) 26px;scroll-padding-inline:max(var(--pad),calc((100vw - 1040px)/2 + var(--pad)));scrollbar-width:none}
+.region{margin-top:28px}
+.region h3.rh{max-width:1040px;margin-inline:auto;padding-inline:var(--pad);font-size:17px;font-weight:600;color:var(--mute)}
+.tray{--edge:max(var(--pad),calc((100vw - 1040px)/2 + var(--pad)));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--edge) 8px;scroll-padding-inline:var(--edge);scrollbar-width:none}
 .tray::-webkit-scrollbar{display:none}
-.tray .slide{flex:0 0 min(80vw,370px);scroll-snap-align:start}
-.tray .slide:only-child{flex-basis:min(100%,560px)}
-
-footer{padding:8px var(--pad) calc(36px + env(safe-area-inset-bottom));max-width:1040px;margin-inline:auto;font-size:15px}
+.tray figure{flex:0 0 min(80vw,340px);scroll-snap-align:start}
+.pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#eef0f4}
+.tray figcaption{padding-top:10px}
+.tray h3{font-size:18px;font-weight:600;line-height:1.3}
+.tray p{font-size:16px;color:var(--mute)}
+footer{padding:8px var(--pad) calc(36px + env(safe-area-inset-bottom));max-width:1040px;margin-inline:auto;font-size:15px;color:var(--mute)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;width:max-content}
 footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
-
-@media (min-width:800px){
-  .roll{grid-template-columns:repeat(20,1fr)}
-  .stage{aspect-ratio:3/2}
-}
+@media (min-width:800px){.stage{aspect-ratio:3/2}}
 @media (prefers-reduced-motion:reduce){.stage img{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <h1 id="title">Zoie’s home in</h1>
+  <h1 id="title">Zoie gets home in</h1>
   <div id="clock" role="timer" aria-live="off">
-    <div class="days"><span id="d">–</span><small id="dl">days</small></div>
-    <div class="hms">
+    <div class="clock">
+      <div><b id="d">–</b><span id="dl">days</span></div>
       <div><b id="h">–</b><span>hours</span></div>
       <div><b id="m">–</b><span>minutes</span></div>
       <div><b id="s">–</b><span>seconds</span></div>
     </div>
     <p class="lands">Thursday, January 14, around midnight</p>
   </div>
-  <p class="welcome" id="welcome" hidden>Welcome home, Zoie</p>
-  <div>
-    <ol class="roll" id="roll" aria-label="One frame for each day of the trip"></ol>
-    <p class="rollnote" id="rollnote"></p>
-  </div>
 </header>
 
 <main>
-  <section class="us" id="us" hidden>
+  <section id="us" hidden>
     <div class="wrap">
-      <h2>Us so far</h2>
+      <h2>Photos of us</h2>
       <div class="show" id="show" role="group" aria-roledescription="slideshow" aria-label="Photos of us">
-        <figure class="slide"><div class="stage" id="stage"></div><figcaption id="cap"></figcaption></figure>
+        <figure><div class="stage" id="stage"></div><figcaption id="cap"></figcaption></figure>
         <div class="ctl">
           <button type="button" id="prev">Back</button>
           <output id="pos"></output>
@@ -128,7 +84,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   </section>
 
   <section class="places">
-    <div class="wrap"><h2>Places I want to go with you</h2></div>
+    <div class="wrap"><h2>What I want to do with you</h2></div>
     <div id="regions"></div>
   </section>
 </main>
@@ -143,21 +99,18 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 (function(){
   // Midnight at the start of Jan 14, 2027, Austin time (UTC-6)
   var HOME = Date.parse("2027-01-14T00:00:00-06:00");
-  var LEFT = Date.parse("2026-12-26T00:00:00-06:00"), DAY = 864e5;
   var $ = function(id){ return document.getElementById(id); };
   var el = function(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
   var preview = /[?&]home\b/.test(location.search);
 
   /* places */
-  var all = [];
   PLACES.forEach(function(r){
     var box = el("div","region"); box.appendChild(el("h3","rh",r.region));
     var tray = el("div","tray"); tray.tabIndex = 0; tray.setAttribute("role","group"); tray.setAttribute("aria-label",r.region);
     r.items.forEach(function(p){
-      all.push(p);
-      var f = el("figure","slide"), i = el("img","pic"), c = el("figcaption");
+      var f = el("figure"), i = el("img","pic"), c = el("figcaption");
       i.loading="lazy"; i.decoding="async"; i.alt=p.alt; i.src=p.src; if(p.pos) i.style.objectPosition=p.pos;
-      c.appendChild(el("h3",null,p.name)); c.appendChild(el("p",null,p.note));
+      c.appendChild(el("h3",null,p.name)); if(p.note) c.appendChild(el("p",null,p.note));
       f.appendChild(i); f.appendChild(c); tray.appendChild(f);
       if(p.by){
         var li = el("li"), a = el("a",null,p.name); a.href=p.page; li.appendChild(a);
@@ -167,31 +120,11 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     box.appendChild(tray); $("regions").appendChild(box);
   });
 
-  /* roll of film, Dec 26 to Jan 14 */
-  var frames = [], n = Math.round((HOME-LEFT)/DAY)+1;
-  for(var k=0;k<n;k++){
-    var li = el("li"), dt = new Date(LEFT+k*DAY+DAY/2);
-    li.appendChild(el("i"));
-    li.appendChild(el("em",null,new Intl.DateTimeFormat("en-US",{day:"numeric",timeZone:"America/Chicago"}).format(dt)));
-    $("roll").appendChild(li); frames.push(li);
-  }
-  frames[n-1].className="home";
-  var shown=-1;
-  function roll(now){
-    var t = Math.min(n-1, Math.floor((now-LEFT)/DAY)); if(t===shown) return; shown=t;
-    frames.forEach(function(f,i){
-      f.classList.toggle("today", i===t);
-      if(i<=t && i<n-1){ f.firstChild.style.backgroundImage='url("'+all[(i*7)%all.length].src+'")'; }
-    });
-    $("rollnote").textContent = t>=n-1 ? "The whole roll is finished." : (t+1)+" of "+n+" frames used. The gold one is you.";
-  }
-
   /* countdown */
   function tick(){
     var now = preview ? HOME : Date.now(), left = Math.max(0, HOME-now), sec = Math.ceil(left/1000);
-    roll(now);
     if(!sec){
-      $("clock").hidden = true; $("title").hidden = true; $("welcome").hidden = false; document.title="Welcome home, Zoie"; return;
+      $("clock").hidden = true; $("title").textContent = "Welcome home, Zoie"; document.title="Welcome home, Zoie"; return;
     }
     var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60), s=sec%60;
     $("d").textContent=d; $("dl").textContent=d===1?"day":"days"; $("h").textContent=h;
@@ -199,7 +132,6 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     setTimeout(tick, (left%1000)||1000);
   }
   tick();
-  document.addEventListener("visibilitychange",function(){ if(!document.hidden) roll(preview?HOME:Date.now()); });
 
   /* slideshow */
   var P = window.PHOTOS||[];
