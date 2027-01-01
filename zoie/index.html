@@ -28,8 +28,11 @@ h1{font-size:clamp(23px,6vw,32px)}
 .clock{display:grid;grid-template-columns:repeat(4,1fr);margin:8px auto 0;max-width:480px}
 .clock b{display:block;font-size:clamp(38px,11.5vw,62px);font-weight:650;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .clock span{font-size:16px;font-weight:500}
-.heading{text-align:center;font-size:clamp(20px,5.6vw,30px);padding:14px 12px}
-.stage{position:relative;overflow:hidden;height:min(66svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pick{display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin-inline:auto}
+.pick button{min-height:72px;padding:8px 6px;border:0;border-bottom:4px solid transparent;background:none;color:var(--mute);font-size:17px;font-weight:600;line-height:1.2;cursor:pointer}
+.pick span{display:block;font-size:26px;line-height:1.25}
+.pick button[aria-pressed=true]{color:var(--ink);border-color:#c9203f}
+.stage{position:relative;overflow:hidden;height:min(62svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage .back{position:absolute;inset:-40px;background:center/cover;filter:blur(24px) brightness(.72);transition:opacity .5s;opacity:0}
 .stage .back.on{opacity:1}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
@@ -71,8 +74,12 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 </header>
 
 <main>
-  <h2 class="heading">Memories and Future Adventures ❤️</h2>
-  <div class="show" id="show"></div>
+  <div class="pick" role="group" aria-label="Choose a slideshow">
+    <button type="button" id="pick-memories" aria-pressed="true"><span aria-hidden="true">❤️</span>Memories</button>
+    <button type="button" id="pick-adventures" aria-pressed="false"><span aria-hidden="true">🏔️</span>Future Adventures</button>
+  </div>
+  <div class="show" id="memories"></div>
+  <div class="show" id="adventures" hidden></div>
 </main>
 
 <footer>
@@ -106,18 +113,12 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   // Add ?nocaptions to the address to see the pictures with no text under them.
   var CAPTIONS = !/[?&]nocaptions\b/.test(location.search);
 
-  // One show: a photo of us, then two places, and so on.
   var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
-  var us=(window.PHOTOS||[]).slice(), rest=all.slice(), items=[];
-  while(us.length||rest.length){
-    if(us.length) items.push(us.shift());
-    items=items.concat(rest.splice(0, us.length ? 2 : rest.length));
-  }
 
-  (function(root){
+  function show(root, items, label){
     var N=items.length, cur=0, timer=null, seen=false;
     var playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
-    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label","Memories and Future Adventures");
+    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label",label);
     var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), play=el("button");
     var backs=[el("div","back"),el("div","back")], bi=0;
     backs.forEach(function(b){ stage.appendChild(b); });
@@ -161,7 +162,16 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     document.addEventListener("visibilitychange",arm);
     name(); go(0);
     new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; if(seen){ load(cur+1); load(cur-1); } arm(); },{threshold:.4}).observe(stage);
-  })($("show"));
+  }
+  show($("memories"), window.PHOTOS||[], "Memories");
+  show($("adventures"), all, "Future Adventures");
+
+  // The icons choose which slideshow is on the page
+  ["memories","adventures"].forEach(function(id,_,ids){
+    $("pick-"+id).onclick=function(){
+      ids.forEach(function(x){ $(x).hidden = x!==id; $("pick-"+x).setAttribute("aria-pressed", x===id); });
+    };
+  });
 
   all=[{name:"The Tetons",by:"Jon Sullivan",lic:"public domain",page:"https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg"}].concat(all);
   all.forEach(function(p){
