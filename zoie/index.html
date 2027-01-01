@@ -28,6 +28,7 @@ h1{font-size:clamp(23px,6vw,32px)}
 .clock{display:grid;grid-template-columns:repeat(4,1fr);margin:8px auto 0;max-width:480px}
 .clock b{display:block;font-size:clamp(38px,11.5vw,62px);font-weight:650;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .clock span{font-size:16px;font-weight:500}
+.heading{text-align:center;font-size:clamp(20px,5.6vw,30px);padding:14px 12px}
 .stage{position:relative;overflow:hidden;height:min(66svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage .back{position:absolute;inset:-40px;background:center/cover;filter:blur(24px) brightness(.72);transition:opacity .5s;opacity:0}
 .stage .back.on{opacity:1}
@@ -50,7 +51,7 @@ h1{font-size:clamp(23px,6vw,32px)}
 footer{padding:8px var(--pad) calc(36px + env(safe-area-inset-bottom));max-width:1040px;margin-inline:auto;font-size:15px;color:var(--mute)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;width:max-content}
 footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
-@media (min-width:800px){.show{max-width:1180px;margin:24px auto 0;padding-inline:24px}.stage{height:min(70vh,760px);border-radius:8px}}
+@media (min-width:800px){.show{max-width:1180px;margin:0 auto;padding-inline:24px}.stage{height:min(70vh,760px);border-radius:8px}}
 @media (prefers-reduced-motion:reduce){.stage img,.stage .back{transition:none}}
 </style>
 </head>
@@ -70,6 +71,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 </header>
 
 <main>
+  <h2 class="heading">Memories and Future Adventures ❤️</h2>
   <div class="show" id="show"></div>
 </main>
 
@@ -115,7 +117,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   (function(root){
     var N=items.length, cur=0, timer=null, seen=false;
     var playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
-    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label","Photos");
+    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label","Memories and Future Adventures");
     var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), play=el("button");
     var backs=[el("div","back"),el("div","back")], bi=0;
     backs.forEach(function(b){ stage.appendChild(b); });
