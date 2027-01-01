@@ -16,7 +16,7 @@ window.PHOTOS = [
   { src: "photos/cat.jpg", caption: "GLORIOUS CHUDDER", alt: "Jason holding an orange and white cat up to the ceiling" },
   { src: "photos/film-camera.jpg", caption: "Love your film, you’re so talented and have such an eye for angles, color, and scenery. I love all your “action shots” too! You’re great at catching people laughing.", alt: "Zoie photographing white yucca flowers with a film camera" },
   { src: "photos/pizza.jpg", caption: "Italian dinner! Can’t wait to go to more restaurants with you :)", alt: "Zoie smiling behind a pizza topped with prosciutto and an egg" },
-  { src: "photos/backpacking.jpg", caption: "Backpacking together", alt: "Jason and Zoie with backpacks on a rock beside fall leaves" },
+  { src: "photos/backpacking.jpg", caption: "Backpacking together", secret: "3dXVYSuPwgah04lNINRtYz1bsIiF2NupUiw50iMvrZDp37vY+IrnXISA26Cf48G48AefEPGyLInpQYMYabMGw96Z9JBcug==", alt: "Jason and Zoie with backpacks on a rock beside fall leaves" },
   { src: "photos/dessert.jpg", caption: "Chocolate cake of infinite sorrow…", alt: "Zoie making a face over a bite of chocolate cake next to a friend" },
   { src: "photos/breakfast.jpg", caption: "OH MY GOSH YOURE SO CUTE. I miss breakfast with you ❤️", alt: "Zoie laughing at a breakfast table" },
 ];
