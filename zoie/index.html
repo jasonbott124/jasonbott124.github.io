@@ -40,6 +40,7 @@ h1{font-size:clamp(23px,6vw,32px)}
 .arrow{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .arrow.prev{left:10px}.arrow.next{right:10px}
 .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.num{position:absolute;left:10px;top:10px;min-width:56px;height:52px;padding:0 12px;border-radius:6px;background:#1d2433;color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center;pointer-events:none}
 .bar{position:absolute;right:10px;bottom:10px}
 .bar button{width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .bar svg{width:20px;height:20px;fill:currentColor}
@@ -85,7 +86,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   <details><summary>Photo credits</summary><ol id="credits"></ol></details>
 </footer>
 
-<script src="photos.js?v=7"></script>
+<script src="photos.js?v=8"></script>
 <script src="places.js?v=5"></script>
 <script>
 (function(){
@@ -118,7 +119,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     var N=items.length, cur=0, timer=null, seen=false;
     var playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
     root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label",label);
-    var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), play=el("button");
+    var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), play=el("button"), tag=el("div","num");
     var backs=[el("div","back"),el("div","back")], bi=0;
     backs.forEach(function(b){ stage.appendChild(b); });
     play.type="button";
@@ -142,6 +143,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
       backs[bi].classList.toggle("on",!!pad); backs[1-bi].classList.remove("on");
       imgs.forEach(function(x,j){ x.classList.toggle("on",j===cur); x.setAttribute("aria-hidden",j!==cur); });
       texts.forEach(function(x,j){ x.classList.toggle("on",j===cur); });
+      tag.hidden=!!(items[cur].name||items[cur].caption); tag.textContent=cur+1;   // number shows until a photo has a caption
       arm();
     }
     function name(){
@@ -149,7 +151,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
       play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z")+'"/></svg>';
     }
     play.onclick=function(){ playing=!playing; name(); arm(); };
-    arrow("prev","Previous","M15 5l-7 7 7 7",-1); arrow("next","Next","M9 5l7 7-7 7",1); bar.appendChild(play); stage.appendChild(bar);
+    arrow("prev","Previous","M15 5l-7 7 7 7",-1); arrow("next","Next","M9 5l7 7-7 7",1); bar.appendChild(play); stage.appendChild(bar); stage.appendChild(tag);
     root.appendChild(stage); if(CAPTIONS) root.appendChild(text);
     var x0=null,y0=0;
     stage.addEventListener("pointerdown",function(e){ if(e.target.closest("button")) return; x0=e.clientX; y0=e.clientY; });
