@@ -28,27 +28,28 @@ h1{font-size:clamp(28px,7.5vw,40px)}
 .lands{margin-top:20px}
 h2{font-size:clamp(25px,6.5vw,34px)}
 section{padding-block:40px;border-top:1px solid var(--line)}
-.show{margin-top:20px;max-width:720px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#eef0f4}
+.show{margin-top:20px;max-width:720px}
+.stage{position:relative;overflow:hidden;border-radius:6px;background:#eef0f4;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
 .stage img.on{opacity:1}
-.show figcaption{padding-top:12px;min-height:62px}
-.ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
-.ctl button{flex:0 1 92px;min-height:46px;border:1px solid #8b94a5;background:#fff;border-radius:6px;font-weight:550;cursor:pointer}
-.ctl output{min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
-.region{margin-top:28px}
-.region h3.rh{max-width:1040px;margin-inline:auto;padding-inline:var(--pad);font-size:17px;font-weight:600;color:var(--mute)}
-.tray{--edge:max(var(--pad),calc((100vw - 1040px)/2 + var(--pad)));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--edge) 8px;scroll-padding-inline:var(--edge);scrollbar-width:none}
-.tray::-webkit-scrollbar{display:none}
-.tray figure{flex:0 0 min(80vw,340px);scroll-snap-align:start}
-.pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#eef0f4}
-.tray figcaption{padding-top:10px}
-.tray h3{font-size:18px;font-weight:600;line-height:1.3}
-.tray p{font-size:16px;color:var(--mute)}
+#us .stage{aspect-ratio:1}
+#places .stage{aspect-ratio:3/2}
+#places .stage img{object-fit:cover}
+.arrow{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.text{display:grid;padding-top:14px}
+.text>div{grid-area:1/1;visibility:hidden}
+.text>div.on{visibility:visible}
+.text h3{font-size:22px;font-weight:650;line-height:1.25}
+.where{color:var(--mute)}
+.fact{margin-top:8px;max-width:62ch}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:16px;font-variant-numeric:tabular-nums}
+.bar button{min-height:46px;padding:0 12px;margin-right:-12px;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 footer{padding:8px var(--pad) calc(36px + env(safe-area-inset-bottom));max-width:1040px;margin-inline:auto;font-size:15px;color:var(--mute)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;width:max-content}
 footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
-@media (min-width:800px){.stage{aspect-ratio:3/2}}
+@media (min-width:800px){#us .stage{aspect-ratio:3/2}}
 @media (prefers-reduced-motion:reduce){.stage img{transition:none}}
 </style>
 </head>
@@ -69,23 +70,10 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 
 <main>
   <section id="us" hidden>
-    <div class="wrap">
-      <h2>Photos of us</h2>
-      <div class="show" id="show" role="group" aria-roledescription="slideshow" aria-label="Photos of us">
-        <figure><div class="stage" id="stage"></div><figcaption id="cap"></figcaption></figure>
-        <div class="ctl">
-          <button type="button" id="prev">Back</button>
-          <output id="pos"></output>
-          <button type="button" id="next">Next</button>
-          <button type="button" id="play">Pause</button>
-        </div>
-      </div>
-    </div>
+    <div class="wrap"><h2>Photos of us</h2><div class="show" id="photoshow"></div></div>
   </section>
-
-  <section class="places">
-    <div class="wrap"><h2>What I want to do with you</h2></div>
-    <div id="regions"></div>
+  <section id="places">
+    <div class="wrap"><h2>What I want to do with you</h2><div class="show" id="placeshow"></div></div>
   </section>
 </main>
 
@@ -94,7 +82,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
 </footer>
 
 <script src="photos.js?v=3"></script>
-<script src="places.js?v=2"></script>
+<script src="places.js?v=3"></script>
 <script>
 (function(){
   // Midnight at the start of Jan 14, 2027, Austin time (UTC-6)
@@ -102,23 +90,6 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   var $ = function(id){ return document.getElementById(id); };
   var el = function(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
   var preview = /[?&]home\b/.test(location.search);
-
-  /* places */
-  PLACES.forEach(function(r){
-    var box = el("div","region"); box.appendChild(el("h3","rh",r.region));
-    var tray = el("div","tray"); tray.tabIndex = 0; tray.setAttribute("role","group"); tray.setAttribute("aria-label",r.region);
-    r.items.forEach(function(p){
-      var f = el("figure"), i = el("img","pic"), c = el("figcaption");
-      i.loading="lazy"; i.decoding="async"; i.alt=p.alt; i.src=p.src; if(p.pos) i.style.objectPosition=p.pos;
-      c.appendChild(el("h3",null,p.name)); if(p.note) c.appendChild(el("p",null,p.note));
-      f.appendChild(i); f.appendChild(c); tray.appendChild(f);
-      if(p.by){
-        var li = el("li"), a = el("a",null,p.name); a.href=p.page; li.appendChild(a);
-        li.appendChild(document.createTextNode(": "+p.by+", "+p.lic+", via Wikimedia Commons")); $("credits").appendChild(li);
-      }
-    });
-    box.appendChild(tray); $("regions").appendChild(box);
-  });
 
   /* countdown */
   function tick(){
@@ -133,32 +104,60 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   }
   tick();
 
-  /* slideshow */
-  var P = window.PHOTOS||[];
-  if(P.length){
-    $("us").hidden=false;
-    var cur=0, timer=null, playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var imgs = P.map(function(p){ var i=el("img"); i.alt=p.alt||p.caption||"Jason and Zoie"; i.draggable=false; $("stage").appendChild(i); return i; });
-    var load=function(i){ i=(i+P.length)%P.length; if(!imgs[i].src) imgs[i].src=P[i].src; };
-    var go=function(i){
-      cur=(i+P.length)%P.length; load(cur); load(cur+1);
+  /* one-at-a-time viewer, used for the photos and the places */
+  function viewer(root, items, seconds, label, fill){
+    var N=items.length, cur=0, timer=null, seen=false;
+    var playing=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+    root.setAttribute("role","group"); root.setAttribute("aria-roledescription","slideshow"); root.setAttribute("aria-label",label);
+    var stage=el("div","stage"), text=el("div","text"), bar=el("div","bar"), pos=el("span"), play=el("button");
+    play.type="button";
+    var imgs=items.map(function(p){ var i=el("img"); i.alt=p.alt||p.caption||""; i.draggable=false; if(p.pos)i.style.objectPosition=p.pos; stage.appendChild(i); return i; });
+    var texts=items.map(function(p){ var t=el("div"); fill(t,p); text.appendChild(t); return t; });
+    function arrow(cls,name,d,step){
+      var b=el("button","arrow "+cls); b.type="button"; b.setAttribute("aria-label",name);
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+      b.onclick=function(){ go(cur+step); }; stage.appendChild(b);
+    }
+    function load(i){ i=(i+N)%N; if(!imgs[i].src) imgs[i].src=items[i].src; }
+    function arm(){ clearTimeout(timer); if(playing&&seen&&!document.hidden&&N>1) timer=setTimeout(function(){ go(cur+1); },seconds*1000); }
+    function go(i){
+      cur=(i+N)%N; load(cur); if(seen){ load(cur+1); load(cur-1); }
       imgs.forEach(function(x,j){ x.classList.toggle("on",j===cur); x.setAttribute("aria-hidden",j!==cur); });
-      $("cap").textContent=P[cur].caption||""; $("pos").textContent=(cur+1)+" of "+P.length; arm();
-    };
-    var arm=function(){ clearTimeout(timer); if(playing&&P.length>1) timer=setTimeout(function(){ go(cur+1); },5000); };
-    var label=function(){ $("play").textContent=playing?"Pause":"Play"; };
-    $("next").onclick=function(){ go(cur+1); }; $("prev").onclick=function(){ go(cur-1); };
-    $("play").onclick=function(){ playing=!playing; label(); arm(); };
+      texts.forEach(function(x,j){ x.classList.toggle("on",j===cur); });
+      pos.textContent=(cur+1)+" of "+N; arm();
+    }
+    function name(){ play.textContent=playing?"Pause":"Play"; }
+    play.onclick=function(){ playing=!playing; name(); arm(); };
+    if(N>1){ arrow("prev","Previous","M15 5l-7 7 7 7",-1); arrow("next","Next","M9 5l7 7-7 7",1); bar.appendChild(pos); bar.appendChild(play); }
+    root.appendChild(stage); root.appendChild(text); root.appendChild(bar);
     var x0=null,y0=0;
-    $("stage").addEventListener("pointerdown",function(e){ x0=e.clientX; y0=e.clientY; });
+    stage.addEventListener("pointerdown",function(e){ if(e.target.closest(".arrow")) return; x0=e.clientX; y0=e.clientY; });
     window.addEventListener("pointerup",function(e){
       if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1));
     });
     window.addEventListener("pointercancel",function(){ x0=null; });
-    if(P.length<2) document.querySelector(".ctl").hidden=true;
-    label(); go(0);
+    document.addEventListener("visibilitychange",arm);
+    name(); go(0);
+    // only turn pages while it is on screen
+    new IntersectionObserver(function(es){ seen=es[es.length-1].isIntersecting; if(seen){ load(cur+1); load(cur-1); } arm(); },{threshold:.4}).observe(root);
   }
+
+  var P=window.PHOTOS||[];
+  if(P.length){
+    $("us").hidden=false;
+    viewer($("photoshow"),P,5,"Photos of us",function(t,p){ t.textContent=p.caption||""; });
+  }
+
+  var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
+  viewer($("placeshow"),all,15,"What I want to do with you",function(t,p){
+    t.appendChild(el("h3",null,p.name)); if(p.note) t.appendChild(el("p","where",p.note)); if(p.fact) t.appendChild(el("p","fact",p.fact));
+  });
+  all.forEach(function(p){
+    if(!p.by) return;
+    var li=el("li"), a=el("a",null,p.name); a.href=p.page; li.appendChild(a);
+    li.appendChild(document.createTextNode(": "+p.by+", "+p.lic+", via Wikimedia Commons")); $("credits").appendChild(li);
+  });
 })();
 </script>
 </body>
