@@ -6,30 +6,33 @@ window.PLACES = [
    {
     "name": "Climb Fitz Roy",
     "note": "Argentina",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sunrise_at_Fitz_Roy_%287098771695%29.jpg/960px-Sunrise_at_Fitz_Roy_%287098771695%29.jpg",
-    "alt": "Fitz Roy lit orange at sunrise",
-    "by": "Christoph Strässler",
-    "lic": "CC BY-SA 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Fitz_Roy_%287098771695%29.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Climbing_in_Monte_Fitz_Roy%2C_Chalt%C3%A9n_-_Patagonia_Argentina.jpg/960px-Climbing_in_Monte_Fitz_Roy%2C_Chalt%C3%A9n_-_Patagonia_Argentina.jpg",
+    "alt": "A climber in an orange jacket high on Fitz Roy",
+    "by": "Chreownl",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Climbing_in_Monte_Fitz_Roy%2C_Chalt%C3%A9n_-_Patagonia_Argentina.jpg",
     "fact": "Fitz Roy’s older Tehuelche name, Chaltén, means “smoking mountain”, for the clouds that so often stream off the summit. Lionel Terray and Guido Magnone made the first ascent in 1952."
    },
    {
     "name": "Climb in Torres del Paine",
     "note": "Chile",
-    "src": "../assets/img/travel/cuernos.webp",
-    "alt": "The Cuernos above a turquoise lake, Torres del Paine",
-    "pos": "50% 42%",
-    "fact": "The pale granite in these peaks pushed up as magma about 12 million years ago. The dark caps on top are what is left of the older rock it forced its way into."
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/01ElCaballo_copy.jpg/960px-01ElCaballo_copy.jpg",
+    "alt": "A climber on a granite wall in Torres del Paine",
+    "fact": "The granite here pushed up as magma about 12 million years ago. The climber in the photo is on the first ascent of a route called El Caballo de Diablo.",
+    "by": "Paulliampritchard",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:01ElCaballo_copy.jpg",
+    "pos": "50% 36%"
    },
    {
-    "name": "Go to Tierra del Fuego",
+    "name": "Go horseback riding in Tierra del Fuego",
     "note": "Argentina and Chile",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ushuaia_aerial_panorama.jpg/960px-Ushuaia_aerial_panorama.jpg",
-    "alt": "Ushuaia between the mountains and the Beagle Channel",
-    "by": "Deensel",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Chile_-_Cocham%C3%B3_climbing_25_-_horse_trekking_%286873707266%29.jpg/960px-Chile_-_Cocham%C3%B3_climbing_25_-_horse_trekking_%286873707266%29.jpg",
+    "alt": "People on horseback crossing a river in Chilean Patagonia",
+    "by": "McKay Savage",
     "lic": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Ushuaia_aerial_panorama.jpg",
-    "fact": "Magellan’s crew sailed past in 1520 and saw fires burning along the shore, which is how it became the Land of Fire. Ushuaia, in the photo, sits on the Beagle Channel."
+    "page": "https://commons.wikimedia.org/wiki/File:Chile_-_Cocham%C3%B3_climbing_25_-_horse_trekking_%286873707266%29.jpg",
+    "fact": "Magellan’s crew sailed past in 1520 and saw fires burning along the shore, which is how it became the Land of Fire. The riders in the photo are farther north, in Cochamó, Chile."
    }
   ]
  },
@@ -194,12 +197,13 @@ window.PLACES = [
    {
     "name": "Climb Kilimanjaro",
     "note": "Tanzania",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kilimanjaro_from_Amboseli.jpg/960px-Kilimanjaro_from_Amboseli.jpg",
-    "alt": "Kilimanjaro seen from Amboseli",
-    "by": "Sergey Pesterev",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Africa_natural_tours_kilimanjaro_climbing_%28159%29.jpg/960px-Africa_natural_tours_kilimanjaro_climbing_%28159%29.jpg",
+    "alt": "Climbers celebrating at the summit sign on Kilimanjaro",
+    "by": "Africanaturaltours21",
     "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
-    "fact": "At 5,895 m (19,341 ft) it is the highest point in Africa. The climb goes from farmland through rainforest, heath and high desert to ice at the top."
+    "page": "https://commons.wikimedia.org/wiki/File:Africa_natural_tours_kilimanjaro_climbing_%28159%29.jpg",
+    "fact": "At 5,895 m (19,341 ft) it is the highest point in Africa. The climb goes from farmland through rainforest, heath and high desert to ice at the top.",
+    "pos": "50% 45%"
    },
    {
     "name": "Go to the Atlas Mountains",
@@ -304,31 +308,32 @@ window.PLACES = [
    {
     "name": "Go alpine climbing in the North Cascades",
     "note": "Washington",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Mount_Shuksan_tarn.jpg/960px-Mount_Shuksan_tarn.jpg",
-    "alt": "Mount Shuksan reflected in a tarn",
-    "by": "Frank Kovalchek",
-    "lic": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Mount_Shuksan_tarn.jpg",
-    "fact": "The park complex has more than 300 glaciers, more than any other US park outside Alaska. The mountain in the photo is Mount Shuksan."
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Shuksan_Pyramid_Rappell.jpg",
+    "alt": "A climber starting a rappel from the summit pyramid of Mount Shuksan",
+    "by": "5.9inthealpine",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shuksan_Pyramid_Rappell.jpg",
+    "fact": "The park complex has more than 300 glaciers, more than any other US park outside Alaska. The climber in the photo is rappelling off the top of Mount Shuksan.",
+    "pos": "50% 80%"
    },
    {
     "name": "Go alpine climbing in the Canadian Rockies",
     "note": "Canada",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mount_Robson_panorama_%28cropped%29.jpg/960px-Mount_Robson_panorama_%28cropped%29.jpg",
-    "alt": "Mount Robson, British Columbia",
-    "by": "The Cosmonaut",
-    "lic": "CC BY-SA 2.5 ca",
-    "page": "https://commons.wikimedia.org/wiki/File:Mount_Robson_panorama_%28cropped%29.jpg",
-    "fact": "Mount Robson, in the photo, is the highest in the Canadian Rockies at 3,954 m (12,972 ft). Farther south, the Burgess Shale holds sea animals from 508 million years ago."
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ice_Climbing_in_the_Canadian_Rockies_3_-_2022.jpg/960px-Ice_Climbing_in_the_Canadian_Rockies_3_-_2022.jpg",
+    "alt": "An ice climber on a frozen waterfall in Banff National Park",
+    "by": "Dwayne Reilander",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ice_Climbing_in_the_Canadian_Rockies_3_-_2022.jpg",
+    "fact": "The climber in the photo is on a frozen waterfall in Banff. The highest peak in the range is Mount Robson, at 3,954 m (12,972 ft)."
    },
    {
     "name": "Summit Mount Rainier",
     "note": "Washington",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Rainier20200906.jpg/960px-Rainier20200906.jpg",
-    "alt": "Mount Rainier",
-    "by": "Caleb Riston",
-    "lic": "CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Rainier20200906.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Climbers_Crossing_Crevasse_Mt._rainier.jpg",
+    "alt": "Climbers crossing a crevasse on Mount Rainier",
+    "by": "G310ScottS",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Climbers_Crossing_Crevasse_Mt._rainier.jpg",
     "fact": "Rainier has more glacier ice than any other mountain in the lower 48. It is also an active volcano, and heat from below melts caves into the ice at the summit."
    }
   ]
