@@ -5,24 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Until our reunion</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffd36e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d2433'/><path d='M16 8v9l6 3' stroke='white' stroke-width='3' fill='none'/></svg>">
 <style>
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--ink:#1d2433;--mute:#596273;--line:#d9dde4;--pad:max(20px,env(safe-area-inset-left));color-scheme:light}
+:root{--ink:#1d2433;--mute:#4d4633;--line:#d9dde4;--pad:max(20px,env(safe-area-inset-left));color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#ffd36e;position:relative;min-height:100vh;color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(flags-bg.svg?v=1) 50% 0/640px;opacity:.3}
 h1,h2,h3,p,figure,ol{margin:0;padding:0}
 h1,h2{font-weight:650;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 button{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid #2f62c9;outline-offset:3px}
 [hidden]{display:none!important}
-.hero{position:relative;min-height:152px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-align:center;padding:calc(22px + env(safe-area-inset-top)) var(--pad) 20px}
-.hero>*{position:relative}
+.hero{position:relative;min-height:152px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-align:center;padding:calc(74px + env(safe-area-inset-top)) var(--pad) 16px;background:#ffd36e}
+.hero::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top);height:72px;background:url(flags.svg?v=1) 50% 0 repeat-x;z-index:1}
+.hero>*{position:relative;z-index:1}
 .clock{width:100%}
-.hero .tetons{position:absolute;inset:0}
+.hero .tetons{position:absolute;inset:0;z-index:0}
 .tetons img{position:absolute;left:0;top:0;width:100%;height:155%;object-fit:cover;object-position:50% 0;opacity:.3}
 h1{font-size:clamp(23px,6vw,32px)}
 .clock{display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto 10px;max-width:480px}
@@ -31,7 +33,7 @@ h1{font-size:clamp(23px,6vw,32px)}
 .pick{display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin-inline:auto}
 .pick button{min-height:54px;padding:8px 6px;border:0;border-bottom:4px solid transparent;background:none;color:var(--mute);font-size:17px;font-weight:600;line-height:1.2;cursor:pointer}
 .pick button[aria-pressed=true]{color:var(--ink);border-color:#c9203f}
-.stage{position:relative;overflow:hidden;height:min(62svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage{position:relative;overflow:hidden;height:min(58svh,125vw);background:#1d2433;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage .back{position:absolute;inset:-40px;background:center/cover;filter:blur(24px) brightness(.72);transition:opacity .5s;opacity:0}
 .stage .back.on{opacity:1}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
