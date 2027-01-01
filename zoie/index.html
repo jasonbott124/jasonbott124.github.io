@@ -82,7 +82,7 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   <details><summary>Photo credits</summary><ol id="credits"></ol></details>
 </footer>
 
-<script src="photos.js?v=6"></script>
+<script src="photos.js?v=7"></script>
 <script src="places.js?v=4"></script>
 <script>
 (function(){
@@ -153,19 +153,6 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
     $("us").hidden=false;
     viewer($("photoshow"),P,5,"Photos of us",function(t,p){ t.textContent=p.caption||""; });
   }
-
-  // A photo can carry an encrypted caption that only shows for links ending in #key
-  var hash=location.hash.slice(1);
-  if(hash && window.crypto && crypto.subtle) P.forEach(function(p,i){
-    if(!p.secret) return;
-    var bytes=function(s){ return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),function(c){ return c.charCodeAt(0); }); };
-    try{
-      var b=bytes(p.secret);
-      crypto.subtle.importKey("raw",bytes(hash),"AES-GCM",false,["decrypt"]).then(function(k){
-        return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12));
-      }).then(function(d){ $("photoshow").querySelectorAll(".text>div")[i].textContent=new TextDecoder().decode(d); }).catch(function(){});
-    }catch(e){}
-  });
 
   var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
   viewer($("placeshow"),all,5,"What I want to do with you",function(t,p){
