@@ -151,11 +151,11 @@ footer li{margin:0 0 8px 20px;overflow-wrap:anywhere}
   var P=window.PHOTOS||[];
   if(P.length){
     $("us").hidden=false;
-    viewer($("photoshow"),P,8,"Photos of us",function(t,p){ t.textContent=p.caption||""; });
+    viewer($("photoshow"),P,5,"Photos of us",function(t,p){ t.textContent=p.caption||""; });
   }
 
   var all=[]; PLACES.forEach(function(r){ all=all.concat(r.items); });
-  viewer($("placeshow"),all,8,"What I want to do with you",function(t,p){
+  viewer($("placeshow"),all,5,"What I want to do with you",function(t,p){
     t.appendChild(el("h3",null,p.name)); if(p.note) t.appendChild(el("p","where",p.note)); if(p.fact) t.appendChild(el("p","fact",p.fact));
   });
   all.forEach(function(p){
